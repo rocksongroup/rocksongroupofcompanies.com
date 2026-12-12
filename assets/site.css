@@ -619,3 +619,10 @@ section.tint{background:linear-gradient(135deg,#EAF4FD 0%,#F3EEFC 55%,#FDF3E4 10
 .vm-strip h2{color:#0B1A47}
 .vm-strip .eyebrow{color:#1086CE}
 .vm-strip .lead{color:#0B1A47}
+
+/* Rice SKUs 2026-12-13 */
+.card.sku{overflow:hidden;display:flex;flex-direction:column;border-top:4px solid #D97706}
+.card.sku .pimg{width:calc(100% + 48px);max-width:none;height:300px;object-fit:contain;background:#fff;margin:-26px -24px 18px;display:block}
+.card.sku h3{color:#8A4E0B}
+.card.sku .btn.wa{margin-top:auto;justify-content:center}
+.rice-banner{width:100%;border-radius:18px;display:block;box-shadow:var(--shadow)}
