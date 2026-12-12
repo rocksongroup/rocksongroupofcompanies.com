@@ -387,3 +387,87 @@ ul.svc li::before{content:"";position:absolute;left:0;top:.36em;width:15px;heigh
   border-radius:4px;background:var(--acc,var(--sky))}
 ul.svc li::after{content:"";position:absolute;left:4.3px;top:.62em;width:6px;height:3px;
   border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+
+/* ══ fix pass 2026-12-12: galleries, card images, dark-band buttons ══ */
+.band .btn.ghost,section.dark .btn.ghost{color:#fff!important;border-color:rgba(255,255,255,.45)}
+.band .btn.ghost:hover,section.dark .btn.ghost:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.card .cimg{width:calc(100% + 48px);max-width:none;height:172px;object-fit:cover;
+  margin:-26px -24px 18px;border-radius:10px 10px 0 0;display:block}
+.gal-sec{padding-top:clamp(44px,6vw,72px);padding-bottom:clamp(44px,6vw,72px)}
+.gal-sec .sec-head{margin-bottom:28px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gal figure{margin:0;border-radius:var(--r);overflow:hidden;background:#fff;
+  border:1px solid var(--line);box-shadow:var(--shadow)}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;
+  transition:transform .35s ease}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{padding:12px 16px;font-size:.86rem;font-weight:600;color:var(--navy)}
+@media(max-width:860px){.gal{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.gal{grid-template-columns:1fr 1fr;gap:12px}
+  .gal figcaption{padding:9px 11px;font-size:.78rem}
+  .card .cimg{height:150px}}
+
+/* ══ revision 2026-12-12b: per-company powerful color schemes ══ */
+body.co-ent{--co:#D97706;--co-dark:#9A5406;--co-deep:#3A1D05;--co-soft:#FDF3E2;--co-mid:#FBE3BC;--acc:#D97706}
+body.co-dig{--co:#6D28D9;--co-dark:#4C1D95;--co-deep:#1E0B40;--co-soft:#F1EAFB;--co-mid:#E2D3F7;--acc:#6D28D9}
+body.co-trav{--co:#1E3A8A;--co-dark:#162C6B;--co-deep:#0B1A47;--co-soft:#E9EEFA;--co-mid:#CBD8F5;--acc:#1E3A8A}
+body.co-group{--co:#1086CE;--co-dark:#0B1A47;--co-deep:#07122E;--co-soft:#EAF4FC;--co-mid:#CDE8F9;--acc:#00AAEE}
+
+/* coloured page body — no plain-white pages */
+body[class*="co-"]{background:var(--co-soft)}
+body[class*="co-"] section:not(.dhero):not(.hero):not(.dark):not(.band-stats){
+  background:linear-gradient(180deg,#fff 0%,var(--co-soft) 100%)}
+body[class*="co-"] section.tint{
+  background:linear-gradient(160deg,var(--co-mid) 0%,var(--co-soft) 70%)}
+body[class*="co-"] section.gal-sec{
+  background:linear-gradient(180deg,var(--co-soft),var(--co-mid))}
+body[class*="co-"] section.dark{
+  background:linear-gradient(130deg,var(--co-deep),var(--co-dark) 60%,var(--co))}
+
+/* company-coloured headings, eyebrows, accents */
+body[class*="co-"] h2{color:var(--co-dark)}
+body[class*="co-"] section.dark h2,body[class*="co-"] .band h2{color:#fff}
+body[class*="co-"] .eyebrow.dark{color:var(--co)}
+body[class*="co-"] .sec-head h2{border-left:6px solid var(--co);padding-left:16px}
+body[class*="co-"] .card{border-top:4px solid var(--co)}
+body[class*="co-"] .card h3{color:var(--co-dark)}
+body[class*="co-"] .card .more{color:var(--co)}
+body[class*="co-"] .sicon{background:var(--co)}
+body[class*="co-"] .btn:not(.sky):not(.ghost){background:var(--co)}
+body[class*="co-"] .btn:not(.sky):not(.ghost):hover{background:var(--co-dark)}
+body[class*="co-"] .band{background:linear-gradient(115deg,var(--co-deep),var(--co-dark) 52%,var(--co))}
+body[class*="co-"] .gal figure{border-top:4px solid var(--co)}
+body[class*="co-"] .gal figcaption{color:var(--co-dark)}
+body[class*="co-"] table.t th{background:var(--co-dark)}
+body[class*="co-"] .doc .dh{background:var(--co-dark)}
+body[class*="co-"] details.faq summary{color:var(--co-dark)}
+body[class*="co-"] .stat b{color:var(--co-dark)}
+body[class*="co-"] .qform{border-top:6px solid var(--co)}
+body[class*="co-"] header.nav{border-bottom:3px solid var(--co)}
+body[class*="co-"] .menu a.on{color:var(--co-dark);box-shadow:inset 0 -3px 0 var(--co)}
+body[class*="co-"] footer{border-top:5px solid var(--co)}
+
+/* homepage company cards carry their own colour */
+.card.d-travel{background:linear-gradient(180deg,#E9EEFA,#fff 62%)}
+.card.d-ent{background:linear-gradient(180deg,#FDF0DC,#fff 62%)}
+.card.d-dig{background:linear-gradient(180deg,#F0E9FC,#fff 62%)}
+.card.d-travel h3{color:#1E3A8A}.card.d-ent h3{color:#9A5406}.card.d-dig h3{color:#4C1D95}
+
+/* full company names in nav: tighter menu, burger earlier */
+.menu a{font-size:.8rem;padding:8px 9px;white-space:nowrap}
+.menu .sub a{white-space:normal}
+@media(max-width:1420px){
+  .menu{position:fixed;inset:70px 0 auto;background:#fff;flex-direction:column;align-items:stretch;
+    padding:14px 20px 24px;border-bottom:1px solid var(--line);gap:2px;display:none;
+    box-shadow:0 18px 40px rgba(10,22,40,.1);max-height:calc(100vh - 70px);overflow:auto}
+  .menu.open{display:flex}
+  .menu a{padding:13px 10px;font-size:.98rem;border-bottom:1px solid #F1F1EE;white-space:normal}
+  .menu .btn{margin-top:12px;justify-content:center;border-bottom:0}
+  .burger{display:block}
+  .menu .dd{display:block}
+  .menu .sub{position:static;display:block;border:0;box-shadow:none;padding:0 0 6px 14px;
+    min-width:0;border-radius:0}
+  .menu .sub a{padding:9px 8px;font-size:.9rem;color:var(--muted);border-bottom:1px solid #F4F4F1}
+  .menu .dd>a::after{display:none}
+  .navq{display:none}
+}
