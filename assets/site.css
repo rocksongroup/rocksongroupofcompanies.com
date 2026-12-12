@@ -615,6 +615,7 @@ section.tint{background:linear-gradient(135deg,#EAF4FD 0%,#F3EEFC 55%,#FDF3E4 10
   border-top:4px solid var(--sky);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
 .value-card h3{color:var(--navy);font-size:1.05rem;margin:0 0 8px}
 .value-card p{color:var(--muted);line-height:1.65;margin:0;font-size:.95rem}
-.vm-strip{background:linear-gradient(120deg,#07122E,#0B1A47 55%,#1086CE);color:#fff}
-.vm-strip h2{color:#fff}
-.vm-strip .lead{color:#CFE9FA}
+.vm-strip{background:linear-gradient(135deg,#EAF4FD 0%,#FFFFFF 60%,#FDF3E4 100%);color:#0B1A47}
+.vm-strip h2{color:#0B1A47}
+.vm-strip .eyebrow{color:#1086CE}
+.vm-strip .lead{color:#0B1A47}
