@@ -177,9 +177,8 @@
          + line('Currently using',v('d3'))+line('Needs',v('d4'))+line('Problem',v('d5'));
     }
     var u='https://wa.me/923229412011?text='+encodeURIComponent(t);
-    var a=document.createElement('a'); a.href=u; a.target='_blank'; a.rel='noopener';
-    document.body.appendChild(a); a.click(); a.remove();
-    document.getElementById('qout').innerHTML='If WhatsApp did not open, <a href="'+u+'">tap here</a>.';
+    document.getElementById('qout').innerHTML='Opening WhatsApp… If it did not open, <a href="'+u+'">tap here</a>.';
+    window.location.href=u;
   });
 })();
 </script>

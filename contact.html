@@ -167,9 +167,8 @@ document.getElementById('ef').addEventListener('submit',function(e){
   if(!m){ o.textContent='Please describe what you need before sending.'; return; }
   var t='Hello Rockson — enquiry for '+d+'.'+(n?'\nName: '+n:'')+(c?'\nLocation: '+c:'')+'\n\n'+m;
   var u='https://wa.me/923229412011?text='+encodeURIComponent(t);
-  var a=document.createElement('a'); a.href=u; a.rel='noopener'; a.target='_blank';
-  document.body.appendChild(a); a.click(); a.remove();
-  o.innerHTML='If WhatsApp did not open, <a href="'+u+'">tap here</a> or message +92 322 941 2011 directly.';
+  o.innerHTML='Opening WhatsApp… If it did not open, <a href="'+u+'">tap here</a> or message +92 322 941 2011 directly.';
+  window.location.href=u;
 });
 </script>
 
