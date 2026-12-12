@@ -654,7 +654,7 @@ footer{font-size:.96rem;line-height:1.75}
 }
 
 /* Urdu Nastaleeq lines + capital/gap polish 2026-12-13 */
-.urdu{font-family:'Noto Nastaleeq Urdu',serif;direction:rtl;text-align:right;line-height:2.4;font-size:1.05rem;color:var(--navy);margin:.4em 0 1em}
+.urdu{font-family:'Noto Nastaleeq Urdu','Noori Nastaleeq',serif;font-weight:500;direction:rtl;unicode-bidi:isolate;text-align:right;line-height:2.7;font-size:1.3rem;color:var(--navy);margin:.5em 0 1.1em;padding:.2em 0}
 .dhero .urdu{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.45)}
 .tag,.eyebrow,.btn,.rate-row span,.pkg-dur h3{text-transform:uppercase;letter-spacing:.08em}
 .btn{letter-spacing:.04em}
@@ -663,4 +663,4 @@ footer{font-size:.96rem;line-height:1.75}
 .sec-head{margin-bottom:28px}
 .grid{gap:22px}
 section{padding-top:56px;padding-bottom:56px}
-@media(max-width:640px){section{padding-top:38px;padding-bottom:38px}.grid{gap:16px}.urdu{font-size:1rem;line-height:2.3}}
+@media(max-width:640px){section{padding-top:38px;padding-bottom:38px}.grid{gap:16px}.urdu{font-size:1.18rem;line-height:2.6}}
