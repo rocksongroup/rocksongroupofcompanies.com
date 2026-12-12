@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Request a Quote — Rockson Group of Companies</title>
-<meta name="claude:search" content="Structured quotation request form for all three Rockson companies. For trading it collects commodity, grade, packing, quantity, INCO term and destination port; for travel it collects destination, dates and travellers; for business systems it collects business type and transaction volume. The form builds the message in the browser and opens it in WhatsApp.">
+<meta name="claude:search" content="Structured quotation request form for all three Rockson companies. For trading it collects commodity, grade, packing, quantity, delivery and destination; for travel it collects destination, dates and travellers; for business systems it collects business type and transaction volume. The form builds the message in the browser and opens it in WhatsApp.">
 <meta name="description" content="Request a written quotation from Rockson — trading, travel or business systems. Structured so the first reply is a real quotation, not a question.">
 <link rel="canonical" href="https://www.rocksongroupofcompanies.com/quote.html">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -77,12 +77,12 @@
               <option>25 kg</option><option>40 kg</option><option>50 kg</option>
               <option>Bulk</option><option>To be advised</option></select></label>
             <label class="fl">Quantity <input id="t4" type="text" placeholder="e.g. 100 MT, or 1 x 20ft FCL"></label>
-            <label class="fl">INCO term
-              <select id="t5"><option>FOB Karachi</option><option>CNF / CFR</option>
-              <option>CIF</option><option>Ex-works</option><option>Not sure yet</option></select></label>
-            <label class="fl">Destination port / country <input id="t6" type="text"></label>
+            <label class="fl">Delivery
+              <select id="t5"><option>Pickup from Lahore</option><option>Delivery to my city</option>
+              <option>Delivery to port / another country</option><option>Not sure yet</option></select></label>
+            <label class="fl">Delivery city / country <input id="t6" type="text"></label>
           </div>
-          <label class="fl qfull">Specification notes
+          <label class="fl qfull">Any other detail
             <textarea id="t7" rows="3" placeholder="Max broken %, max moisture %, grain length, admixture, inspection requirement, marking."></textarea></label>
         </div>
 
@@ -158,8 +158,8 @@
     t += line('Name',v('qn'))+line('Company',v('qco'))+line('Location',v('qc'))+line('Contact',v('qe'));
     if(d==='trading'){
       t += '\n'+line('Commodity',v('t1'))+line('Grade',v('t2'))+line('Packing',v('t3'))
-         + line('Quantity',v('t4'))+line('INCO term',v('t5'))+line('Destination',v('t6'))
-         + line('Specification notes',v('t7'));
+         + line('Quantity',v('t4'))+line('Delivery',v('t5'))+line('Destination',v('t6'))
+         + line('Other detail',v('t7'));
     } else if(d==='travel'){
       t += '\n'+line('Destination',v('v1'))+line('Dates',v('v2'))+line('Travellers',v('v3'))
          + line('Passport',v('v4'))+line('Requirement',v('v5'));
