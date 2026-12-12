@@ -480,3 +480,16 @@ body[class*="co-"] footer{border-top:5px solid var(--co)}
 .pkg .per{color:var(--muted);font-size:.85rem;margin:0 0 14px}
 .pkg ul{margin:0 0 18px;padding-left:18px;color:var(--muted);font-size:.93rem;line-height:1.65}
 .pkg .btn{width:100%;justify-content:center}
+.card.pkg .pimg{width:calc(100% + 48px);max-width:none;height:340px;object-fit:contain;background:#0B1A47;margin:-26px -24px 18px;border-radius:var(--r) var(--r) 0 0;display:block}
+/* bigger header brand (Muhammad, 2026-12-12) */
+.nav-in{height:92px}
+.blogo-img{width:66px;height:66px;border-radius:16px}
+.brand{gap:14px}
+.brand b{font-size:1.45rem;letter-spacing:.01em}
+.brand span{font-size:.8rem;letter-spacing:.18em;margin-top:2px}
+@media(max-width:560px){
+  .nav-in{height:78px;padding:0 16px;gap:14px}
+  .blogo-img{width:52px;height:52px;border-radius:13px}
+  .brand b{font-size:1.12rem}
+  .brand span{font-size:.66rem}
+}
