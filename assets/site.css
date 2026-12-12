@@ -471,3 +471,12 @@ body[class*="co-"] footer{border-top:5px solid var(--co)}
   .menu .dd>a::after{display:none}
   .navq{display:none}
 }
+
+/* Umrah packages */
+.pkg-dur{margin:38px 0 18px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.pkg-dur h3{color:var(--co-dark);font-size:1.35rem;margin:0}
+.pkg-dur span{color:var(--muted);font-size:.92rem}
+.pkg .price{font-size:1.28rem;font-weight:800;color:var(--co-dark);margin:10px 0 2px}
+.pkg .per{color:var(--muted);font-size:.85rem;margin:0 0 14px}
+.pkg ul{margin:0 0 18px;padding-left:18px;color:var(--muted);font-size:.93rem;line-height:1.65}
+.pkg .btn{width:100%;justify-content:center}
