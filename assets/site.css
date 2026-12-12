@@ -1,5 +1,5 @@
 /* Rockson Group of Companies — site stylesheet */
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Nastaleeq+Urdu:wght@400;600&display=swap');
 
 :root{
   --ink:#0A1628; --navy:#0B1A47; --navy2:#13275E; --sky:#03ACF0; --deep:#1086CE;
@@ -652,3 +652,15 @@ footer{font-size:.96rem;line-height:1.75}
   .menu a{font-size:1rem}
   footer b{font-size:.8rem}
 }
+
+/* Urdu Nastaleeq lines + capital/gap polish 2026-12-13 */
+.urdu{font-family:'Noto Nastaleeq Urdu',serif;direction:rtl;text-align:right;line-height:2.4;font-size:1.05rem;color:var(--navy);margin:.4em 0 1em}
+.dhero .urdu{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.tag,.eyebrow,.btn,.rate-row span,.pkg-dur h3{text-transform:uppercase;letter-spacing:.08em}
+.btn{letter-spacing:.04em}
+.card.pkg ul{margin:.8em 0 1.1em;padding-left:1.15em}
+.card.pkg li{margin-bottom:.45em;line-height:1.5}
+.sec-head{margin-bottom:28px}
+.grid{gap:22px}
+section{padding-top:56px;padding-bottom:56px}
+@media(max-width:640px){section{padding-top:38px;padding-bottom:38px}.grid{gap:16px}.urdu{font-size:1rem;line-height:2.3}}
