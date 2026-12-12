@@ -582,3 +582,39 @@ footer{background:linear-gradient(180deg,#0A1628,#07122E)}
   .fbr-txt span{font-size:.92rem}
   .fbr-txt small{font-size:.72rem}
 }
+
+/* ══ Vision/Mission + bigger logo + pretty backgrounds 2026-12-12e ══ */
+.nav-in{height:108px}
+.blogo-img{width:84px;height:84px;border-radius:18px;box-shadow:0 8px 24px rgba(11,26,71,.28)}
+.brand{gap:16px}
+.brand b{font-size:1.6rem}
+.brand span{font-size:.86rem}
+@media(max-width:1420px){.menu{inset:108px 0 auto;max-height:calc(100vh - 108px)}}
+@media(max-width:560px){
+  .nav-in{height:88px;padding:0 14px;gap:12px}
+  .blogo-img{width:62px;height:62px;border-radius:14px}
+  .brand{gap:11px}
+  .brand b{font-size:1.18rem}
+  .brand span{font-size:.68rem}
+  .menu{inset:88px 0 auto;max-height:calc(100vh - 88px)}
+}
+body{background:linear-gradient(180deg,#F4F9FE 0%,#FFFFFF 340px)}
+section.tint{background:linear-gradient(135deg,#EAF4FD 0%,#F3EEFC 55%,#FDF3E4 100%)}
+.vm-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+@media(max-width:760px){.vm-grid{grid-template-columns:1fr}}
+.vm-card{border-radius:20px;padding:30px 28px;color:#fff;box-shadow:0 18px 44px rgba(11,26,71,.22)}
+.vm-card.vision{background:linear-gradient(130deg,#07122E,#0B1A47 52%,#1086CE)}
+.vm-card.mission{background:linear-gradient(130deg,#12306E,#1086CE 58%,#03ACF0)}
+.vm-card .eyebrow{color:#BFE7FB}
+.vm-card h3{color:#fff;font-size:1.45rem;margin:6px 0 10px}
+.vm-card p{color:#E6F3FC;line-height:1.7;margin:0}
+.values{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+@media(max-width:900px){.values{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.values{grid-template-columns:1fr}}
+.value-card{background:linear-gradient(180deg,#FFFFFF,#F0F7FE);border:1px solid #DCEBF8;
+  border-top:4px solid var(--sky);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.value-card h3{color:var(--navy);font-size:1.05rem;margin:0 0 8px}
+.value-card p{color:var(--muted);line-height:1.65;margin:0;font-size:.95rem}
+.vm-strip{background:linear-gradient(120deg,#07122E,#0B1A47 55%,#1086CE);color:#fff}
+.vm-strip h2{color:#fff}
+.vm-strip .lead{color:#CFE9FA}
