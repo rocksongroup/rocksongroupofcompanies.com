@@ -843,3 +843,12 @@ header.nav{background:linear-gradient(90deg,#07122E 0%,#0B1A47 52%,#0E3A73 82%,#
 
 /* footer harmony */
 footer{background:linear-gradient(180deg,#0B1A47,#07122E)!important;border-top:5px solid #00AAEE!important}
+
+
+/* Homepage brand name larger, no duplicate logo/tagline 2026-12-15 */
+.brand-home{gap:12px!important}
+.brand-home b{font-size:1.28rem!important;font-weight:900!important;letter-spacing:.015em!important;line-height:1!important}
+.fbrand-name{color:#fff!important;font-size:1.35rem!important;font-weight:900!important;line-height:1.15!important;letter-spacing:.02em!important;margin:0!important}
+@media(max-width:1280px){.brand-home b{font-size:1.05rem!important}.menu>a,.menu>.dd>a{font-size:.68rem!important;padding:7px 4px!important}}
+@media(max-width:1024px){.brand-home b{font-size:1.15rem!important}}
+@media(max-width:560px){.brand-home b{font-size:.92rem!important;max-width:220px!important;white-space:normal!important}.fbrand-name{font-size:1.15rem!important}}
