@@ -787,3 +787,59 @@ header.nav{background:linear-gradient(90deg,#C2410C 0%,#EA580C 35%,#F97316 70%,#
 .reviews-sec>div>div>div:first-child{background:#fff!important;border:1.5px solid #111827!important}
 .reviews-sec a.btn.ghost{color:#111827!important;border:2px solid #111827!important;background:#fff!important}
 .reviews-sec a.btn.sky{color:#fff!important}
+
+/* ══ Premium navy/sky/white scheme 2026-12-15 — replaces orange header + off-white greenery ══ */
+:root{--cream:#EEF5FC;--paper:#FFFFFF;--line:#D9E6F2}
+body{background:
+  radial-gradient(1100px 520px at 88% -6%,rgba(0,170,238,.10),transparent 60%),
+  radial-gradient(900px 480px at -8% 32%,rgba(16,134,206,.07),transparent 58%),
+  linear-gradient(180deg,#F2F7FC 0%,#FFFFFF 420px,#F7FAFD 100%)!important;
+  background-attachment:scroll!important;color:#0A1628}
+section{background:transparent!important}
+body[class*="co-"] section:not(.dhero):not(.hero):not(.dark):not(.band-stats){background:transparent!important}
+body[class*="co-"] section.tint,section.tint{background:linear-gradient(135deg,#EAF4FC 0%,#F4F9FE 55%,#FFFFFF 100%)!important}
+body[class*="co-"] section.gal-sec{background:linear-gradient(180deg,#F2F7FC,#EAF4FC)!important}
+.vm-strip{background:linear-gradient(135deg,#EAF4FC 0%,#FFFFFF 65%,#F2F7FC 100%)!important}
+section.dark{background:linear-gradient(130deg,#07122E,#0B1A47 58%,#1086CE)!important}
+.card,.pcard,.qform,.of,details.faq,.doc,table.t,.value-card{background:#FFFFFF!important;border-color:#D9E6F2}
+.sec-head h2{color:#0B1A47;text-shadow:none!important}
+.sec-head p{color:#43536B;text-shadow:none!important}
+
+/* header: deep navy, one line */
+header.nav{background:linear-gradient(90deg,#07122E 0%,#0B1A47 52%,#0E3A73 82%,#1086CE 135%)!important;
+  box-shadow:0 10px 30px rgba(7,18,46,.32);border-bottom:3px solid #00AAEE!important}
+.brand b{color:#FFFFFF!important}
+.brand b span{color:#8FD8FA!important}
+.menu>a,.menu>.dd>a{color:#EAF4FC!important}
+.menu>a:hover,.menu>.dd>a:hover,.menu>a.on{background:rgba(0,170,238,.22)!important;color:#FFFFFF!important;box-shadow:inset 0 -3px 0 #00AAEE}
+.menu .btn.ghost{background:transparent!important;border:1.5px solid rgba(255,255,255,.75)!important;color:#FFFFFF!important}
+.menu .btn.ghost:hover{background:rgba(255,255,255,.14)!important}
+.menu .btn.sky{background:#00AAEE!important;color:#FFFFFF!important;box-shadow:0 6px 18px rgba(0,170,238,.38)}
+.menu .btn.sky:hover{background:#1086CE!important}
+.menu .sub{background:#FFFFFF!important;border:1px solid #D9E6F2}
+.menu .sub a{color:#0B1A47!important}
+.menu .sub a:hover{background:#EAF4FC!important;color:#0B1A47!important}
+.burger{color:#FFFFFF!important;background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.45)!important}
+@media(max-width:1024px){
+  .menu{background:linear-gradient(180deg,#0B1A47,#07122E)!important}
+  .menu a{color:#FFFFFF!important;border-bottom-color:rgba(255,255,255,.16)!important}
+  .menu .sub{background:transparent!important;border:0}
+  .menu .sub a{color:#BFE7FB!important}
+}
+
+/* stats band: navy/sky only */
+.band-stats{background:linear-gradient(90deg,#07122E 0%,#0B1A47 55%,#1086CE 130%)!important;
+  border-top:4px solid #00AAEE!important;border-bottom:4px solid #00AAEE!important;
+  box-shadow:0 14px 34px rgba(11,26,71,.26)}
+.band-stats .bstat b{color:#FFFFFF!important}
+.band-stats .bstat span{color:#BFE7FB!important;font-weight:700}
+
+/* reviews: clean white/sky, black text stays */
+.reviews-sec{background:linear-gradient(180deg,#FFFFFF,#F2F7FC 55%,#EAF4FC)!important;color:#111827!important;
+  border-top:4px solid #1086CE!important;border-bottom:4px solid #1086CE!important}
+.reviews-sec .eyebrow{color:#1086CE!important}
+.reviews-sec .card{background:#FFFFFF!important;border:1.5px solid #0B1A47!important}
+.reviews-sec>div>div>div:first-child{background:#FFFFFF!important;border:1.5px solid #0B1A47!important}
+
+/* footer harmony */
+footer{background:linear-gradient(180deg,#0B1A47,#07122E)!important;border-top:5px solid #00AAEE!important}
