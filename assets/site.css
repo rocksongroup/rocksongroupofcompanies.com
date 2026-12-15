@@ -774,3 +774,16 @@ header.nav{background:linear-gradient(90deg,#C2410C 0%,#EA580C 35%,#F97316 70%,#
  .brand b span{display:none}
  .blogo{width:46px!important;height:46px!important}.blogo-img,.blogo img{width:62px!important;height:62px!important;margin:-8px!important}
 }
+
+/* Reviews dark text + second section + Urdu Nastaliq 2026-12-15 */
+.urdu,[lang="ur"],[dir="rtl"]{font-family:'Noori Nastaliq','Noto Nastaliq Urdu',serif!important;line-height:2.2!important;font-size:1.12em}
+.band-stats{background:linear-gradient(90deg,#0B1A47 0%,#12306E 55%,#EA580C 130%)!important;color:#fff!important;border-top:4px solid #F97316;border-bottom:4px solid #F97316;box-shadow:0 14px 34px rgba(11,26,71,.28)}
+.band-stats .bstat b{color:#FFC24B!important}
+.band-stats .bstat span{color:#fff!important;font-weight:700}
+.reviews-sec{background:linear-gradient(180deg,#FFF7ED,#FFFFFF 55%,#FFEDD5)!important;color:#111827!important;border-top:4px solid #EA580C;border-bottom:4px solid #EA580C}
+.reviews-sec .sec-head h2,.reviews-sec .sec-head p,.reviews-sec p,.reviews-sec b,.reviews-sec span{color:#111827!important;text-shadow:none!important}
+.reviews-sec .eyebrow{color:#C2410C!important;font-weight:900}
+.reviews-sec .card{background:#fff!important;color:#111827!important;border:1.5px solid #111827!important}
+.reviews-sec>div>div>div:first-child{background:#fff!important;border:1.5px solid #111827!important}
+.reviews-sec a.btn.ghost{color:#111827!important;border:2px solid #111827!important;background:#fff!important}
+.reviews-sec a.btn.sky{color:#fff!important}
