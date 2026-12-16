@@ -872,3 +872,11 @@ footer{background:linear-gradient(180deg,#0B1A47,#07122E)!important;border-top:5
 @media(min-width:981px){.hero>.wrap{padding-right:clamp(300px,32vw,480px)}}
 @media(max-width:980px){.hero-big-logo{width:auto;height:300px;right:18px;top:34px;transform:none;opacity:.9}.fgrid{grid-template-columns:1fr 1fr!important}}
 @media(max-width:640px){.hero-big-logo{width:auto;height:210px;top:22px;right:12px;opacity:.85}.fgrid{grid-template-columns:1fr!important;gap:34px!important}.fbrand-name{font-size:1.35rem!important}}
+
+/* Logo size/cutting + footer Our Companies fix 2026-12-16 */
+.fgrid{grid-template-columns:1.4fr 1.2fr .8fr 1.2fr!important;gap:40px!important}
+.fcompanies{gap:10px}
+.hero-big-logo{width:96px!important;height:138px!important;right:clamp(16px,5vw,90px);top:36px;transform:none;object-fit:contain!important;overflow:visible}
+@media(min-width:981px){.hero>.wrap{padding-right:170px}}
+@media(max-width:980px){.hero-big-logo{width:96px!important;height:138px!important;right:18px;top:28px;opacity:1}.fgrid{grid-template-columns:1fr 1fr!important}}
+@media(max-width:640px){.hero-big-logo{width:72px!important;height:104px!important;top:20px;right:12px;opacity:1}.fgrid{grid-template-columns:1fr!important}}
