@@ -859,3 +859,16 @@ footer{background:linear-gradient(180deg,#0B1A47,#07122E)!important;border-top:5
 .fbrand img{width:64px!important;height:92px!important;margin:0 0 12px!important;background:transparent!important;border-radius:0!important;clip-path:none!important;object-fit:contain!important;filter:none!important}
 .dhero img.dlogo{width:64px!important;height:92px!important;object-fit:contain!important}
 @media(max-width:560px){.blogo-img,.blogo img{width:36px!important;height:52px!important}}
+
+/* Footer left brand + homepage big logo 2026-12-16 */
+.fgrid{grid-template-columns:1.7fr 1fr 1.3fr!important;gap:48px!important}
+.fbrand{text-align:left}
+.fbrand img.fbrand-logo{width:96px!important;height:138px!important;margin:0 0 14px!important;object-fit:contain!important;background:transparent!important;border-radius:0!important;clip-path:none!important;filter:drop-shadow(0 10px 24px rgba(0,170,238,.35))!important}
+.fbrand-name{font-size:1.55rem!important;line-height:1.18!important;margin:0 0 20px!important}
+.fcompanies{display:flex;flex-direction:column;gap:14px}
+.fcompanies a{display:block;color:#D7E6F5!important;font-size:1rem;line-height:1.5;text-decoration:none}
+.fcompanies a:hover{color:#fff!important;text-decoration:underline}
+.hero-big-logo{position:absolute;z-index:1;right:clamp(16px,5vw,90px);top:50%;transform:translateY(-50%);width:auto;height:clamp(300px,36vw,540px);object-fit:contain;background:transparent;filter:drop-shadow(0 18px 42px rgba(0,170,238,.45));pointer-events:none}
+@media(min-width:981px){.hero>.wrap{padding-right:clamp(300px,32vw,480px)}}
+@media(max-width:980px){.hero-big-logo{width:auto;height:300px;right:18px;top:34px;transform:none;opacity:.9}.fgrid{grid-template-columns:1fr 1fr!important}}
+@media(max-width:640px){.hero-big-logo{width:auto;height:210px;top:22px;right:12px;opacity:.85}.fgrid{grid-template-columns:1fr!important;gap:34px!important}.fbrand-name{font-size:1.35rem!important}}
