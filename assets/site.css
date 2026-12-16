@@ -886,16 +886,16 @@ footer{background:linear-gradient(180deg,#0B1A47,#07122E)!important;border-top:5
 .hero>.wrap{padding-top:170px!important;padding-right:24px!important}
 @media(max-width:640px){.hero-big-logo{left:24px!important;top:20px!important}.hero>.wrap{padding-top:132px!important}}
 
-/* Header theme + Rockson sub-projects line 2026-12-16 */
+/* Header theme 2026-12-16 */
 header.nav{background:linear-gradient(90deg,#050E28 0%,#0B1A47 46%,#0E3A73 78%,#1086CE 125%)!important;border-bottom:3px solid #00AAEE!important;box-shadow:0 12px 34px rgba(5,14,40,.38)!important}
 .nav-in{flex-wrap:nowrap!important}
 .brand b{white-space:nowrap!important}
-.brand .brand-sub{display:block;font-size:.62rem!important;font-weight:800!important;letter-spacing:.09em!important;text-transform:uppercase;color:#8FD8FA!important;margin-top:4px;white-space:nowrap}
+
 .menu{flex-wrap:nowrap}
-@media(max-width:1280px){.brand b{font-size:1rem!important}.brand .brand-sub{font-size:.54rem!important;letter-spacing:.05em!important}}
-@media(max-width:1024px){.brand b{font-size:1.08rem!important}.brand .brand-sub{font-size:.58rem!important}}
-@media(max-width:640px){.brand b{font-size:.92rem!important}.brand .brand-sub{font-size:.5rem!important;letter-spacing:.03em!important}}
-@media(max-width:420px){.brand .brand-sub{display:none!important}.brand b{white-space:normal!important}}
+@media(max-width:1280px){.brand b{font-size:1rem!important}}
+@media(max-width:1024px){.brand b{font-size:1.08rem!important}}
+@media(max-width:640px){.brand b{font-size:.92rem!important}}
+@media(max-width:420px){.brand b{white-space:normal!important}}
 
 /* Hero logo gap fix 2026-12-16: logo text ke qareeb, balanced */
 .hero:has(.hero-big-logo){padding-top:24px!important}
