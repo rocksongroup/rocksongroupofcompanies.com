@@ -852,3 +852,10 @@ footer{background:linear-gradient(180deg,#0B1A47,#07122E)!important;border-top:5
 @media(max-width:1280px){.brand-home b{font-size:1.05rem!important}.menu>a,.menu>.dd>a{font-size:.68rem!important;padding:7px 4px!important}}
 @media(max-width:1024px){.brand-home b{font-size:1.15rem!important}}
 @media(max-width:560px){.brand-home b{font-size:.92rem!important;max-width:220px!important;white-space:normal!important}.fbrand-name{font-size:1.15rem!important}}
+
+/* White transparent circle-free logos 2026-12-16 */
+.blogo{width:auto!important;height:auto!important;background:transparent!important;border-radius:0!important}
+.blogo-img,.blogo img{width:42px!important;height:60px!important;margin:0!important;background:transparent!important;border-radius:0!important;clip-path:none!important;object-fit:contain!important;filter:none!important}
+.fbrand img{width:64px!important;height:92px!important;margin:0 0 12px!important;background:transparent!important;border-radius:0!important;clip-path:none!important;object-fit:contain!important;filter:none!important}
+.dhero img.dlogo{width:64px!important;height:92px!important;object-fit:contain!important}
+@media(max-width:560px){.blogo-img,.blogo img{width:36px!important;height:52px!important}}
