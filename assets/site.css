@@ -880,3 +880,8 @@ footer{background:linear-gradient(180deg,#0B1A47,#07122E)!important;border-top:5
 @media(min-width:981px){.hero>.wrap{padding-right:170px}}
 @media(max-width:980px){.hero-big-logo{width:96px!important;height:138px!important;right:18px;top:28px;opacity:1}.fgrid{grid-template-columns:1fr 1fr!important}}
 @media(max-width:640px){.hero-big-logo{width:72px!important;height:104px!important;top:20px;right:12px;opacity:1}.fgrid{grid-template-columns:1fr!important}}
+
+/* Hero logo left alignment 2026-12-16 */
+.hero-big-logo{left:max(24px,calc((100% - 1180px)/2 + 24px))!important;right:auto!important;top:28px!important}
+.hero>.wrap{padding-top:170px!important;padding-right:24px!important}
+@media(max-width:640px){.hero-big-logo{left:24px!important;top:20px!important}.hero>.wrap{padding-top:132px!important}}
