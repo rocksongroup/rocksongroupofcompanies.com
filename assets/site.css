@@ -931,3 +931,13 @@ video,iframe{height:auto}
   .gal img{aspect-ratio:4/3;object-fit:cover}
   .hero-big-logo{width:64px!important;height:92px!important}
 }
+
+/* quick contact: Call / WhatsApp / Messenger (2026-12-17) */
+.quick-contact{display:grid;gap:9px;margin:4px 0 14px;max-width:320px}
+.quick-contact .qc{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:999px;color:#fff!important;font-weight:700;line-height:1.15;text-decoration:none;transition:.16s}
+.quick-contact .qc:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.quick-contact .qc svg{width:20px;height:20px;fill:#fff;flex:0 0 auto}
+.quick-contact .qc small{display:block;font-weight:600;font-size:.78rem;opacity:.92}
+.qc-call{background:#C81E3A}.qc-wa{background:#128C4B}.qc-msg{background:linear-gradient(90deg,#006AFF,#7B2FF7)}
+.btn.qc-call-btn{background:#C81E3A;border-color:#C81E3A;color:#fff}
+.btn.qc-msg-btn{background:#006AFF;border-color:#006AFF;color:#fff}
