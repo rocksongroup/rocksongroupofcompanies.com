@@ -911,3 +911,23 @@ header.nav{background:linear-gradient(90deg,#050E28 0%,#0B1A47 46%,#0E3A73 78%,#
 .fproject b{display:block;color:#fff!important;font-size:.98rem!important;font-weight:800!important;text-transform:none!important;letter-spacing:0!important;line-height:1.3}
 .fproject small{display:block;color:#9FB2CC;font-size:.82rem;line-height:1.45;margin-top:3px}
 @media(max-width:640px){.fproject img{width:34px!important;height:49px!important}}
+
+/* Mobile media + profile fix 2026-12-17 */
+html,body{overflow-x:hidden}
+img,video,iframe{max-width:100%}
+video,iframe{height:auto}
+.intro-grid{min-width:0}
+.intro-grid .card{min-width:0}
+.expertise-list{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:18px 0 4px}
+.expertise-list li{background:#EEF6FF;border:1px solid #CFE6F8;color:#0B1A47;border-radius:999px;padding:7px 12px;font-size:.86rem;font-weight:700;line-height:1.2}
+@media(max-width:640px){
+  .intro-grid{grid-template-columns:1fr!important;gap:16px!important}
+  #introduction-videos .card{padding:14px!important}
+  #introduction-videos .card img{object-fit:cover!important;object-position:center!important}
+  .portrait .pimg{max-width:420px;margin:0 auto;width:100%}
+  .portrait .pimg img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top}
+  .card .cimg{height:auto;aspect-ratio:16/9;object-fit:cover}
+  .card.pkg .pimg,.card.sku .pimg{height:auto;max-height:320px;aspect-ratio:4/3;object-fit:contain}
+  .gal img{aspect-ratio:4/3;object-fit:cover}
+  .hero-big-logo{width:64px!important;height:92px!important}
+}
