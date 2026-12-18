@@ -941,3 +941,12 @@ video,iframe{height:auto}
 .qc-call{background:#C81E3A}.qc-wa{background:#128C4B}.qc-msg{background:linear-gradient(90deg,#006AFF,#7B2FF7)}
 .btn.qc-call-btn{background:#C81E3A;border-color:#C81E3A;color:#fff}
 .btn.qc-msg-btn{background:#006AFF;border-color:#006AFF;color:#fff}
+
+/* Responsive founder picture fix 2026-12-18: desktop + mobile both balanced, never stretched/long */
+img{height:auto}
+.portrait{grid-template-columns:minmax(260px,320px) minmax(0,1fr)!important;align-items:start}
+.portrait .pimg{width:100%;max-width:320px;aspect-ratio:4/5;overflow:hidden}
+.portrait .pimg img{width:100%!important;height:100%!important;max-height:400px;aspect-ratio:4/5;object-fit:cover;object-position:center top;display:block}
+@media(max-width:900px){.portrait{grid-template-columns:minmax(220px,280px) minmax(0,1fr)!important;gap:24px}.portrait .pimg{max-width:280px}.portrait .pimg img{max-height:350px}}
+@media(max-width:700px){.portrait{grid-template-columns:1fr!important}.portrait .pimg{max-width:340px;margin:0 auto}.portrait .pimg img{max-height:425px}}
+@media(max-width:420px){.portrait .pimg{max-width:300px}.portrait .pimg img{max-height:375px}}
