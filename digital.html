@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NB60ML0180"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-NB60ML0180');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||typeof gtag!=='function')return;var h=a.getAttribute('href')||'';var ev=null;if(h.indexOf('wa.me/')>-1||h.indexOf('api.whatsapp.com')>-1)ev='whatsapp_click';else if(h.indexOf('tel:')===0)ev='call_click';else if(h.indexOf('mailto:')===0)ev='email_click';if(ev)gtag('event',ev,{page_path:location.pathname,link_url:h.split('?')[0],link_text:(a.textContent||'').trim().slice(0,80),transport_type:'beacon'});},true);
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Business & Digital Solutions Lahore | Rockson</title>
@@ -106,7 +114,7 @@
 <section><div class="wrap"><div class="band">
       <h2>Tell us what is not working</h2><p>Most of our engagements start with a specific irritation — a filing that is overdue, a registration that is stuck, or bills that take too long every month. Describe yours and we will tell you what it would take to fix.</p>
       <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
-        <a class="btn sky lg" href="contact.html">Start a conversation</a>
+        <a class="btn sky lg" href="digital-tax.html">NTN registration &amp; tax filing fees</a><a class="btn ghost lg" style="color:#fff;border-color:rgba(255,255,255,.4)" href="digital-corporate.html">Company registration fees</a><a class="btn ghost lg" style="color:#fff;border-color:rgba(255,255,255,.4)" href="order.html">Order a service online</a>
         <a class="btn ghost lg" style="color:#fff;border-color:rgba(255,255,255,.4)" href="https://wa.me/923229412011">WhatsApp us</a>
       </div></div></div></section>
 
@@ -165,7 +173,7 @@
   m.addEventListener('click',function(e){ if(e.target.tagName==='A') m.classList.remove('open'); });
 })();
 </script>
-<script src="assets/consent.js" defer></script>
+<script src="assets/consent.js?v=20261218ga4" defer></script>
 <p style="text-align:center;padding:1rem">Start with <a href="digital-tax.html">NTN registration in Lahore</a> or <a href="digital-corporate.html">company registration in Lahore</a>.</p>
 </body>
 </html>
