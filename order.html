@@ -36,8 +36,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.rocksongroupofcompanies.com/order.html","url":"https://www.rocksongroupofcompanies.com/order.html","name":"Order Online — Rockson Group of Companies","description":"Request a written quotation from Rockson — trading, travel or digital solutions. Structured so the first reply is a real quotation, not a question.","isPartOf":{"@id":"https://www.rocksongroupofcompanies.com/#organization"},"inLanguage":"en","dateModified":"2026-12-18"}</script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaleeq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261217footer1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=rockson1220">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I place an order with Rockson online?","acceptedAnswer":{"@type":"Answer","text":"Select your company, category and product or service on this page, enter the quantity and your details, then submit. A ready order message opens in WhatsApp — send it and our team will confirm rate, availability and delivery with you."}},{"@type":"Question","name":"What if I do not know the rate or price?","acceptedAnswer":{"@type":"Answer","text":"Leave the rate box blank. Your order will say the rate is to be confirmed, and our team will confirm today's rate on WhatsApp before anything is final."}},{"@type":"Question","name":"How do I pay for my order?","acceptedAnswer":{"@type":"Answer","text":"For B2B customers, payment is bill-to-bill: the previous bill must be cleared before the next delivery. Retail orders are cash on delivery. Service fees for tax and registration work are confirmed in writing before work starts."}},{"@type":"Question","name":"Is my order final when I submit this form?","acceptedAnswer":{"@type":"Answer","text":"No. Submitting only sends your order request on WhatsApp. The order becomes final after our team confirms the product, quantity, rate and delivery details with you."}},{"@type":"Question","name":"Can I order Chakki Atta or Multigrain Atta online?","acceptedAnswer":{"@type":"Answer","text":"Yes. Select Rockson Group of Enterprises, then the daal/chana/atta category and choose CHAKKI ATTA 5 KG or MULTI GRAIN ATTA 3 KG. Atta is supplied B2B in Lahore; today&rsquo;s rate is confirmed on WhatsApp before your order is final. See the full rice, grains &amp; atta product list first if you are unsure."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.rocksongroupofcompanies.com/"}, {"@type": "ListItem", "position": 2, "name": "Order Online", "item": "https://www.rocksongroupofcompanies.com/order.html"}]}</script>
 </head>
@@ -60,7 +60,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <h1>Place your order,<br>we confirm on WhatsApp</h1>
 <p class="lead" style="max-width:62ch">Fill this form and your complete order opens in WhatsApp. Our team will make the invoice and confirm your order. Payment policy: B2B bill-to-bill — previous bill clears before the next delivery. Retail: cash on delivery.</p>
 </div></section>
-<section style="background:linear-gradient(rgba(7,40,20,.55),rgba(7,40,20,.55)),url(assets/bg-greenery-wheat.jpg) center/cover fixed;padding:56px 0"><div class="wrap"><div style="max-width:680px;margin:auto">
+<section style="background:linear-gradient(rgba(7,40,20,.55),rgba(7,40,20,.55)),url(assets/hero-rice.jpg) center/cover fixed;padding:56px 0"><div class="wrap"><div style="max-width:680px;margin:auto">
 <style>.of{background:rgba(255,255,255,.97);border-radius:18px;padding:28px 26px;box-shadow:0 24px 60px rgba(0,0,0,.45)}.of label{display:block;margin:14px 0 4px;font-weight:700}.of input,.of select,.of textarea{width:100%;padding:12px;border:1px solid #bbb;border-radius:8px;box-sizing:border-box;font-size:16px}.of .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.of .item{border:1px solid #dbeafe;background:#f0f9ff;border-radius:12px;padding:12px;margin-top:12px}.of button{width:100%;padding:15px;border:0;border-radius:10px;font-size:17px;font-weight:700;cursor:pointer;margin-top:14px}.of .add{background:#e0f2fe;color:#075985}.of .send{background:#25D366;color:#fff}.of .total{font-size:20px;font-weight:700;text-align:right;margin-top:14px}.of .note{font-size:13px;color:#555}</style>
 <div class="of">
 <label>Customer Name *</label><input id="name" placeholder="Your name / shop name">
@@ -94,15 +94,15 @@ document.getElementById('items').appendChild(d);calc();}
 function calc(){var t=0;document.querySelectorAll('.item').forEach(function(i){t+=(+i.querySelector('.q').value||0)*(+i.querySelector('.r').value||0)});document.getElementById('total').textContent=t.toLocaleString();}
 function sendOrder(){var name=document.getElementById('name').value.trim(),phone=document.getElementById('phone').value.trim(),addr=document.getElementById('address').value.trim();
 if(document.querySelector('[name=website]').value)return;if(!name||phone.replace(/\D/g,'').length<10||!addr){alert('Name, valid mobile number (10+ digits) and address are required');return;}
-var comp=document.getElementById('company');var lines=['NEW ORDER — WEBSITE','Name: '+name,'Mobile: '+phone,'Company: '+comp.options[comp.selectedIndex].text,'','Items:'],n=0,total=0;
-document.querySelectorAll('.item').forEach(function(i){var p=i.querySelector('.p').value.trim();if(!p)return;n++;var q=+i.querySelector('.q').value||0,r=+i.querySelector('.r').value||0;total+=q*r;
+var comp=document.getElementById('company');var lines=['NEW ORDER — WEBSITE','Name: '+name,'Mobile: '+phone,'Company: '+comp.options[comp.selectedIndex].text,'','Items:'],n=0,total=0,mariaCount=0;
+document.querySelectorAll('.item').forEach(function(i){var p=i.querySelector('.p').value.trim();if(!p)return;n++;if(/umrah|bills? solution|tv setup|iptv/i.test(p))mariaCount++;if(/umrah|bills? solution|tv setup|iptv/i.test(p))mariaCount++;var q=+i.querySelector('.q').value||0,r=+i.querySelector('.r').value||0;total+=q*r;
 var cat=i.querySelector('.c').value.trim();lines.push(n+'. '+(cat?'['+cat+'] ':'')+p+' — Qty '+q+(r?' x PKR '+r.toLocaleString()+' = PKR '+(q*r).toLocaleString():' — Rate confirm karein'));});
 if(!n){alert('Please select at least one product');return;}
 if(total)lines.push('','Estimated Total: PKR '+total.toLocaleString());
 lines.push('','Delivery Address: '+addr);
 var notes=document.getElementById('notes').value.trim();if(notes)lines.push('Notes: '+notes);
 lines.push('','Please make the invoice and confirm my order. Thank you!');
-window.open('https://wa.me/923229412011?text='+encodeURIComponent(lines.join('\n')),'_blank');}
+window.open('https://wa.me/'+(mariaCount===n?'923218830655':'923229412011')+'?text='+encodeURIComponent(lines.join('\n')),'_blank');}
 addItem();
 </script>
 
