@@ -4,6 +4,21 @@ const dialog=document.getElementById('bulk-dialog');
 if(!dialog||!dialog.showModal)return;
 const button=document.querySelector('#bulk-open'), rows=document.getElementById('bulk-rows'), form=dialog.querySelector('form');
 const selected=new Map();
+// Keep the active quote reachable before the visitor makes a consent choice.
+const consent=document.getElementById('rock-cookie');
+if(consent){
+ const placeButton=()=>{
+  const height=consent.getBoundingClientRect().height;
+  if(height>0)button.style.bottom=(height+24)+'px';
+  else button.style.removeProperty('bottom');
+ };
+ placeButton();
+ if(window.ResizeObserver)new ResizeObserver(placeButton).observe(consent);
+ else{
+  window.addEventListener('resize',placeButton);
+  consent.addEventListener('click',()=>requestAnimationFrame(placeButton));
+ }
+}
 function update(){
  form.querySelector('output').textContent='';
  const n=selected.size;
