@@ -7,12 +7,15 @@ const search=one('#rock-find'),filter=one('#rock-filter');
 if(search){
  const cards=all('[data-entry]'),counter=one('#rock-count');
  const clean=t=>t.normalize('NFKD').toLowerCase().replace(/rawaiti|rawayti/g,'rawayati').replace(/daal/g,'dal').replace(/\bsela\b/g,'sella').replace(/[^\p{L}\d]/gu,'');
+ const titles=cards.map(el=>clean(el.querySelector('h2')?.textContent||''));
  const index=cards.map(el=>clean(el.dataset.entry+' '+el.textContent));
  function apply(){
   const words=search.value.trim().split(/\s+/).map(clean);
+  const exact=clean(search.value);
+  const match=exact && titles.some((t,i)=>t===exact&&(!filter||!filter.value||cards[i].dataset.category===filter.value));
   let n=0;
   cards.forEach((el,i)=>{
-   el.hidden=(filter&&filter.value&&filter.value!==el.dataset.category)||!words.every(w=>index[i].includes(w));
+   el.hidden=(filter&&filter.value&&filter.value!==el.dataset.category)||(match?titles[i]!==exact:!words.every(w=>index[i].includes(w)));
    if(!el.hidden)n++;
   });
   counter.textContent=n?n+' of '+cards.length+' '+counter.dataset.kind:'No match. Clear the filters or try a different spelling.';
