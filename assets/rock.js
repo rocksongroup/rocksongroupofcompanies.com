@@ -96,6 +96,21 @@ if(herePage!=='index.html' && !one('.r-tabs') && one('header.nav')){
   const inner=document.createElement('div');inner.className='r-tabs-in';
   const b=document.createElement('b');b.textContent=group;inner.append(b);
   for(const [label,href] of groups[group]){const a=document.createElement('a');a.href=href;a.textContent=label;if(href===herePage)a.className='on';inner.append(a)}
+  // Keep a single navigation row. Prefer section anchors on relevant pages.
+  for(const hub of all('.r-hub')){
+   for(const a of all('a',hub)){
+    const prev=Array.from(inner.querySelectorAll('a')).find(x=>x.pathname===a.pathname);
+    if(prev){if(a.hash)prev.href=a.href;continue}
+    if(a.pathname!==location.pathname)inner.append(a);
+   }
+   hub.remove();
+  }
+  inner.style.flexWrap='wrap';inner.style.minWidth='0';inner.style.gap='6px';
+  for(const a of all('a',inner)){
+   if(a.classList.contains('on'))a.setAttribute('aria-current','page');
+   a.style.whiteSpace='normal';
+   a.style.lineHeight='1.25';
+  }
   bar.append(inner); one('header.nav').after(bar);
  }
 }
