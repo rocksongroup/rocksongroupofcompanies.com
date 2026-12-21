@@ -72,3 +72,17 @@ header nav{align-items:center}
 header nav{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:thin;scrollbar-color:#7596ad #11284b}
 header nav a{flex:0 0 auto;min-height:40px;font-size:12px}
 }
+
+.service-browse{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(282px,100%),1fr));gap:22px;margin:20px 0 36px}
+.service-browse .category{overflow:hidden;border-radius:15px;background:white;border:1px solid #d5e2ef;box-shadow:0 4px 18px #12314b08}
+.category img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.category h3{font-size:1.18rem;color:#0b2d57;margin:18px 19px 10px;line-height:1.35}
+.category ul{list-style:none;padding:0;margin:0 18px 15px}
+.category li{padding:0;border-top:1px solid #e1eaf2}
+.category li a{display:flex;gap:10px;justify-content:space-between;align-items:center;min-height:45px;line-height:1.4;font-size:.95rem;font-weight:550;text-decoration:none;padding:12px 0;color:#074f88}
+.category li a:after{content:'→';color:#006a9c}
+.category li a:hover{text-decoration:underline}
+.category li a[dir=rtl]{line-height:2.1}
+.category li a[dir=rtl]:after{content:'←'}
+.category li a:focus-visible{outline-offset:0}
+.hero .example{display:block;font-size:13px;color:#d7eaf9;line-height:1.4;margin:14px 0 0}
