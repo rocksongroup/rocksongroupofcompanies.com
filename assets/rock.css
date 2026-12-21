@@ -131,3 +131,8 @@ header.nav .menu>a,header.nav .menu>.dd>a,.r-hub a,.btn{text-transform:uppercase
 .r-tabs b{color:#8FD8FA;font:900 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;white-space:nowrap}
 .r-tabs a{color:#fff!important;background:rgba(0,170,238,.18);border:1px solid rgba(143,216,250,.55);border-radius:999px;padding:8px 13px;font:800 12px/1 Inter,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none!important;white-space:nowrap}
 .r-tabs a:hover,.r-tabs a.on{background:#00AAEE;color:#031c3b!important}
+
+/* Urdu Nastaliq everywhere + CAPITAL dropdowns 2026-12-21 */
+.urdu,[lang="ur"],[dir="rtl"],:lang(ur),a[href="urdu-umrah-guide.html"]{font-family:'Jameel Noori Nastaleeq','Noori Nastaliq','Noto Nastaliq Urdu',serif!important;letter-spacing:0!important;text-transform:none!important}
+header.nav .menu .sub a{text-transform:uppercase!important}
+header.nav .menu .sub a[href="urdu-umrah-guide.html"],header.nav .menu .sub a[lang="ur"]{text-transform:none!important}

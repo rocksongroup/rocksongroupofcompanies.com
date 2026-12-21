@@ -1,5 +1,5 @@
 /* Rockson Group of Companies — site stylesheet */
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Nastaleeq+Urdu:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap');
 
 :root{
   --ink:#0A1628; --navy:#0B1A47; --navy2:#13275E; --sky:#03ACF0; --deep:#1086CE;
@@ -654,7 +654,7 @@ footer{font-size:.96rem;line-height:1.75}
 }
 
 /* Urdu Nastaleeq lines + capital/gap polish 2026-12-13 */
-.urdu{font-family:'Noto Nastaleeq Urdu','Noori Nastaleeq',serif;font-weight:500;direction:rtl;unicode-bidi:isolate;text-align:right;line-height:2.7;font-size:1.3rem;color:var(--navy);margin:.5em 0 1.1em;padding:.2em 0}
+.urdu{font-family:'Noto Nastaliq Urdu','Noori Nastaleeq',serif;font-weight:500;direction:rtl;unicode-bidi:isolate;text-align:right;line-height:2.7;font-size:1.3rem;color:var(--navy);margin:.5em 0 1.1em;padding:.2em 0}
 .dhero .urdu{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.45)}
 .tag,.eyebrow,.btn,.rate-row span,.pkg-dur h3{text-transform:uppercase;letter-spacing:.08em}
 .btn{letter-spacing:.04em}
@@ -1022,3 +1022,9 @@ body .pcard .btn.wa{background:#08654d!important;color:white!important;white-spa
 body .pcard h3{font-size:1.13rem;letter-spacing:-.015em}
 body .heroimg[data-product]{height:auto!important;max-height:420px;max-width:100%;margin:0 auto;display:block}
 @media(max-width:760px){body section.dhero.has-img .scrim{background:linear-gradient(155deg,#051b34e8,#041c37cf)!important}body section.dhero.bg-ent .scrim{background:linear-gradient(150deg,#332008ec,#352406d9)!important}body section.dhero h1{font-size:clamp(29px,8vw,39px)}body section.dhero .lead{font-size:16px}}
+
+/* Urdu Nastaliq everywhere + CAPITAL dropdowns 2026-12-21 */
+.urdu,[lang="ur"],[dir="rtl"],:lang(ur),a[href="urdu-umrah-guide.html"]{font-family:'Jameel Noori Nastaleeq','Noori Nastaliq','Noto Nastaliq Urdu',serif!important;letter-spacing:0!important;text-transform:none!important}
+html[lang="ur"] body,html[lang="ur"] h1,html[lang="ur"] h2,html[lang="ur"] h3,html[lang="ur"] p,html[lang="ur"] li,html[lang="ur"] a{font-family:'Jameel Noori Nastaleeq','Noori Nastaliq','Noto Nastaliq Urdu',serif!important;letter-spacing:0!important}
+header.nav .menu .sub a,header.nav .menu>a,header.nav .menu>.dd>a,.r-tabs a,.r-hub a{text-transform:uppercase!important}
+header.nav .menu .sub a[href="urdu-umrah-guide.html"],header.nav .menu .sub a[lang="ur"]{text-transform:none!important;font-size:1.05rem!important;line-height:2.2!important;text-align:right}
