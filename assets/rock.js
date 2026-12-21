@@ -79,16 +79,21 @@ for(const dd of all('header.nav .menu .dd')){
 }
 document.addEventListener('click',e=>{if(!e.target.closest('header.nav .menu .dd'))all('header.nav .menu .dd.open').forEach(o=>o.classList.remove('open'))});
 
-// CAPITAL short tabs on every page: all products/services
-if(!one('.r-tabs') && one('header.nav')){
- const groups=[['TOURS',[['UMRAH PACKAGES','travel-packages.html'],['TOUR & TRAVEL','travel.html'],['FLIGHTS','flights.html'],['VISA','travel-visa.html'],['URDU GUIDE','urdu-umrah-guide.html']]],
- ['DIGITAL',[['BILLS','services.html'],['TAX','digital-tax.html'],['IPTV SETUP','digital-iptv.html'],['DIGITAL STORE','digital.html'],['WEB DEVELOPMENT','website-development.html'],['SOCIAL MEDIA','social-media-management.html'],['COMPANY','digital-corporate.html'],['TRADEMARK','trademark.html'],['ALL SERVICES','services.html']]],
- ['TRADING',[['RICE & GRAINS','enterprises-rice.html'],['PRODUCTS','products.html'],['WHOLESALE','wholesale-inquiry.html'],['DEALER','dealer-registration.html'],['ORDER','order-help.html']]]];
- const bar=document.createElement('nav');bar.className='r-tabs';bar.setAttribute('aria-label','All Rockson products and services');
- const inner=document.createElement('div');inner.className='r-tabs-in';
- const here=location.pathname.split('/').pop()||'index.html';
- for(const [g,items] of groups){const b=document.createElement('b');b.textContent=g;inner.append(b);
-  for(const [label,href] of items){const a=document.createElement('a');a.href=href;a.textContent=label;if(href===here)a.className='on';inner.append(a)}}
- bar.append(inner); one('header.nav').after(bar);
+// CAPITAL short tabs: only the relevant group per page (no duplication with nav); none on homepage
+const herePage=location.pathname.split('/').pop()||'index.html';
+if(herePage!=='index.html' && !one('.r-tabs') && one('header.nav')){
+ const groups={TOURS:[['UMRAH PACKAGES','travel-packages.html'],['TOUR & TRAVEL','travel.html'],['FLIGHTS','flights.html'],['VISA','travel-visa.html'],['URDU GUIDE','urdu-umrah-guide.html']],
+ DIGITAL:[['TAX','digital-tax.html'],['IPTV SETUP','digital-iptv.html'],['DIGITAL STORE','digital.html'],['WEB DEVELOPMENT','website-development.html'],['SOCIAL MEDIA','social-media-management.html'],['COMPANY','digital-corporate.html'],['TRADEMARK','trademark.html'],['ALL SERVICES','services.html']],
+ TRADING:[['RICE & GRAINS','enterprises-rice.html'],['PRODUCTS','products.html'],['WHOLESALE','wholesale-inquiry.html'],['DEALER','dealer-registration.html'],['ORDER','order-help.html']]};
+ const group=/^(travel|flights|umrah|urdu-umrah|hajj|hotel|transportation)/.test(herePage)?'TOURS'
+  :/^(digital|services|trademark|legal|website|social|bill|tax|ntn|fbr|secp|logo|ngo|partnership|private|public|single|sole|software|company-registration)/.test(herePage)?'DIGITAL'
+  :/^(enterprises|products|product-|grain-|wholesale|dealer|order|rice-|delivery)/.test(herePage)?'TRADING':null;
+ if(group){
+  const bar=document.createElement('nav');bar.className='r-tabs';bar.setAttribute('aria-label','Rockson '+group.toLowerCase()+' pages');
+  const inner=document.createElement('div');inner.className='r-tabs-in';
+  const b=document.createElement('b');b.textContent=group;inner.append(b);
+  for(const [label,href] of groups[group]){const a=document.createElement('a');a.href=href;a.textContent=label;if(href===herePage)a.className='on';inner.append(a)}
+  bar.append(inner); one('header.nav').after(bar);
+ }
 }
 })();
