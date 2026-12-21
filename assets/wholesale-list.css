@@ -23,3 +23,9 @@ body:has(#bulk-dialog[open]){overflow:hidden}
 #bulk-dialog:not([open]),#bulk-open[hidden]{display:none!important}
 #rockson-grains .bulk-add{font-size:14px;flex:1 1 auto;white-space:nowrap}
 @media(max-width:550px){#rockson-grains .bulk-add{flex-basis:100%}}
+
+#bulk-preview{margin:16px 0 0;padding:12px;border:1px solid #c7dbe9;background:#f2f7fc;border-radius:10px}
+#bulk-preview summary{font-size:15px;font-weight:700;color:#104778;cursor:pointer}
+#bulk-text{border:1px solid #849bb6;border-radius:6px;line-height:1.5;padding:10px;margin:12px 0;background:#fff}
+#bulk-dialog #bulk-copy{min-height:42px}
+#rockson-grains [data-category="Other supplies"] .r-links a:last-child{flex:1 1 100%;background:#00634d}

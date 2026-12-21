@@ -4,6 +4,29 @@ const dialog=document.getElementById('bulk-dialog');
 if(!dialog||!dialog.showModal)return;
 const button=document.querySelector('#bulk-open'), rows=document.getElementById('bulk-rows'), form=dialog.querySelector('form');
 const selected=new Map();
+const preview=document.getElementById('bulk-preview'), draft=document.getElementById('bulk-text');
+const status=form.querySelector('output');
+function showMessage(){
+ const lines=['Assalam-o-Alaikum Rockson, please quote for the following wholesale items.',
+ 'Business: '+form.elements.business.value.trim(),'Delivery city: '+form.elements.city.value.trim()];
+ let riceBags=0;
+ for(const {name,rice,input} of selected.values()){
+  const qty=input.value.trim();
+  lines.push('• '+name+' — '+(qty||'[quantity]')+(rice?' bags × 25 kg':''));
+  if(rice&&qty)riceBags+=input.valueAsNumber;
+ }
+ if(riceBags)lines.push('Rice total: '+riceBags+' bags ('+(25*riceBags)+' kg)');
+ const note=form.elements.notes.value.trim();
+ if(note)lines.push('Notes: '+note);
+ lines.push('Please confirm the price, availability, freight and delivery date in writing.');
+ draft.value=lines.join('\n');
+}
+const copy=document.getElementById('bulk-copy');
+copy.onclick=async()=>{
+ showMessage();
+ try{await navigator.clipboard.writeText(draft.value);status.textContent='Message copied.'}
+ catch{draft.focus();draft.select();status.textContent='Select Copy on your device.'}
+};
 // Keep the active quote reachable before the visitor makes a consent choice.
 const consent=document.getElementById('rock-cookie');
 if(consent){
@@ -20,6 +43,7 @@ if(consent){
  }
 }
 function update(){
+ showMessage();
  form.querySelector('output').textContent='';
  const n=selected.size;
  button.hidden=n===0;
@@ -37,6 +61,13 @@ function remove(id){
 }
 document.querySelectorAll('#rockson-grains article[data-category]').forEach(card=>{
  const link=card.querySelector('a.r-item'), id=link.getAttribute('href'),name=card.querySelector('h2').textContent.trim(),rice=card.dataset.category==='Rice';
+ if(card.dataset.category==='Other supplies'){
+  const ask=document.createElement('a');
+  ask.textContent='Ask about supply';
+  ask.href='https://wa.me/923229412011?text='+encodeURIComponent('Assalam-o-Alaikum Rockson, please share available items and packing options for '+name+'.');
+  card.querySelector('.r-links').append(ask);
+  return;
+ }
  const btn=document.createElement('button');
  btn.type='button';btn.className='bulk-add';btn.setAttribute('aria-label','Include '+name+' in quote request');btn.setAttribute('aria-pressed','false');btn.textContent='Add to quote';
  card.querySelector('.r-links').append(btn);
@@ -46,16 +77,16 @@ document.querySelectorAll('#rockson-grains article[data-category]').forEach(card
   row.className='bulk-row';
   label.textContent=name+(rice?' · 25 kg bags':' · quantity and unit');
   input.type=rice?'number':'text';input.required=true;input.maxLength=45;
-  if(rice){input.min='1';input.step='1';input.value='10'}else{input.placeholder='e.g. 50 kg';input.pattern='[0-9]+(?:[.][0-9]+)?\\s*[^0-9.\\s].*';input.title='Use a quantity and a unit, e.g. 50 kg'}
+  if(rice){input.min='1';input.step='1';input.value='10'}else{input.placeholder='e.g. 50 kg';input.pattern='[0-9]+(?:[.][0-9]+)?\\s*\\p{L}.*';input.title='Use a quantity and a unit, e.g. 50 kg'}
   rm.type='button';rm.textContent='Remove';rm.setAttribute('aria-label','Remove '+name);rm.onclick=()=>{remove(id);if(dialog.open)dialog.querySelector('input').focus()};
   label.append(input);row.append(label,rm);rows.append(row);
   selected.set(id,{btn,row,input,name,rice});
   btn.textContent='Added ✓';btn.setAttribute('aria-pressed','true');update();
  });
 });
-button.onclick=()=>{dialog.showModal();dialog.scrollTop=0};
+button.onclick=()=>{showMessage();dialog.showModal();dialog.scrollTop=0};
 dialog.querySelector('#bulk-close').onclick=()=>dialog.close();
-form.addEventListener('input',e=>{e.target.setCustomValidity('');form.querySelector('output').textContent=''});
+form.addEventListener('input',e=>{showMessage();e.target.setCustomValidity('');form.querySelector('output').textContent=''});
 form.onsubmit=e=>{
  e.preventDefault();
  if(!selected.size)return;
@@ -67,20 +98,13 @@ form.onsubmit=e=>{
  for(const it of selected.values()){
   if(!it.rice && !(parseFloat(it.input.value)>0)){it.input.setCustomValidity('Enter a quantity greater than zero.');it.input.reportValidity();return}
  }
- const lines=['Assalam-o-Alaikum Rockson, please quote for the following wholesale items.',
- 'Business: '+form.elements.business.value.trim(),'Delivery city: '+form.elements.city.value.trim()];
- for(const {name,rice,input} of selected.values()){
-  lines.push('• '+name+' — '+input.value.trim()+(rice?' bags × 25 kg ('+(25*input.valueAsNumber)+' kg)':''));
- }
- const note=form.elements.notes.value.trim();
- if(note)lines.push('Notes: '+note);
- lines.push('Please confirm the price, availability, freight and delivery date in writing.');
- const msg=encodeURIComponent(lines.join('\n')), email=e.submitter?.value==='email';
+ showMessage();
+ const msg=encodeURIComponent(draft.value), email=e.submitter?.value==='email';
  const url=(email?'mailto:info@rocksongroupofcompanies.com?subject=Wholesale%20quotation&body=':'https://wa.me/923229412011?text=')+msg;
  if(url.length>1900){
-  const area=document.createElement('textarea');area.value=lines.join('\n');area.readOnly=true;area.rows=7;area.setAttribute('aria-label','Quote text to copy');
-  form.querySelector('output').replaceChildren('Your draft is long. Copy it into '+(email?'an email to info@rocksongroupofcompanies.com.':'WhatsApp on +92 322 9412011.'),area);
-  area.focus();area.select();return;
+  preview.open=true;
+  status.textContent='Use Copy message above and paste it into '+(email?'an email to info@rocksongroupofcompanies.com.':'WhatsApp on +92 322 9412011.');
+  draft.focus();draft.select();return;
  }
  location.href=url;
 };
