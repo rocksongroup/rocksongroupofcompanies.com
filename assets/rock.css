@@ -1,0 +1,100 @@
+/* Rockson purchasing, service and travel pages */
+:root{--r-ink:#0b2447;--r-sub:#405573;--r-act:#09549a;--r-edge:#dbe5ee}
+.r-main{color:var(--r-ink);background:#f3f7fb;min-height:65vh;padding-bottom:52px}
+.r-body{width:min(1160px,91%);margin-inline:auto}
+.r-hero{background:#081b37;color:#fff;position:relative;isolation:isolate;overflow:hidden}
+.r-hero>img,.r-newbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right 47%;z-index:-2}
+.r-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#051934 0%,#061b37ee 25%,#071d39aa 47%,#0b204006 76%)}
+.r-hero .r-body{padding-block:clamp(32px,5vw,69px)}
+.r-brand{display:flex;gap:14px;align-items:center;font:700 14px/1.4 Inter,Arial,sans-serif;letter-spacing:.02em;color:#cbeaff}
+.r-brand img{width:60px;height:60px}
+.r-hero h1,.r-main .r-h1{font:750 clamp(32px,4.1vw,58px)/1.09 Inter,Arial,sans-serif;letter-spacing:-.035em;margin:22px 0 12px;max-width:18ch;color:inherit;text-wrap:balance}
+.r-hero .r-body>p{font-size:clamp(16px,1.45vw,19px);line-height:1.6;max-width:min(52ch,54%);margin:0 0 23px;color:#ebf5ff}
+.r-main h2,.r-title{font:720 clamp(21px,2vw,29px)/1.25 Inter,Arial,sans-serif;letter-spacing:-.025em;color:var(--r-ink);margin:0 0 12px}
+.r-main p,.r-main li{color:var(--r-sub);font-size:16px;line-height:1.65}
+.r-links{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}
+.r-link,.r-links>a,.r-main .r-button,.r-main .r-ghost{display:inline-flex;align-items:center;justify-content:center;width:fit-content;cursor:pointer;text-decoration:none;color:white;background:#075391;border:1px solid transparent;padding:13px 18px;border-radius:9px;font:700 15px/1.35 Inter,Arial,sans-serif;min-height:45px;text-align:center}
+.r-hero .r-links>a:first-child{background:#9ce2ff;color:#05213f}
+.r-hero .r-links>a+a{border-color:#a9bfd7;background:#0b27429c;color:white}
+.r-main .r-button{background:#00634d;color:white}
+.r-main .r-ghost{background:white;color:var(--r-act);border-color:#b3c8dc}
+.r-link:hover,.r-links>a:hover,.r-main .r-button:hover,.r-main .r-ghost:hover{background:#0b315e!important;color:#fff!important}
+.r-main :focus-visible,.r-links>a:focus-visible{outline:3px solid #0384c8;outline-offset:3px}
+.r-hub{padding:16px 0;border-bottom:1px solid #c7dbe9;background:#eff7fc}
+.r-hub .r-body{display:flex;gap:10px 25px;flex-wrap:wrap;align-items:center}
+.r-hub a,.r-main a:not(.r-link,.r-links>a,.r-ghost,.r-button,.r-item){color:#064f89;font-size:15px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.r-hub a[lang=ur]{font:600 18px/2.45 'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif}
+.r-cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,54px);align-items:start;padding-top:36px}
+.r-box,.r-tile,.r-article{background:white;border:1px solid var(--r-edge);padding:clamp(18px,3vw,34px);border-radius:18px;min-width:0;box-shadow:0 5px 20px #17345208}
+.r-body>div,.r-cols>*{min-width:0}
+.r-main .r-box p,.r-main .r-tile p,.r-main .r-description{margin:8px 0 18px}
+.r-main .r-meta{font:700 13px/1.6 Inter,Arial,sans-serif;letter-spacing:.06em;color:#12699e;text-transform:uppercase;margin:0 0 10px}
+.r-box label,.r-field{display:block;font:650 15px/1.45 Inter,Arial,sans-serif;margin-bottom:15px;color:#0b2746}
+.r-box input,.r-box select,.r-box textarea,.r-field input,.r-field select{display:block;width:100%;min-height:46px;padding:11px 12px;background:#fff;border:1px solid #b3c5d6;color:#122841;margin-top:6px;box-sizing:border-box;border-radius:8px;font:400 16px/1.4 Inter,Arial,sans-serif}
+.r-box textarea{resize:vertical}
+.r-main .r-tip{font-size:14px;line-height:1.6;margin:12px 0 0;color:#4c6076}
+.r-label{color:#385573;letter-spacing:normal;font-size:13px;font-weight:400}
+.r-info{padding:18px 22px;margin:18px 0;border-left:4px solid #0579b2;border-radius:0 14px 14px 0;background:#e4f1fb}
+.r-main .r-info p{margin:0}
+.r-main img{max-width:100%}
+.r-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:18px 0 34px}
+.r-tile{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.r-item{display:block;background:white;color:inherit;text-decoration:none}
+.r-item img{display:block;margin:auto;height:220px;width:100%;object-fit:contain;padding:15px;transition:transform .18s ease}
+.r-item:hover img{transform:scale(1.035)}
+.r-pad{padding:19px 21px 22px;border-top:1px solid #e0eaf2;display:flex;flex-direction:column;flex:1}
+.r-main .r-pad h2{font-size:21px;line-height:1.26;overflow-wrap:anywhere}
+.r-main .r-pad p{font-size:15px;flex:1;margin:0 0 15px}
+.r-pad .r-links>a{font-size:14px;padding:10px 13px;min-height:44px}
+.r-pad .r-links{gap:8px}
+.r-tools{display:flex;gap:16px;align-items:end;flex-wrap:wrap;padding-top:32px}
+.r-field{flex:1 1 210px;margin:0}
+.r-field:first-child{flex-grow:2}
+.r-tile[hidden],.r-main [hidden]{display:none!important}
+.r-toolbar{padding:24px 0;display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px}
+.r-main .r-toolbar a{font-size:14px}
+.r-main .r-h1{font-size:clamp(29px,3.6vw,44px);max-width:none;margin:0 0 12px}
+.r-shot{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;border:1px solid var(--r-edge)}
+.r-main figure{margin:0 0 16px}
+.r-main .r-tile .r-scene{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.r-main .r-article{max-width:850px;margin:30px auto 0;padding:clamp(18px,4.4vw,56px)}
+.urGuide,.urGuide *{font-family:'Jameel Noori Nastaleeq','Noori Nastaliq','Noto Nastaliq Urdu',serif!important;letter-spacing:0!important;text-transform:none!important}
+.r-main .urGuide p,.r-main .urGuide a{font-size:clamp(18px,2vw,21px)!important;line-height:2.55!important;color:#233956;margin:10px 0 19px}
+.r-main .urGuide a{color:#07568a!important;text-decoration:underline;text-underline-offset:6px!important}
+.urGuide h1,.urGuide h2{font-size:clamp(24px,3vw,32px)!important;line-height:2.25!important;margin:20px 0 12px;color:#0a2b54;scroll-margin-top:100px}
+.urGuide h1{font-size:clamp(28px,3.7vw,42px)!important}
+.urGuide aside{background:#e7f4ff;border-radius:15px;padding:8px 20px}
+.r-main #items-list,.r-main #request,.r-main [id]{scroll-margin-top:110px}
+.r-photo-panel{position:relative;isolation:isolate;background:#091c38!important}
+.r-photo-panel .r-newbg{z-index:0}
+body .r-photo-panel.dhero .scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#071a34fa 8%,#071a34e3 32%,#08183180 59%,transparent 90%)!important}
+.r-photo-panel .wrap{position:relative;z-index:2}
+.r-photo-panel .wrap>*{max-width:55%!important}
+.r-photo-panel .wrap>img{max-width:90px!important}
+.r-photo-panel .wrap>a{width:fit-content}
+.r-main .r-actions{display:flex;gap:10px;flex-wrap:wrap}
+body .menu .sub{min-width:232px}
+body .menu .dd:focus-within .sub{display:block;visibility:visible;opacity:1;pointer-events:auto;transform:none}
+@media(max-width:990px){.r-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.r-cols{gap:20px}.r-hero>img,.r-newbg{object-position:68% center}}
+@media(max-width:760px){
+.r-cols{grid-template-columns:1fr;padding-top:20px}
+.r-hero>img,body section.dhero.r-photo-panel>.r-newbg{position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:16/9;z-index:0}
+body section.dhero.r-photo-panel{padding-top:0!important}
+body section.dhero.r-photo-panel .wrap{padding-top:25px}
+body section.dhero.r-photo-panel .wrap>*{max-width:100%!important}
+body section.dhero.r-photo-panel .wrap>img{max-width:88px!important}
+.r-hero:after,body section.dhero.r-photo-panel .scrim{display:none}
+.r-hero .r-body{padding-block:24px 30px}
+.r-hero .r-body>p,.r-hero h1{max-width:none}
+.r-brand img{height:42px;width:42px}
+.r-links{gap:10px}
+.r-hub .r-body{gap:9px 17px}
+.r-hub a{font-size:14px}
+.r-tools{gap:10px;padding-top:20px}
+.r-item img{height:182px}
+.r-pad{padding:15px}
+.r-main .r-pad h2{font-size:19px}
+}
+@media(max-width:570px){.r-grid{grid-template-columns:1fr;gap:14px}.r-item img{height:209px}.r-field{flex-basis:100%}.r-main .r-links .r-link{width:100%}}
+
+.r-tax-img{height:auto;width:100%;border-radius:12px}
