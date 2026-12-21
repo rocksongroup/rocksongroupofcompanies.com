@@ -22,7 +22,7 @@ for(const im of images){
  flip.onclick=()=>{
    details=!details;
    pic.src=details?im.src.replace('/assets/','/assets/card-').replace('.jpg','.webp'):im.src;
-   pic.alt=details?item.querySelector('h3').textContent+' · '+item.querySelector('.pmeta').textContent+' · WhatsApp 0322-9412011':im.alt;
+   pic.alt=details?item.querySelector('h3').textContent+' · '+item.querySelector('.pmeta').textContent+' · WhatsApp +92 322 9412011':im.alt;
    flip.textContent=details?'View original photo':'View product card';
  };
  dialog.showModal()};
