@@ -7,7 +7,7 @@ const search=one('#rock-find'),filter=one('#rock-filter');
 if(search){
  const cards=all('[data-entry]'),counter=one('#rock-count');
  const clean=t=>t.normalize('NFKD').toLowerCase().replace(/rawaiti|rawayti/g,'rawayati').replace(/daal/g,'dal').replace(/\bsela\b/g,'sella').replace(/[^\p{L}\d]/gu,'');
- const titles=cards.map(el=>clean(el.querySelector('h2')?.textContent||''));
+ const titles=cards.map(el=>clean(el.querySelector('h2,h3')?.textContent||''));
  const index=cards.map(el=>clean(el.dataset.entry+' '+el.textContent));
  function apply(){
   const words=search.value.trim().split(/\s+/).map(clean);
@@ -18,6 +18,9 @@ if(search){
    el.hidden=(filter&&filter.value&&filter.value!==el.dataset.category)||(match?titles[i]!==exact:!words.every(w=>index[i].includes(w)));
    if(!el.hidden)n++;
   });
+  for(const group of all('.rock-service-group')){
+   group.hidden=!one('article:not([hidden])',group);
+  }
   counter.textContent=n?n+' of '+cards.length+' '+counter.dataset.kind:'No match. Clear the filters or try a different spelling.';
  }
  if(filter){if(Array.from(filter.options).some(o=>o.value===query.get('category')))filter.value=query.get('category');filter.onchange=apply}

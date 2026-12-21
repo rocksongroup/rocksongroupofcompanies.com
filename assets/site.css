@@ -1,6 +1,4 @@
 /* Rockson Group of Companies — site stylesheet */
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap');
-
 :root{
   --ink:#0A1628; --navy:#0B1A47; --navy2:#13275E; --sky:#03ACF0; --deep:#1086CE;
   --cream:#F7F4EE; --paper:#fff; --line:#E3E0D8; --muted:#5B6880;
