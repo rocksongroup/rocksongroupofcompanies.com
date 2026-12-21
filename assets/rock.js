@@ -61,4 +61,21 @@ for(const form of all('.r-form')){
   location.href=url;
  });
 }
+
+// Homepage nav dropdowns: first tap/click opens sub-options, second follows link (touch laptops/tablets)
+for(const dd of all('header.nav .menu .dd')){
+ const link=dd.querySelector(':scope > a'); if(!link)continue;
+ link.setAttribute('aria-haspopup','true'); link.setAttribute('aria-expanded','false');
+ link.addEventListener('click',e=>{
+  if(window.innerWidth<1025)return;
+  if(!dd.classList.contains('open') && window.matchMedia('(hover: none)').matches){
+   e.preventDefault();
+   all('header.nav .menu .dd.open').forEach(o=>{o.classList.remove('open');o.querySelector(':scope > a')?.setAttribute('aria-expanded','false')});
+   dd.classList.add('open'); link.setAttribute('aria-expanded','true');
+  }
+ });
+ dd.addEventListener('mouseenter',()=>link.setAttribute('aria-expanded','true'));
+ dd.addEventListener('mouseleave',()=>{dd.classList.remove('open');link.setAttribute('aria-expanded','false')});
+}
+document.addEventListener('click',e=>{if(!e.target.closest('header.nav .menu .dd'))all('header.nav .menu .dd.open').forEach(o=>o.classList.remove('open'))});
 })();
