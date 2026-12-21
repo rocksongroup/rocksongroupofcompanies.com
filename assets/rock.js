@@ -7,12 +7,15 @@ const search=one('#rock-find'),filter=one('#rock-filter');
 if(search){
  const cards=all('[data-entry]'),counter=one('#rock-count');
  const clean=t=>t.normalize('NFKD').toLowerCase().replace(/rawaiti|rawayti/g,'rawayati').replace(/daal/g,'dal').replace(/\bsela\b/g,'sella').replace(/[^\p{L}\d]/gu,'');
+ const titles=cards.map(el=>clean(el.querySelector('h2')?.textContent||''));
  const index=cards.map(el=>clean(el.dataset.entry+' '+el.textContent));
  function apply(){
   const words=search.value.trim().split(/\s+/).map(clean);
+  const exact=clean(search.value);
+  const match=exact && titles.some((t,i)=>t===exact&&(!filter||!filter.value||cards[i].dataset.category===filter.value));
   let n=0;
   cards.forEach((el,i)=>{
-   el.hidden=(filter&&filter.value&&filter.value!==el.dataset.category)||!words.every(w=>index[i].includes(w));
+   el.hidden=(filter&&filter.value&&filter.value!==el.dataset.category)||(match?titles[i]!==exact:!words.every(w=>index[i].includes(w)));
    if(!el.hidden)n++;
   });
   counter.textContent=n?n+' of '+cards.length+' '+counter.dataset.kind:'No match. Clear the filters or try a different spelling.';
@@ -93,6 +96,21 @@ if(herePage!=='index.html' && !one('.r-tabs') && one('header.nav')){
   const inner=document.createElement('div');inner.className='r-tabs-in';
   const b=document.createElement('b');b.textContent=group;inner.append(b);
   for(const [label,href] of groups[group]){const a=document.createElement('a');a.href=href;a.textContent=label;if(href===herePage)a.className='on';inner.append(a)}
+  // Keep a single navigation row. Prefer section anchors on relevant pages.
+  for(const hub of all('.r-hub')){
+   for(const a of all('a',hub)){
+    const prev=Array.from(inner.querySelectorAll('a')).find(x=>x.pathname===a.pathname);
+    if(prev){if(a.hash)prev.href=a.href;continue}
+    if(a.pathname!==location.pathname)inner.append(a);
+   }
+   hub.remove();
+  }
+  inner.style.flexWrap='wrap';inner.style.minWidth='0';inner.style.gap='6px';
+  for(const a of all('a',inner)){
+   if(a.classList.contains('on'))a.setAttribute('aria-current','page');
+   a.style.whiteSpace='normal';
+   a.style.lineHeight='1.25';
+  }
   bar.append(inner); one('header.nav').after(bar);
  }
 }
