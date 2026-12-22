@@ -7,13 +7,13 @@
  "theme_color": "#0e3a6e",
  "icons": [
   {
-   "src": "assets/icon-rockson.svg",
+   "src": "assets/icon-rockson.svg?v=final-logo-20261222",
    "sizes": "any",
    "type": "image/svg+xml",
    "purpose": "any"
   },
   {
-   "src": "favicon.svg",
+   "src": "favicon.svg?v=final-logo-20261222",
    "sizes": "any",
    "type": "image/svg+xml",
    "purpose": "any"
