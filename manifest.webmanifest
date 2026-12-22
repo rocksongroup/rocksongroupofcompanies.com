@@ -3,18 +3,20 @@
  "short_name": "Rockson",
  "start_url": "/",
  "display": "standalone",
- "background_color": "#0B1A47",
- "theme_color": "#0B1A47",
+ "background_color": "#0e3a6e",
+ "theme_color": "#0e3a6e",
  "icons": [
   {
-   "src": "assets/icon-192.png",
-   "sizes": "192x192",
-   "type": "image/png"
+   "src": "assets/icon-rockson.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
   },
   {
-   "src": "assets/icon-512.png",
-   "sizes": "512x512",
-   "type": "image/png"
+   "src": "favicon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
   }
  ]
 }

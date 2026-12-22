@@ -1026,3 +1026,11 @@ body .heroimg[data-product]{height:auto!important;max-height:420px;max-width:100
 html[lang="ur"] body,html[lang="ur"] h1,html[lang="ur"] h2,html[lang="ur"] h3,html[lang="ur"] p,html[lang="ur"] li,html[lang="ur"] a{font-family:'Jameel Noori Nastaleeq','Noori Nastaliq','Noto Nastaliq Urdu',serif!important;letter-spacing:0!important}
 header.nav .menu .sub a,header.nav .menu>a,header.nav .menu>.dd>a,.r-tabs a,.r-hub a{text-transform:uppercase!important}
 header.nav .menu .sub a[href="urdu-umrah-guide.html"],header.nav .menu .sub a[lang="ur"]{text-transform:none!important;font-size:1.05rem!important;line-height:2.2!important;text-align:right}
+
+/* Final single Rockson logo 2026-12-22: navy on light, white on dark, R box + ROCKSON */
+.blogo-img,.blogo img{width:42px!important;height:54px!important}
+@media(max-width:560px){.blogo-img,.blogo img{width:36px!important;height:46px!important}}
+.fbrand img.fbrand-logo{width:96px!important;height:124px!important}
+.fproject img{width:40px!important;height:52px!important}
+@media(max-width:640px){.fproject img{width:34px!important;height:44px!important}}
+.dhero img.dlogo{width:64px!important;height:82px!important}
