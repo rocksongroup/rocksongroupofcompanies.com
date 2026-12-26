@@ -6,22 +6,38 @@ const query=new URLSearchParams(location.search);
 const search=one('#rock-find'),filter=one('#rock-filter');
 if(search){
  const cards=all('[data-entry]'),counter=one('#rock-count');
- const clean=t=>t.normalize('NFKD').toLowerCase().replace(/rawaiti|rawayti/g,'rawayati').replace(/daal/g,'dal').replace(/\bsela\b/g,'sella').replace(/[^\p{L}\d]/gu,'');
+ // Keep local spelling variants with each card. Normalise keyboard differences on both sides.
+ const clean=t=>t.normalize('NFKD').toLowerCase()
+   .replace(/[۰-۹٠-٩]/g,d=>String(d.charCodeAt(0)&15))
+   .replace(/ي|ى/g,'ی').replace(/ك/g,'ک').replace(/ه/g,'ہ')
+   .replace(/[\p{M}ـ]/gu,'')
+   .replace(/rawaiti|rawayti/g,'rawayati').replace(/daal/g,'dal').replace(/\bsela\b/g,'sella')
+   .replace(/[^\p{L}\d]/gu,'');
  const titles=cards.map(el=>clean(el.querySelector('h2,h3')?.textContent||''));
- const index=cards.map(el=>clean(el.dataset.entry+' '+el.textContent));
+ const index=cards.map((el,i)=>[titles[i],clean(el.dataset.entry),clean(one('.r-pad p',el)?.textContent||'')]);
  function apply(){
-  const words=search.value.trim().split(/\s+/).map(clean);
+  const words=search.value.trim().split(/\s+/).map(clean).filter(Boolean);
   const exact=clean(search.value);
-  const match=exact && titles.some((t,i)=>t===exact&&(!filter||!filter.value||cards[i].dataset.category===filter.value));
+  const inCategory=el=>!filter?.value||filter.value===el.dataset.category;
+  // Prefer the full name, then a phrase such as "dal chana", then terms in any order.
+  const match=exact && cards.some((el,i)=>inCategory(el)&&titles[i]===exact);
+  const hasPhrase=i=>index[i].some(text=>text.includes(exact));
+  const phrase=!match&&words.length>1&&cards.some((el,i)=>inCategory(el)&&hasPhrase(i));
   let n=0;
   cards.forEach((el,i)=>{
-   el.hidden=(filter&&filter.value&&filter.value!==el.dataset.category)||(match?titles[i]!==exact:!words.every(w=>index[i].includes(w)));
+   const relevant=match?titles[i]===exact:phrase?hasPhrase(i):words.every(w=>index[i].some(text=>text.includes(w)));
+   el.hidden=!inCategory(el)||!relevant;
    if(!el.hidden)n++;
   });
   for(const group of all('.rock-service-group')){
    group.hidden=!one('article:not([hidden])',group);
   }
   counter.textContent=n?n+' of '+cards.length+' '+counter.dataset.kind:'No match. Clear the filters or try a different spelling.';
+  if(!n&&/[\u0600-\u06ff]/.test(search.value)){
+   const hint=document.createElement('span');
+   hint.lang='ur';hint.dir='rtl';hint.textContent='کوئی نتیجہ نہیں ملا۔ فلٹر ہٹائیں یا نام بدل کر تلاش کریں۔';
+   counter.replaceChildren(hint);
+  }
  }
  if(filter){if(Array.from(filter.options).some(o=>o.value===query.get('category')))filter.value=query.get('category');filter.onchange=apply}
  search.addEventListener('input',apply);
@@ -46,6 +62,7 @@ for(const form of all('.r-form')){
    }
  }
  if(product)product.addEventListener('change',update);
+ form.addEventListener('input',()=>{const note=one('.r-note',form);if(note){note.hidden=true;note.replaceChildren()}});
  if(qty)qty.addEventListener('input',update);
  update();
  form.addEventListener('submit',event=>{
@@ -107,6 +124,13 @@ if(herePage!=='index.html' && !one('.r-tabs') && one('header.nav')){
     if(a.pathname!==location.pathname)inner.append(a);
    }
    hub.remove();
+  }
+  if(group==='TRADING' && !one('a[href="https://wa.me/c/923229412011"]')){
+   const catalogue=document.createElement('a');
+   catalogue.href='https://wa.me/c/923229412011';
+   catalogue.target='_blank';catalogue.rel='noopener noreferrer';
+   catalogue.textContent='WhatsApp catalogue';
+   inner.append(catalogue);
   }
   inner.style.flexWrap='wrap';inner.style.minWidth='0';inner.style.gap='6px';
   for(const a of all('a',inner)){

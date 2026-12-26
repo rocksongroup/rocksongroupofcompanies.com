@@ -36,7 +36,7 @@
 <link rel="stylesheet" href="assets/site.css?v=final-logo-20261222">
 
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Rockson", "item": "https://www.rocksongroupofcompanies.com/"}, {"@type": "ListItem", "position": 2, "name": "Request a Quote \u2014 Rockson Group of Companies", "item": "https://www.rocksongroupofcompanies.com/quote.html"}]}</script><link rel="stylesheet" href="assets/rock.css?v=visual21g"><script defer src="assets/consent.js?v=1221d"></script><meta name="twitter:image" content="https://www.rocksongroupofcompanies.com/assets/scene-tax-1664.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Rockson", "item": "https://www.rocksongroupofcompanies.com/"}, {"@type": "ListItem", "position": 2, "name": "Request a Quote \u2014 Rockson Group of Companies", "item": "https://www.rocksongroupofcompanies.com/quote.html"}]}</script><link rel="stylesheet" href="assets/rock.css?v=search27"><script defer src="assets/consent.js?v=1221d"></script><meta name="twitter:image" content="https://www.rocksongroupofcompanies.com/assets/scene-tax-1664.webp">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="assets/icon-rockson.svg"><link rel="manifest" href="manifest.webmanifest"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I contact Rockson?", "acceptedAnswer": {"@type": "Answer", "text": "Trading and products: WhatsApp +92 322 9412011. All other services: WhatsApp +92 321 8830655. Email: info@rocksongroupofcompanies.com. Corporate office: P-41, Paradise Floor, Siddique Trade Centre, Gulberg, Lahore."}}, {"@type": "Question", "name": "When is my order or booking confirmed?", "acceptedAnswer": {"@type": "Answer", "text": "Only after scope, price and terms are confirmed in writing and payment is made into the company account printed on your invoice. Never pay a personal account."}}]}</script></head>
 <body class="co-group">
 
@@ -51,12 +51,12 @@
   </div>
 </header>
 
-<section class="dhero bg-navy has-img r-photo-panel"><img class="r-newbg" src="assets/scene-tax-1664.webp" width="1664" height="936" alt="Request a Quote — Rockson Group of Companies - Scene Tax 1664 - Rockson Group of Companies Lahore" fetchpriority="high" srcset="assets/scene-tax-480.webp 480w, assets/scene-tax-840.webp 840w, assets/scene-tax-1664.webp 1664w, assets/scene-tax-3840.webp 3840w" sizes="100vw"><div class="scrim"></div><div class="wrap">
+<section class="dhero bg-navy has-img r-photo-panel"><img class="r-newbg" src="assets/scene-tax-1664.webp" width="1664" height="936" alt="An accountant reviewing figures with a calculator" fetchpriority="high" srcset="assets/scene-tax-480.webp 480w, assets/scene-tax-840.webp 840w, assets/scene-tax-1664.webp 1664w, assets/scene-tax-3840.webp 3840w" sizes="100vw"><div class="scrim"></div><div class="wrap">
       <div class="crumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Request a quote</div>
       <img loading="lazy" decoding="async" class="dlogo" src="assets/logo-rockson-white.svg" alt="Rockson Group of Companies logo">
       <p class="eyebrow">Request a quote</p>
-      <h1>Tell us the specifics,<br>get a real quotation</h1>
-      <p class="lead" style="max-width:62ch">Most enquiries turn into three days of back-and-forth because the first message was vague. Fill this in and the first thing you receive is an actual quotation.</p>
+      <h1>Request a written quote</h1>
+      <p class="lead" style="max-width:62ch">Select the Rockson team you need. Add your requirements and review the WhatsApp message before sending it.</p>
     </div></section>
 
 <section><div class="wrap">
@@ -79,6 +79,7 @@
 
         <!-- TRADING -->
         <div id="g-trading">
+          <p class="trade-help"><a href="products.html#items-list">Search products</a><a href="https://wa.me/c/923229412011" target="_blank" rel="noopener noreferrer">WhatsApp catalogue</a></p>
           <div class="qgrid">
             <label class="fl">Commodity
               <select id="t1"><option>Basmati rice</option><option>Non-basmati rice</option>
@@ -115,18 +116,18 @@
           <div class="qgrid">
             <label class="fl">Type of business <input id="d1" type="text" placeholder="e.g. retail shop, distributor, small manufacturer"></label>
             <label class="fl">What you need
-              <select id="d4"><option>Bills solutions</option><option>Company registration</option>
+              <select id="d4"><option value="">Select a service</option><option>Bills solutions</option><option>Company registration</option>
               <option>NTN / tax registration support</option><option>Digital store &amp; e-commerce</option>
-              <option>IPTV technical services</option><option>Not sure — advise me</option></select></label>
+              <option>Trademark and logo registration</option><option>Website development</option><option>Social media management</option><option>IPTV technical services</option><option>Not sure — advise me</option></select></label>
           </div>
           <label class="fl qfull">What is not working today?
             <textarea id="d5" rows="3"></textarea></label>
         </div>
 
+        <p id="quote-team" class="small" aria-live="polite"></p>
         <button class="btn sky lg" id="qgo" style="width:100%;justify-content:center;margin-top:6px">
           Build my request &amp; open WhatsApp</button>
-        <p class="small muted" id="qout" style="margin-top:12px">Nothing on this page is stored or
-        sent anywhere until you press the button.</p>
+        <p class="small muted" id="qout" style="margin-top:12px">Review the draft in WhatsApp, then tap Send. This form does not save your details.</p>
       </div>
     </div>
 
@@ -142,10 +143,15 @@
       website.</b> A quotation is not an invoice. Nothing is owed until you have approved a written
       quotation and received an invoice carrying our company bank account.</p></div>
 
-      <div class="note" style="margin-top:18px"><p><b>If you would rather just talk</b> —
-      <a href="tel:+923229412011">Call +92 322 9412011</a>
-        <a href="https://wa.me/923229412011">WhatsApp +92 322 9412011</a>
-        <a href="https://m.me/rocksongroupofficial" target="_blank" rel="noopener">Messenger @rocksongroupofficial</a> or <a href="contact.html">see all contact details</a>.</p></div>
+      <div class="note" style="margin-top:18px">
+        <b id="quick-team">Trading</b>
+        <div class="trade-help">
+          <a id="quote-call" href="tel:+923229412011">Call +92 322 9412011</a>
+          <a id="quote-chat" href="https://wa.me/923229412011">WhatsApp +92 322 9412011</a>
+          <a href="https://m.me/rocksongroupofficial" target="_blank" rel="noopener">Messenger</a>
+          <a href="contact.html">Contact details</a>
+        </div>
+      </div>
     </div>
   </div>
 </div></section>
@@ -156,9 +162,28 @@
       G={trading:document.getElementById('g-trading'),
           travel:document.getElementById('g-travel'),
           digital:document.getElementById('g-digital')};
-  function show(){ for(var k in G) G[k].style.display = (k===sel.value)?'':'none'; }
-  var qp=new URLSearchParams(location.search).get('company');
+  var out=document.getElementById('qout'),initialText=out.textContent;
+  var teams={trading:'Trading',travel:'Tours & Travels',digital:'Business & Digital Solutions'};
+  function contactNumber(){return sel.value==='trading'?'+92 322 9412011':'+92 321 8830655'}
+  function show(){
+    for(var k in G) G[k].style.display=(k===sel.value)?'':'none';
+    var number=contactNumber(),digits=number.replace(/\D/g,'');
+    var call=document.getElementById('quote-call'),chat=document.getElementById('quote-chat');
+    call.href='tel:+'+digits;call.textContent='Call '+number;
+    chat.href='https://wa.me/'+digits;chat.textContent='WhatsApp '+number;
+    document.getElementById('quick-team').textContent=teams[sel.value];
+    document.getElementById('quote-team').textContent=teams[sel.value]+' · WhatsApp '+number;
+    out.textContent=initialText;
+  }
+  sel.closest('.qform').addEventListener('input',function(){out.textContent=initialText});
+  window.addEventListener('pageshow',show);
+  var params=new URLSearchParams(location.search),qp=params.get('company');
   if(Object.prototype.hasOwnProperty.call(G,qp)) sel.value=qp;
+  if(qp==='digital'){
+    var service=params.get('service');
+    if(service==='ntn')document.getElementById('d4').value='NTN / tax registration support';
+    if(service==='company')document.getElementById('d4').value='Company registration';
+  }
   sel.addEventListener('change',show); show();
   function v(id){ var e=document.getElementById(id); return e?e.value.trim():''; }
   function line(l,val){ return val? ('\n'+l+': '+val) : ''; }
@@ -176,7 +201,7 @@
     } else {
       t += '\n'+line('Business type',v('d1'))+line('Needs',v('d4'))+line('Problem',v('d5'));
     }
-    var u='https://wa.me/'+(d==='trading'?'923229412011':'923218830655')+'?text='+encodeURIComponent(t);
+    var u='https://wa.me/'+contactNumber().replace(/\D/g,'')+'?text='+encodeURIComponent(t);
     document.getElementById('qout').innerHTML='Opening WhatsApp… If it did not open, <a href="'+u+'">tap here</a>.';
     window.location.href=u;
   });
@@ -184,6 +209,12 @@
 </script>
 
 <style>
+.trade-help{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;margin:0 0 14px}
+.trade-help a{padding:6px 0;color:#075391;text-decoration:underline;text-underline-offset:3px;font-weight:650}
+#qgo{white-space:normal}
+#quote-team{font-weight:650;color:#12446a}
+.qform .fl,.qform input,.qform select{min-width:0}
+@media(max-width:540px){.qform .fl input,.qform .fl select,.qform .fl textarea{font-size:16px}}
 .fl{display:block;margin-bottom:15px;font-size:.82rem;font-weight:700;color:var(--navy)}
 .fl input,.fl select,.fl textarea{display:block;width:100%;margin-top:6px;padding:11px 13px;
   border:1.5px solid #D8E0EC;border-radius:10px;font:inherit;font-size:.95rem;font-weight:400;
