@@ -4,7 +4,7 @@
 <!-- Google Analytics (GA4) -->
 
 
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; frame-src https://www.google.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; form-action 'self' https://wa.me mailto:; base-uri 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Request a Quote — Rockson Group of Companies</title>
 
@@ -202,7 +202,7 @@
       t += '\n'+line('Business type',v('d1'))+line('Needs',v('d4'))+line('Problem',v('d5'));
     }
     var u='https://wa.me/'+contactNumber().replace(/\D/g,'')+'?text='+encodeURIComponent(t);
-    document.getElementById('qout').innerHTML='Opening WhatsApp… If it did not open, <a href="'+u+'">tap here</a>.';
+    var qout=document.getElementById('qout');qout.textContent='Opening WhatsApp… If it did not open, ';var qLink=document.createElement('a');qLink.href=u;qLink.textContent='tap here';qout.append(qLink,document.createTextNode('.'));
     window.location.href=u;
   });
 })();

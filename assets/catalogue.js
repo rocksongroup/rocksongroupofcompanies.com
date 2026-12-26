@@ -4,7 +4,7 @@ if(!images.length)return;
 const dialog=document.createElement('dialog');
 dialog.className='rzoom';
 dialog.setAttribute('aria-label','Product photo');
-dialog.innerHTML='<button type="button">Close ×</button><img alt="">';
+const closeBtn=document.createElement('button');closeBtn.type='button';closeBtn.textContent='Close ×';const dialogImg=document.createElement('img');dialogImg.alt='';dialog.append(closeBtn,dialogImg);
 document.body.append(dialog);
 const flip=document.createElement('button');
 flip.type='button';
@@ -31,7 +31,7 @@ for(const im of images){
 const cards=[...document.querySelectorAll('.pcard')];
 if(!cards.length)return;
 const box=document.createElement('div');box.style='text-align:center;margin:28px auto 0';
-box.innerHTML='<input type="search" id="catalogue-find" aria-label="Search products" placeholder="Search by product, variety or pack size"><p aria-live="polite"></p>';
+const searchInput=document.createElement('input');searchInput.type='search';searchInput.id='catalogue-find';searchInput.setAttribute('aria-label','Search products');searchInput.placeholder='Search by product, variety or pack size';const searchStatus=document.createElement('p');searchStatus.setAttribute('aria-live','polite');box.append(searchInput,searchStatus);
 document.querySelector('.pgrid').closest('section').before(box);
 const input=box.firstChild;
 input.oninput=()=>{

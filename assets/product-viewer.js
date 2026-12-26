@@ -5,7 +5,7 @@
   const dlg=document.createElement('dialog');
   dlg.className='card-viewer';
   dlg.setAttribute('aria-labelledby','card-heading');
-  dlg.innerHTML='<div><strong id="card-heading"></strong><button type="button" autofocus>Close ×</button></div><img alt=""><div><a class="original">Full image</a><a class="product">Details &amp; quote</a></div>';
+  const headDiv=document.createElement('div');const heading=document.createElement('strong');heading.id='card-heading';const closeButton=document.createElement('button');closeButton.type='button';closeButton.autofocus=true;closeButton.textContent='Close ×';headDiv.append(heading,closeButton);const cardImg=document.createElement('img');cardImg.alt='';const linksDiv=document.createElement('div');const originalLink=document.createElement('a');originalLink.className='original';originalLink.textContent='Full image';const productLink=document.createElement('a');productLink.className='product';productLink.textContent='Details & quote';linksDiv.append(originalLink,productLink);dlg.append(headDiv,cardImg,linksDiv);
   const name=dlg.querySelector('strong'),photo=dlg.querySelector('img');
   const original=dlg.querySelector('.original'),details=dlg.querySelector('.product');
   dlg.querySelector('button').onclick=()=>dlg.close();

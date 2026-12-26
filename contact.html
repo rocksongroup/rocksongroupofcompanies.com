@@ -4,7 +4,7 @@
 <!-- Google Analytics (GA4) -->
 
 
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; frame-src https://www.google.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; form-action 'self' https://wa.me mailto:; base-uri 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact Rockson Group of Companies — Gulberg, Lahore</title>
 
@@ -280,7 +280,7 @@ document.getElementById('ef').addEventListener('submit',function(e){
   if(!m&&!q.length){ o.textContent='Please add quotation details or describe what you need before sending.'; return; }
   var t='Assalamualaikum Rockson — quotation request: '+d+'.'+(n?'\nName: '+n:'')+(c?'\nLocation: '+c:'')+(q.length?'\n\n'+q.join('\n'):'')+(m?'\n\n'+m:'');
   var recipient=contactNumber().replace(/\D/g,''); var u='https://wa.me/'+recipient+'?text='+encodeURIComponent(t);
-  o.innerHTML='Opening WhatsApp… If it did not open, <a href="'+u+'">tap here</a> to open your draft.';
+  o.textContent='Opening WhatsApp… If it did not open, ';var waLink=document.createElement('a');waLink.href=u;waLink.textContent='tap here';o.append(waLink,document.createTextNode(' to open your draft.'));
   window.location.href=u;
 });
 </script>
