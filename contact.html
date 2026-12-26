@@ -46,6 +46,13 @@
 .btn:hover{background:#0B1A47!important;color:#fff!important;border-color:#0B1A47!important}
 .btn.ghost:hover{background:#0B1A47!important;color:#fff!important;border-color:#0B1A47!important}
 a[href*="wa.me"].btn:hover{background:#128C4B!important;border-color:#128C4B!important;color:#fff!important}
+/* Contact bifurcation fix 26-12-2026 */
+body{background:linear-gradient(180deg,#EEF3FA 0,#E7EEF8 420px,#F4F7FC 100%)}
+#ef{background:linear-gradient(180deg,#FFFFFF,#EEF4FC);border:1.5px solid #C9D7EC;border-radius:16px;padding:22px;box-shadow:0 14px 34px rgba(10,31,68,.10)}
+#ef fieldset{background:#F7FAFF}
+.call-booking-btn{background:#C9A227!important;color:#0A1F44!important;border:2px solid #C9A227!important;font-weight:800}
+.call-booking-btn:hover{background:#0B1A47!important;color:#fff!important;border-color:#fff!important}
+.cat-fields[hidden]{display:none!important}
 </style>
 </head>
 <body class="co-group">
@@ -74,7 +81,7 @@ a[href*="wa.me"].btn:hover{background:#128C4B!important;border-color:#128C4B!imp
 <div><b style="letter-spacing:.06em">CALL FOR BOOKING</b><div style="opacity:.85;font-size:.92rem">Umrah, visa, group tickets &amp; tour packages — Rockson Tours &amp; Travels team</div></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap">
 <a class="btn" style="background:#25D366;color:#fff;display:inline-flex;gap:8px;align-items:center" href="https://wa.me/923218830655?text=Assalamualaikum%20Rockson%20Tours%20%26%20Travels%2C%20mujhe%20booking%20ki%20maloomat%20chahiye." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.87 1.22 3.07c.15.2 2.1 3.2 5.08 4.49.7.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.57-.35M12.05 21.8a9.87 9.87 0 0 1-5.03-1.38l-.36-.22-3.74.99 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.43 9.89-9.89 9.89m8.42-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.15 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.24-6.16-3.48-8.4z"/></svg> WhatsApp +92 321 8830655</a>
-<a class="btn ghost" style="color:#fff;border-color:#fff" href="tel:+923218830655">Call +92 321 8830655</a>
+<a class="btn call-booking-btn" href="tel:+923218830655">📞 Call +92 321 8830655</a>
 </div></div></div></section>
 
 <section><div class="wrap">
@@ -101,7 +108,7 @@ a[href*="wa.me"].btn:hover{background:#128C4B!important;border-color:#128C4B!imp
           <input id="fn" type="text" placeholder="Full name" autocomplete="name"></label>
         <label class="fl">City / country
           <input id="fc" type="text" placeholder="e.g. Lahore, Pakistan"></label>
-        <fieldset style="border:1.5px solid #D8E0EC;border-radius:12px;padding:16px 16px 4px;margin:0 0 16px">
+        <fieldset class="cat-fields" data-cat="travel" style="border:1.5px solid #D8E0EC;border-radius:12px;padding:16px 16px 4px;margin:0 0 16px">
           <legend style="font-size:.84rem;font-weight:700;color:var(--navy);padding:0 6px">Quotation details (Umrah / tour / ticket)</legend>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
             <label class="fl">Adults<input id="fa" type="number" min="0" max="100" inputmode="numeric" placeholder="e.g. 3"></label>
@@ -116,7 +123,19 @@ a[href*="wa.me"].btn:hover{background:#128C4B!important;border-color:#128C4B!imp
           <label class="fl">Destination / package<input id="fdest" type="text" placeholder="e.g. Umrah, Uzbekistan, Azerbaijan + Turkey"></label>
           <label class="fl">Flight preference
             <select id="fflight"><option value="">No preference</option><option>Direct flight preferred</option><option>Cheapest available</option><option>Saudi Airline</option><option>PIA</option><option>Other airline (write in message)</option></select></label>
-        </fieldset>
+        </fieldset><fieldset class="cat-fields" data-cat="trading" hidden style="border:1.5px solid #D8E0EC;border-radius:12px;padding:16px 16px 4px;margin:0 0 16px">
+<legend style="font-size:.84rem;font-weight:700;color:var(--navy);padding:0 6px">Quotation details (Rice / trading)</legend>
+<label class="fl">Product / SKU<input id="tprod" type="text" placeholder="e.g. Old Inam Riwayati Rice 25kg"></label>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<label class="fl">Quantity<input id="tqty" type="text" placeholder="e.g. 100 bags x 25kg"></label>
+<label class="fl">Delivery city<input id="tcity" type="text" placeholder="e.g. Lahore"></label></div>
+<label class="fl">Price enquiry / packing<input id="tprice" type="text" placeholder="e.g. rate per 25kg bag, packing preference"></label>
+</fieldset><fieldset class="cat-fields" data-cat="digital" hidden style="border:1.5px solid #D8E0EC;border-radius:12px;padding:16px 16px 4px;margin:0 0 16px">
+<legend style="font-size:.84rem;font-weight:700;color:var(--navy);padding:0 6px">Service details (Digital Solutions)</legend>
+<label class="fl">Service type<select id="dserv"><option value="">Select service</option><option>Company Registration</option><option>NTN / Tax Filing</option><option>Website Development</option><option>Online Shop / E-Commerce</option><option>Social Media Management</option><option>SEO</option><option>Bills Solution</option><option>IPTV Setup / Technical Help</option><option>Trademark</option><option>Other Digital Service</option></select></label>
+<label class="fl">Business / project name<input id="dbiz" type="text" placeholder="e.g. your business name"></label>
+<label class="fl">Current status<input id="dstatus" type="text" placeholder="e.g. new business, existing website, documents ready"></label>
+</fieldset>
         <label class="fl">What do you need?
           <textarea id="fm" rows="5" placeholder="Be specific — destination and dates, or the commodity and grade, or what is not working in your current process."></textarea></label>
         <button class="btn lg" type="submit" style="width:100%;justify-content:center;background:#25D366;color:#fff;display:inline-flex;gap:9px;align-items:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.87 1.22 3.07c.15.2 2.1 3.2 5.08 4.49.7.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.57-.35M12.05 21.8a9.87 9.87 0 0 1-5.03-1.38l-.36-.22-3.74.99 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.43 9.89-9.89 9.89m8.42-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.15 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.24-6.16-3.48-8.4z"/></svg> Send on WhatsApp</button>
@@ -196,6 +215,10 @@ a[href*="wa.me"].btn:hover{background:#128C4B!important;border-color:#128C4B!imp
   box-shadow:0 0 0 3px rgba(3,172,240,.15)}
 </style>
 <script>
+var fdSel=document.getElementById('fd');
+function catOf(v){if(/Enterprises/.test(v))return 'trading';if(/Digital/.test(v))return 'digital';if(/Not sure/.test(v))return 'none';return 'travel';}
+function toggleCat(){var c=catOf(fdSel.value);document.querySelectorAll('.cat-fields').forEach(function(f){f.hidden=f.getAttribute('data-cat')!==c;});}
+fdSel.addEventListener('change',toggleCat);toggleCat();
 document.getElementById('ef').addEventListener('submit',function(e){
   e.preventDefault();
   var g=function(id){return document.getElementById(id).value.trim();};
@@ -207,10 +230,14 @@ document.getElementById('ef').addEventListener('submit',function(e){
   if(g('fdate'))q.push('Travel date: '+g('fdate'));
   if(g('fdays'))q.push('Package days: '+g('fdays'));
   if(g('fdest'))q.push('Destination / package: '+g('fdest'));
-  if(g('fflight'))q.push('Flight preference: '+g('fflight'));
+  if(g('fflight')&&catOf(d)==='travel')q.push('Flight preference: '+g('fflight'));
+  if(catOf(d)==='travel'){/* travel fields above already collected */}
+  if(catOf(d)==='trading'){q=[];if(g('tprod'))q.push('Product / SKU: '+g('tprod'));if(g('tqty'))q.push('Quantity: '+g('tqty'));if(g('tcity'))q.push('Delivery city: '+g('tcity'));if(g('tprice'))q.push('Price enquiry / packing: '+g('tprice'));}
+  if(catOf(d)==='digital'){q=[];if(g('dserv'))q.push('Service type: '+g('dserv'));if(g('dbiz'))q.push('Business / project: '+g('dbiz'));if(g('dstatus'))q.push('Current status: '+g('dstatus'));}
+  if(catOf(d)==='none')q=[];
   if(!m&&!q.length){ o.textContent='Please add quotation details or describe what you need before sending.'; return; }
   var t='Assalamualaikum Rockson — quotation request: '+d+'.'+(n?'\nName: '+n:'')+(c?'\nLocation: '+c:'')+(q.length?'\n\n'+q.join('\n'):'')+(m?'\n\n'+m:'');
-  var recipient=/Umrah|Visa|Group Ticket|Tour|Tours|Digital/.test(d)?'923218830655':'923229412011'; var u='https://wa.me/'+recipient+'?text='+encodeURIComponent(t);
+  var recipient=catOf(d)==='trading'?'923229412011':'923218830655'; var u='https://wa.me/'+recipient+'?text='+encodeURIComponent(t);
   o.innerHTML='Opening WhatsApp… If it did not open, <a href="'+u+'">tap here</a> to open your draft.';
   window.location.href=u;
 });
