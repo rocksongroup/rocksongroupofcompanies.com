@@ -86,3 +86,17 @@ header nav a{flex:0 0 auto;min-height:40px;font-size:12px}
 .category li a[dir=rtl]:after{content:'←'}
 .category li a:focus-visible{outline-offset:0}
 .hero .example{display:block;font-size:13px;color:#d7eaf9;line-height:1.4;margin:14px 0 0}
+
+/* Keep a single path to the enquiry form when it is available. */
+:root{--deep:#091e33;--accent:#efd19b}
+body{background:#f8f8f6}
+body header,body footer{background:var(--deep)}
+body header{border-bottom:1px solid #ffffff29}
+body :is(.hero,.card,.btn,form){box-shadow:none;border-radius:7px}
+body .hero .intro .btn,body .hero .intro .btn.alt[href="#enquiry"]{background:var(--accent);color:var(--deep)!important;border:1px solid transparent;border-radius:5px;text-transform:none;letter-spacing:0}
+@media(scripting:enabled){
+ body:has(form[data-wa]) .hero .intro .btn[href^="https://wa.me/"]{display:none}
+}
+body form[data-wa] .btn{background:#103553;color:#fff!important;border-color:#103553;border-radius:5px}
+body form[data-wa] .btn.alt{background:#fff;color:#103553!important;border:1px solid #93a8bb}
+body footer a{color:white}

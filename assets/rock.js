@@ -115,7 +115,7 @@ if(herePage!=='index.html' && !one('.r-tabs') && one('header.nav')){
   const bar=document.createElement('nav');bar.className='r-tabs';bar.setAttribute('aria-label','Rockson '+group.toLowerCase()+' pages');
   const inner=document.createElement('div');inner.className='r-tabs-in';
   const b=document.createElement('b');b.textContent=group;inner.append(b);
-  for(const [label,href] of groups[group]){const a=document.createElement('a');a.href=href;a.textContent=label;if(href===herePage)a.className='on';inner.append(a)}
+  for(const [label,href] of groups[group]){const a=document.createElement('a');a.href=href;a.textContent=label[0]+label.slice(1).toLowerCase().replace('Iptv','IPTV');if(href===herePage)a.className='on';inner.append(a)}
   // Keep a single navigation row. Prefer section anchors on relevant pages.
   for(const hub of all('.r-hub')){
    for(const a of all('a',hub)){
@@ -130,7 +130,13 @@ if(herePage!=='index.html' && !one('.r-tabs') && one('header.nav')){
    catalogue.href='https://wa.me/c/923229412011';
    catalogue.target='_blank';catalogue.rel='noopener noreferrer';
    catalogue.textContent='WhatsApp catalogue';
-   inner.append(catalogue);
+   const actions=one('.r-main .r-links');
+   if(actions){
+    const more=document.createElement('p');
+    more.className='catalogue-alt';
+    more.append(catalogue);
+    actions.after(more);
+   }else inner.append(catalogue);
   }
   inner.style.flexWrap='wrap';inner.style.minWidth='0';inner.style.gap='6px';
   for(const a of all('a',inner)){
@@ -138,7 +144,24 @@ if(herePage!=='index.html' && !one('.r-tabs') && one('header.nav')){
    a.style.whiteSpace='normal';
    a.style.lineHeight='1.25';
   }
-  bar.append(inner); one('header.nav').after(bar);
+  const sectionButton=document.createElement('button');
+  sectionButton.type='button';
+  sectionButton.className='sections-switch';
+  sectionButton.textContent={TRADING:'Trading menu',TOURS:'Travel menu',DIGITAL:'Business services menu'}[group];
+  inner.id='division-links';
+  sectionButton.setAttribute('aria-controls',inner.id);
+  const expanded=()=>sectionButton.getAttribute('aria-expanded')==='true';
+  const expand=value=>sectionButton.setAttribute('aria-expanded',String(value));
+  expand(false);
+  sectionButton.addEventListener('click',()=>expand(!expanded()));
+  bar.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&expanded()&&sectionButton.offsetWidth){
+    expand(false);
+    sectionButton.focus();
+   }
+  });
+  inner.addEventListener('click',e=>{if(e.target.closest('a'))expand(false)});
+  bar.append(sectionButton,inner); one('header.nav').after(bar);
  }
 }
 })();

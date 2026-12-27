@@ -36,7 +36,7 @@
 <link rel="stylesheet" href="assets/site.css?v=final-logo-20261222">
 
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Rockson", "item": "https://www.rocksongroupofcompanies.com/"}, {"@type": "ListItem", "position": 2, "name": "Request a Quote \u2014 Rockson Group of Companies", "item": "https://www.rocksongroupofcompanies.com/quote.html"}]}</script><link rel="stylesheet" href="assets/rock.css?v=search27"><script defer src="assets/consent.js?v=1221d"></script><meta name="twitter:image" content="https://www.rocksongroupofcompanies.com/assets/scene-tax-1664.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Rockson", "item": "https://www.rocksongroupofcompanies.com/"}, {"@type": "ListItem", "position": 2, "name": "Request a Quote \u2014 Rockson Group of Companies", "item": "https://www.rocksongroupofcompanies.com/quote.html"}]}</script><link rel="stylesheet" href="assets/rock.css?v=studio27"><script defer src="assets/consent.js?v=1221d"></script><meta name="twitter:image" content="https://www.rocksongroupofcompanies.com/assets/scene-tax-1664.webp">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="assets/icon-rockson.svg"><link rel="manifest" href="manifest.webmanifest"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I contact Rockson?", "acceptedAnswer": {"@type": "Answer", "text": "Trading and products: WhatsApp +92 322 9412011. All other services: WhatsApp +92 321 8830655. Email: info@rocksongroupofcompanies.com. Corporate office: P-41, Paradise Floor, Siddique Trade Centre, Gulberg, Lahore."}}, {"@type": "Question", "name": "When is my order or booking confirmed?", "acceptedAnswer": {"@type": "Answer", "text": "Only after scope, price and terms are confirmed in writing and payment is made into the company account printed on your invoice. Never pay a personal account."}}]}</script></head>
 <body class="co-group">
 
@@ -62,7 +62,7 @@
 <section><div class="wrap">
   <div class="grid g2" style="gap:46px;align-items:start">
     <div>
-      <div class="qform">
+      <div class="qform" id="start-quote">
         <label class="fl qfull">Which company?
           <select id="qd">
             <option value="trading">Rockson Group of Enterprises — Rice &amp; Grains / commodities</option>
@@ -126,7 +126,7 @@
 
         <p id="quote-team" class="small" aria-live="polite"></p>
         <button class="btn sky lg" id="qgo" style="width:100%;justify-content:center;margin-top:6px">
-          Build my request &amp; open WhatsApp</button>
+          Prepare WhatsApp message</button>
         <p class="small muted" id="qout" style="margin-top:12px">Review the draft in WhatsApp, then tap Send. This form does not save your details.</p>
       </div>
     </div>
@@ -143,15 +143,7 @@
       website.</b> A quotation is not an invoice. Nothing is owed until you have approved a written
       quotation and received an invoice carrying our company bank account.</p></div>
 
-      <div class="note" style="margin-top:18px">
-        <b id="quick-team">Trading</b>
-        <div class="trade-help">
-          <a id="quote-call" href="tel:+923229412011">Call +92 322 9412011</a>
-          <a id="quote-chat" href="https://wa.me/923229412011">WhatsApp +92 322 9412011</a>
-          <a href="https://m.me/rocksongroupofficial" target="_blank" rel="noopener">Messenger</a>
-          <a href="contact.html">Contact details</a>
-        </div>
-      </div>
+      <p class="quote-direct">Prefer to speak with us? <a href="contact.html#team-contacts">View team numbers and office hours</a></p>
     </div>
   </div>
 </div></section>
@@ -167,11 +159,8 @@
   function contactNumber(){return sel.value==='trading'?'+92 322 9412011':'+92 321 8830655'}
   function show(){
     for(var k in G) G[k].style.display=(k===sel.value)?'':'none';
-    var number=contactNumber(),digits=number.replace(/\D/g,'');
-    var call=document.getElementById('quote-call'),chat=document.getElementById('quote-chat');
-    call.href='tel:+'+digits;call.textContent='Call '+number;
-    chat.href='https://wa.me/'+digits;chat.textContent='WhatsApp '+number;
-    document.getElementById('quick-team').textContent=teams[sel.value];
+    var number=contactNumber();
+
     document.getElementById('quote-team').textContent=teams[sel.value]+' · WhatsApp '+number;
     out.textContent=initialText;
   }
@@ -179,6 +168,13 @@
   window.addEventListener('pageshow',show);
   var params=new URLSearchParams(location.search),qp=params.get('company');
   if(Object.prototype.hasOwnProperty.call(G,qp)) sel.value=qp;
+  if(qp==='travel'){
+    var plan=/^(15|21|28)-(economy|silver|diamond)$/.exec(params.get('umrah')||'');
+    if(plan){
+      document.getElementById('v1').value='Saudi Arabia';
+      document.getElementById('v5').value=plan[1]+'-day '+plan[2][0].toUpperCase()+plan[2].slice(1)+' Umrah package';
+    }
+  }
   if(qp==='digital'){
     var service=params.get('service');
     if(service==='ntn')document.getElementById('d4').value='NTN / tax registration support';
