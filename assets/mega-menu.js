@@ -4,13 +4,13 @@
 (function () {
   "use strict";
   var DATA = {
-    "travel.html": { label: "Tours & Travels", cats: [
+    "travel.html": { label: "Tours & Travels", kind: "Services", cats: [
       ["Umrah Packages", [["7 Days Umrah","travel-packages.html"],["10 Days Umrah","travel-packages.html"],["15 Days Umrah","travel-packages.html"],["21 Days Umrah","travel-packages.html"],["28 Days Umrah","travel-packages.html"],["Economy Package","umrah-economy-package.html"],["Silver Package","umrah-silver-package.html"],["Diamond Package","umrah-diamond-package.html"]]],
       ["Visit Visa — 17 Countries", [["Malaysia Visit Visa","travel-visa.html"],["Sri Lanka Visit Visa","travel-visa.html"],["All Visit Visa Countries","travel-visa.html"]]],
       ["Air Tickets & Hotels", [["Air Tickets","flights.html"],["Hotel Booking","hotel-arrangements.html"],["Airport Transfers","transportation-airport-transfers.html"]]],
       ["Study & Hajj", [["Study in Europe","travel-services.html"],["Hajj Guidance Only","hajj-guidance.html"],["Umrah Guide","umrah-guide.html"]]]
     ]},
-    "enterprises.html": { label: "Enterprises", cats: [
+    "enterprises.html": { label: "Enterprises", kind: "Products", cats: [
       ["Rice", [["Inam Silver","product-silver.html"],["Soghat-e-Elahi","product-soghat.html"],["Inam Rawayati","product-rawayati.html"],["Inam Premium","product-premium.html"],["Inam Deluxe","product-deluxe.html"],["Inam Supreme","product-supreme.html"],["Inam Gold","product-gold.html"],["Inam Classic","product-classic.html"],["Inam Satrangi","product-satrangi.html"],["Inam Short Grain","product-shortgrain.html"],["Inam Kasturi","product-kasturi.html"],["Inam Yadgar","product-yadgar.html"],["Inam B-2","product-b2.html"],["Yadgar 386","product-yadgar386.html"],["Inam B-1","product-b1.html"]]],
       ["Atta", [["Chakki Atta","product-chakki.html"],["Multigrain Atta","product-multigrain.html"]]],
       ["Daal & Chana", [["Dal Chana Bareek","grain-dal-chana-bareek.html"],["Dal Chana Medium","grain-dal-chana-medium.html"],["Kala Chana Supreme","grain-kala-chana-supreme.html"],["Cheeko Mota VIP","grain-cheeko-mota-vip.html"],["Sindhi Moro","grain-sindhi-moro.html"],["Moos Chani","grain-moos-chani.html"],["Safed Chana 09MM","grain-safed-chana-09mm.html"]]],
@@ -18,7 +18,7 @@
       ["Spices — Masalay", [["Garam Masala","grain-garam-masala.html"],["Lal Mirch","grain-lal-mirch.html"],["Dara Mirch","grain-dara-mirch.html"],["Haldi","grain-haldi.html"]]],
       ["FMCG & General", [["Besan","grain-besan.html"],["Bajra","grain-bajra.html"],["Daliya Gandum","grain-daliya-gandum.html"],["FMCG Products","grain-fmcg-products.html"],["Food Commodities","grain-food-commodities.html"],["All Products","products.html"]]]
     ]},
-    "digital.html": { label: "Digital Solutions", cats: [
+    "digital.html": { label: "Digital Solutions", kind: "Services", cats: [
       ["Business Registration", [["Business Registration","digital-corporate.html"],["NTN Registration","ntn-registration.html"],["Private Company","private-limited-company-registration.html"],["Partnership","partnership-aop-registration.html"],["Sole Proprietorship","sole-proprietorship-registration.html"],["Single Member Company","single-member-company-registration.html"]]],
       ["Tax & Filing", [["FBR Registration & Filing","fbr-registration.html"],["SECP & CCP Filing","secp-registration.html"],["Tax Services","tax-services.html"]]],
       ["Trademark", [["Trademark Logo Registration","trademark.html"],["Logo Registration","logo-registration.html"]]],
@@ -27,6 +27,7 @@
     ]}
   };
   var css = [
+    "header .dd .sub{display:none!important}",
     ".rk-mega{position:absolute;left:0;right:0;top:100%;background:#fff;color:#12244d;box-shadow:0 24px 50px rgba(0,0,0,.35);z-index:999;display:none;border-top:3px solid #c9a24b}",
     ".rk-mega.open{display:block}",
     ".rk-mega-in{max-width:1280px;margin:auto;display:grid;grid-template-columns:300px 1fr;min-height:320px}",
@@ -68,11 +69,11 @@
   var current = null, closeTimer = null;
   function openCat(proj, catName, items, btn) {
     catList.querySelectorAll(".rk-cat").forEach(function (c) { c.classList.toggle("active", c === btn); });
-    prodHead.textContent = catName + " — Products";
+    prodHead.textContent = catName + " — " + DATA[proj].kind;
     while (grid.firstChild) grid.removeChild(grid.firstChild);
-    items.forEach(function (p) {
+    var PAL=[["#e8f0fe","#1a56db"],["#fef3c7","#92400e"],["#dcfce7","#166534"],["#fae8ff","#86198f"],["#ffe4e6","#9f1239"],["#ccfbf1","#115e59"],["#ffedd5","#9a3412"],["#e0e7ff","#3730a3"]]; items.forEach(function (p,i) {
       var a = document.createElement("a");
-      a.className = "rk-prod"; a.href = p[1];
+      a.className = "rk-prod"; a.href = p[1]; a.style.background=PAL[i%8][0]; a.style.color=PAL[i%8][1]; a.style.borderColor=PAL[i%8][1];
       a.appendChild(document.createTextNode(p[0]));
       var s = document.createElement("span"); s.className = "arr"; s.textContent = "›";
       a.appendChild(s); grid.appendChild(a);
@@ -85,7 +86,7 @@
     while (catList.firstChild) catList.removeChild(catList.firstChild);
     d.cats.forEach(function (cat, i) {
       var b = document.createElement("button");
-      b.type = "button"; b.className = "rk-cat";
+      b.type = "button"; b.className = "rk-cat"; var CP=["#1a56db","#b45309","#15803d","#a21caf","#be123c","#0f766e"]; b.style.color=CP[i%6]; b.style.borderLeft="6px solid "+CP[i%6];
       b.appendChild(document.createTextNode(cat[0]));
       var s = document.createElement("span"); s.className = "arr"; s.textContent = "›";
       b.appendChild(s);
