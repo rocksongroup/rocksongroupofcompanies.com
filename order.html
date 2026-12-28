@@ -93,9 +93,10 @@ var PRODUCTS={
 enterprises:{"STEAM RICE": ["INAM ROYAL 1509 XXL DOUBLE STEAM BASMATI RICE","INAM SUPREME STEAM 26/27", "INAM RAWAYATI STEAM 26/27", "INAM PREMIUM STEAM 26/27", "INAM CLASSIC STEAM 26/27", "INAM YADGAR STEAM 26/27", "BACHAT STEAM OLD 25/26", "SATRANGI STEAM OLD 25/26", "SHORT SUPREME STEAM 25/26", "SHORT SUPREME STEAM 26/27", "SHORT KASTURI STEAM 26/27", "B-1 SUPREME STEAM 26/27", "B-2 SUPREME STEAM 26/27", "B-2 EVERYDAY STEAM OLD 25/26", "B-2 EVERYDAY STEAM NEW 26/27", "B-2 KOHSAR STEAM 26/27"], "SELLA RICE": ["INAM GOLD SELLA NEW 26/27", "INAM RAWAYATI SELLA NEW 26/27", "INAM SILVER SELLA NEW 26/27", "INAM YADGAR SELLA NEW 26/27", "SATRANGI GOLD SELLA OLD 25/26"], "SAFED / KACHA RICE": ["SOGHAT-E-ELAHI SUPER KERNAL PB-07 26/27", "INAM DELUXE 26/27", "INAM PREMIUM 26/27", "INAM DELUXE 25/26", "INAM PREMIUM 25/26", "INAM CLASSIC SAFED 26/27", "INAM YADGAR SAFED 25/26", "SHORT DELUXE SAFED 26/27", "SHORT KASTURI SAFED 26/27", "INAM BROWN RICE", "BANDAGI BASMATI RICE"], "DAAL / CHANA / OTHER ITEMS": ["DAL CHANA BAREEK I.G", "DAL CHANA MEDIUM I.G", "KALA CHANA SUPREME I.G", "CHEEKO MOTA VIP", "SINDHI MORO I.G", "MOOS CHANI", "SAFED CHANA 09MM", "DAL MASOOR KORI I.G", "DAL MASOOR DESI I.G", "MASAR CANADA I.G", "DESI MASAR I.G", "MOONGI CHHILKA", "MOONGI DHULI SUPREME", "MOONG SALAM", "MASH DHULI SQ", "MASH SALAM CHAMAN", "MASH CHHILKA CHAMAN", "LAL LOBIA", "SAFED LOBIA", "BESAN I.G", "BAJRA", "DALIYA GANDUM", "CHAKKI ATTA 5 KG", "MULTI GRAIN ATTA 3 KG", "GARAM MASALA 100 GRAM", "LAL MIRCH", "DARA MIRCH", "HALDI", "FMCG PRODUCTS", "FOOD COMMODITIES", "GENERAL TRADING"]},
 digital:{"TAX & FBR SERVICES":["NTN REGISTRATION","INCOME TAX FILING","SALES TAX REGISTRATION","SALES TAX FILING","FBR NOTICE SUPPORT"],"COMPANY REGISTRATION":["SOLE PROPRIETORSHIP REGISTRATION","PARTNERSHIP / AOP REGISTRATION","PRIVATE LIMITED COMPANY REGISTRATION","PRIVATE LIMITED COMPANY FILING","SMC REGISTRATION","LLP REGISTRATION","CHAMBER REGISTRATION","PSEB REGISTRATION","PEC REGISTRATION","PSW REGISTRATION","CALL CENTER / IT COMPANY REGISTRATION","DNFBP REGISTRATION","TRADEMARK REGISTRATION","LOGO REGISTRATION","NGO REGISTRATION","PUBLIC LIMITED COMPANY"],"BUSINESS & DIGITAL SERVICES":["BILLS SOLUTIONS SERVICES","DIGITAL STORE","E-COMMERCE OPERATIONS","CORPORATE SOLUTIONS","WEBSITE DEVELOPMENT","SOCIAL MEDIA MANAGEMENT","TV SETUP / TECHNICAL HELP"]},
 tours:{"UMRAH PACKAGES":["7 DAYS — ASK FOR CATEGORY","10 DAYS — ASK FOR CATEGORY","ECONOMY UMRAH PACKAGE — 15 DAYS","ECONOMY UMRAH PACKAGE — 21 DAYS","ECONOMY UMRAH PACKAGE — 28 DAYS","SILVER UMRAH PACKAGE — 15 DAYS","SILVER UMRAH PACKAGE — 21 DAYS","SILVER UMRAH PACKAGE — 28 DAYS","DIAMOND UMRAH PACKAGE — 15 DAYS","DIAMOND UMRAH PACKAGE — 21 DAYS","DIAMOND UMRAH PACKAGE — 28 DAYS"],"HAJJ":["HAJJ GUIDANCE"],"INTERNATIONAL TOURS":["AZERBAIJAN / BAKU TOUR","TURKEY TOUR","THAILAND TOUR","MALAYSIA TOUR","INDONESIA TOUR","INTERNATIONAL TOUR PACKAGE"],"TICKETING & COUNSELLING":["FLIGHT TICKETING","EUROPE STUDY COUNSELLING","GERMANY STUDENT ADMISSION COUNSELLING","VISITOR VISA DOCUMENTATION SUPPORT"]}};
-function categoryOptions(){var comp=document.getElementById('company').value;var data=PRODUCTS[comp];return '<option value="">SELECT CATEGORY</option>'+Object.keys(data).map(function(c){return '<option>'+c+'</option>'}).join('');}
+function fillOptions(sel,placeholder,values,extra){sel.replaceChildren();var first=document.createElement('option');first.value='';first.textContent=placeholder;sel.append(first);values.forEach(function(v){var o=document.createElement('option');o.textContent=v;sel.append(o);});if(extra){var last=document.createElement('option');last.textContent=extra;sel.append(last);}}
+function fillCategories(sel){var data=PRODUCTS[document.getElementById('company').value];fillOptions(sel,'SELECT CATEGORY',Object.keys(data));}
 function itemWord(){return document.getElementById('company').value==='enterprises'?'PRODUCT':'SERVICE';}
-function productOptions(cat){var comp=document.getElementById('company').value;var data=PRODUCTS[comp];var html='<option value="">SELECT '+itemWord()+'</option>';if(cat&&data[cat]){html+=data[cat].map(function(x){return '<option>'+x+'</option>'}).join('');}return html+'<option>OTHER (WRITE IN NOTES)</option>';}
+function fillProducts(sel,cat){var data=PRODUCTS[document.getElementById('company').value];fillOptions(sel,'SELECT '+itemWord(),(cat&&data[cat])?data[cat]:[],'OTHER (WRITE IN NOTES)');}
 const orderBox=document.getElementById('order-enquiry');
 const team=document.getElementById('company'),items=document.getElementById('items');
 const statusText=document.getElementById('order-status');
@@ -108,7 +109,7 @@ function renderRoute(){
 }
 function refreshCategory(sel){
   const row=sel.closest('.item'),rice=riceRow(row),q=row.querySelector('.q');
-  row.querySelector('.p').innerHTML=productOptions(sel.value);
+  fillProducts(row.querySelector('.p'),sel.value);
   q.min=rice?'10':'1';
   q.value=q.min;
   row.querySelector('.r').value='';
@@ -119,7 +120,7 @@ function refreshProducts(){
   renderRoute();
   for(const row of items.children){
     const category=row.querySelector('.c');
-    category.innerHTML=categoryOptions();
+    fillCategories(category);
     row.querySelector('.plabel').textContent=itemWord()==='PRODUCT'?'Product *':'Service *';
     refreshCategory(category);
   }
@@ -128,12 +129,16 @@ let nextRow=0;
 function addItem(){
   const row=document.createElement('div');
   row.className='item';
-  row.innerHTML='<label>Category *</label><select class="c" required>'+categoryOptions()+'</select>'+
-    '<label class="plabel">'+(itemWord()==='PRODUCT'?'Product *':'Service *')+'</label><select class="p" required>'+productOptions('')+'</select>'+
-    '<div class="row"><div><label class="ql">Quantity *</label><input class="q" required type="number" min="1" value="1" step="1"></div>'+
-    '<div><label>Unit rate (PKR)</label><input class="r" type="number" min="0" step="0.01" placeholder="Optional"></div></div>'+
-    '<p class="line-note">Leave the rate blank to request today’s price.</p>'+
-    '<button class="remove-line" type="button">Remove item</button>';
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;}
+  var cSel=el('select','c');cSel.required=true;fillCategories(cSel);
+  var pSel=el('select','p');pSel.required=true;fillProducts(pSel,'');
+  var qIn=el('input','q');qIn.required=true;qIn.type='number';qIn.min='1';qIn.value='1';qIn.step='1';
+  var rIn=el('input','r');rIn.type='number';rIn.min='0';rIn.step='0.01';rIn.placeholder='Optional';
+  var qWrap=el('div');qWrap.append(el('label','ql','Quantity *'),qIn);
+  var rWrap=el('div');rWrap.append(el('label','','Unit rate (PKR)'),rIn);
+  var rowWrap=el('div','row');rowWrap.append(qWrap,rWrap);
+  var removeBtn=el('button','remove-line','Remove item');removeBtn.type='button';
+  row.append(el('label','','Category *'),cSel,el('label','plabel',itemWord()==='PRODUCT'?'Product *':'Service *'),pSel,rowWrap,el('p','line-note','Leave the rate blank to request today’s price.'),removeBtn);
   const id='item-'+(++nextRow);
   for(const label of row.querySelectorAll('label')){
     const input=label.nextElementSibling;
