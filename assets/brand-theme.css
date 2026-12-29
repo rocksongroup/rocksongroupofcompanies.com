@@ -1,0 +1,92 @@
+/* Rockson corporate theme — white 60 / navy 30 / gold 10.
+   Proportions are visual guidance, not literal pixel quotas. Brand icons keep their colors. */
+:root {
+  --rock-white:#fff;
+  --rock-navy:#0B1A47;
+  --rock-navy-deep:#07122E;
+  --rock-gold:#C9A227;
+  --rock-gold-hover:#DAB94F;
+  --rock-line:#E3E7EF;
+  --rock-muted:#52617A;
+  --navy:#0B1A47; --navy2:#13275E; --ink:#0B1A47; --paper:#fff;
+  --sky:#0B1A47; --deep:#0B1A47; --gold:#C9A227;
+  --rg-navy:#0B1A47; --rg-paper:#fff; --rg-rule:#E3E7EF; --rg-gold:#C9A227;
+  --rg-ink:#0B1A47; --rg-small:#52617A;
+}
+html body { background:#fff!important; color:var(--rock-navy); }
+html body[class*="co-"] {--co:#0B1A47;--co-dark:#13275E;--co-deep:#07122E;--co-soft:#fff;--co-mid:#E3E7EF;--acc:#0B1A47}
+html body header.nav {
+  position:sticky!important; top:0; z-index:80;
+  background:var(--rock-navy)!important; background-image:none!important;
+  border:0!important; border-bottom:2px solid var(--rock-gold)!important;
+  box-shadow:0 2px 9px #07122e14!important;
+}
+html body header.nav .brand b {color:#fff!important}
+html body header.nav .menu>a,html body header.nav .menu>.dd>a {
+  color:#fff!important;background:transparent!important;box-shadow:none!important;
+}
+html body header.nav nav#mn>a.on,html body header.nav .menu>.dd>a.on,
+html body header.nav nav#mn>a[aria-current="page"] {
+  color:var(--rock-navy-deep)!important;background:var(--rock-gold)!important;
+  border:1px solid var(--rock-gold)!important;font-weight:750!important;
+}
+html body header.nav .menu>a:not(.on):hover,html body header.nav .menu>.dd>a:not(.on):hover {
+  color:var(--rock-gold)!important; background:#ffffff0d!important;
+}
+html body header.nav nav#mn>a.btn.sky[href="contact.html"]:not(.on) {
+  background:transparent!important;color:var(--rock-gold)!important;border-color:var(--rock-gold)!important;
+}
+html body header.nav nav#mn>a.btn.sky[href="contact.html"]:hover {
+  color:var(--rock-navy-deep)!important;background:var(--rock-gold)!important;
+}
+html body .rk-toggle,html body .burger {color:#fff!important}
+html body .rk-mega{border-top-color:var(--rock-gold)!important}
+html body .rk-mega .rk-cats{background:#F7F8FB}
+html body .rk-mega .rk-cat.active{box-shadow:inset 4px 0 0 var(--rock-gold)}
+html body .rk-mega .rk-prod:hover{border-color:var(--rock-navy);background:#fff}
+html body .hero.photo.studio-home,
+html body section.dhero,html body section.dhero.r-photo-panel,html body .r-hero,
+html body section.band-stats,html body section.group-enquiry,html body footer {
+  background-color:var(--rock-navy)!important;
+}
+html body section.band-stats,html body section.group-enquiry,html body footer {
+  background-image:none!important;color:#fff;border-color:var(--rock-gold)!important;
+}
+html body footer{border-top:2px solid var(--rock-gold)!important}
+html body footer h4,html body footer .fgrid h4 {color:var(--rock-gold)!important}
+html body footer a {color:#fff}
+html body section.group-areas,html body .group-areas#companies,
+html body .r-main,html body nav.r-tabs,html body .r-hub,
+html body[class*="co-"] section:not(.hero):not(.dhero):not(.dark):not(.band-stats):not(.group-enquiry):not(.band):not(.r-hero):not(.r-photo-panel) {
+  background-color:#fff!important;
+}
+html body .area,html body .card,html body .r-tile,html body .doc{
+  background-color:#fff!important;border-color:var(--rock-line)!important;
+}
+html body .card h2,html body .card h3,html body .area .area-copy h3,
+html body .area-header h2,html body .contact-grid h2,html body .r-pad h2,html body .r-pad h3{
+  color:var(--rock-navy)!important;
+}
+html body .studio-home .home-place,html body .hero.photo.studio-home h1 em,
+html body .band-stats .bstat b,html body .band-stats .stat b{
+  color:var(--rock-gold-hover)!important;
+}
+html body .studio-actions .solid,html body .group-enquiry a.solid,
+html body section .btn.sky,html body section.dhero .rock-go,
+html body section.dhero .trading-actions a.catalogue-link,html body .r-hero .r-links>a:first-child,
+html body #ef .btn[type=submit],html body #qgo.btn,
+html body .rk-add,html body .rk-send,html body .rk-cart-count{
+  background:var(--rock-gold)!important;color:var(--rock-navy-deep)!important;
+  border-color:var(--rock-gold)!important;box-shadow:none!important;
+}
+html body .studio-actions .solid:hover,html body .group-enquiry a.solid:hover,
+html body section .btn.sky:hover,html body .rk-add:hover,html body .rk-send:hover{
+  background:var(--rock-gold-hover)!important;color:var(--rock-navy-deep)!important;
+}
+html body .rk-cart-btn{background:var(--rock-navy)!important;color:white!important}
+html body .rk-connect,html body .rk-alllinks{display:none!important}
+html body .rk-social-icons a{color:#fff}
+html body :focus-visible{outline:2px solid var(--rock-gold)!important;outline-offset:3px}
+@media(max-width:1024px){
+  html body header.nav .menu.open{background:var(--rock-navy)!important}
+}

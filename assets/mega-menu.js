@@ -163,7 +163,6 @@
     ["Telegram", "https://t.me/rocksongroupofficial", "telegram"],
     ["WhatsApp Channel", "https://whatsapp.com/channel/0029Vb8bF2D2ER6gi0taCw3b", "whatsapp"],
     ["Google Business Profile", "https://share.google/cWwuxYw0gq7zSNQZV", "google"],
-    ["Google Review", "https://g.page/r/CSOWU7x2NG8/review", "google"],
     ["Website", "https://www.rocksongroupofcompanies.com", null]
   ];
 
@@ -181,7 +180,6 @@
     "footer .rk-social-icons a{position:relative;display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;margin:0;padding:0;border:1px solid #ffffff38;border-radius:10px;background:#ffffff0f;text-decoration:none;transition:background .15s,transform .15s;box-sizing:border-box}",
     "footer .rk-social-icons a:hover{background:#ffffff28;transform:translateY(-2px)}footer .rk-social-icons a:focus-visible{outline:2px solid #e4bf57;outline-offset:2px}",
     "footer .rk-social-icons img{display:block;width:34px;height:34px;object-fit:contain;border-radius:7px;margin:0}",
-    "footer .rk-review-star{position:absolute;right:0;bottom:0;background:#f3be36;color:#132a45;font-size:13px;line-height:16px;width:17px;height:17px;text-align:center;border-radius:50%}",
     ".rk-wa-float{position:fixed;right:16px;bottom:16px;z-index:9998;width:46px;height:46px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.35);text-decoration:none}",
     ".rk-wa-float svg{width:26px;height:26px;fill:#fff}",
     ".rk-cart-btn{position:fixed;right:16px;bottom:72px;z-index:9998;background:#0b1a47;color:#fff;border:0;border-radius:999px;padding:11px 16px;font:800 13px system-ui,sans-serif;letter-spacing:.05em;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.3);text-transform:uppercase}",
@@ -220,6 +218,12 @@
     if (seenToggle[k]) t.remove(); else seenToggle[k] = true;
   });
 
+  /* Clear visual and accessible current-page indication. */
+  var navHome = document.querySelector('header .menu>a[href="index.html"]');
+  if (navHome && (location.pathname === "/" || /\/index\.html$/.test(location.pathname))) {
+    navHome.classList.add("on");
+    navHome.setAttribute("aria-current", "page");
+  }
   /* One icon-only social group, directly under Get in touch. */
   document.querySelectorAll(".rk-connect,.rk-alllinks").forEach(function (n) { n.remove(); });
   var footer = document.querySelector("footer .wrap") || document.querySelector("footer");
@@ -249,10 +253,6 @@
         a.setAttribute("aria-label", l[0]);
         var im = el("img"); im.src = ICONS[l[2]]; im.alt = ""; im.width = 34; im.height = 34;
         a.appendChild(im);
-        if (l[0] === "Google Review") {
-          var star = el("span", "rk-review-star", "★");
-          star.setAttribute("aria-hidden", "true"); a.appendChild(star);
-        }
         icons.appendChild(a);
       });
       if (contactTitle) {
