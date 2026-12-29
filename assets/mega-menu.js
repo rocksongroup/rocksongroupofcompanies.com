@@ -175,10 +175,11 @@
   }
 
   var css = [
-    ".rk-connect{background:#081633;color:#dbe7ff;font:600 12px/1.4 system-ui,sans-serif;letter-spacing:.04em}",
-    ".rk-connect-in{max-width:1280px;margin:auto;padding:7px 16px;display:flex;flex-wrap:nowrap;gap:6px 14px;align-items:center;justify-content:center;text-transform:uppercase;overflow-x:auto;white-space:nowrap;scrollbar-width:none}",
-    ".rk-connect a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px}.rk-connect a:hover{color:#fff;text-decoration:underline}.rk-connect img{width:26px;height:26px;border-radius:7px;display:block}.rk-alllinks img{width:34px;height:34px;border-radius:9px;display:block;margin:0 auto 4px}.rk-alllinks a{text-align:center}",
-    ".rk-connect .rk-connect-label{color:#fff;font-weight:800}.rk-connect .rk-short{display:none}",
+    "footer .rk-social-icons{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 16px;max-width:100%}",
+    "footer .rk-social-icons a{position:relative;display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;margin:0;padding:0;border:1px solid #ffffff38;border-radius:10px;background:#ffffff0f;text-decoration:none;transition:background .15s,transform .15s;box-sizing:border-box}",
+    "footer .rk-social-icons a:hover{background:#ffffff28;transform:translateY(-2px)}footer .rk-social-icons a:focus-visible{outline:2px solid #e4bf57;outline-offset:2px}",
+    "footer .rk-social-icons img{display:block;width:34px;height:34px;object-fit:contain;border-radius:7px;margin:0}",
+    "footer .rk-review-star{position:absolute;right:0;bottom:0;background:#f3be36;color:#132a45;font-size:13px;line-height:16px;width:17px;height:17px;text-align:center;border-radius:50%}",
     ".rk-wa-float{position:fixed;right:16px;bottom:16px;z-index:9998;width:46px;height:46px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.35);text-decoration:none}",
     ".rk-wa-float svg{width:26px;height:26px;fill:#fff}",
     ".rk-cart-btn{position:fixed;right:16px;bottom:72px;z-index:9998;background:#0b1a47;color:#fff;border:0;border-radius:999px;padding:11px 16px;font:800 13px system-ui,sans-serif;letter-spacing:.05em;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.3);text-transform:uppercase}",
@@ -200,12 +201,10 @@
     ".rk-warn{background:#fff7e0;border:1px solid #e5c15c;border-radius:9px;padding:10px 12px;margin:12px 0;font-weight:600}",
     ".rk-trust{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 4px}",
     ".rk-trust span,.rk-trust a{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;font:700 12px system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#dbe7ff;text-decoration:none}",
-    ".rk-alllinks{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:12px;font:600 12.5px system-ui,sans-serif}",
-    ".rk-alllinks a{color:#fff;text-decoration:none}.rk-alllinks a:hover{text-decoration:underline}",
     ".rk-ticket{max-width:900px;margin:28px auto;padding:24px;background:#fff;border:1px solid #dbe3f2;border-radius:16px;box-shadow:0 14px 36px rgba(11,26,71,.12);color:#12244d;font:15px/1.55 system-ui,sans-serif}",
     ".rk-ticket h2{text-transform:uppercase;letter-spacing:.05em;margin:0 0 6px}",
     ".rk-ticket-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:4px 16px}",
-    "@media(max-width:640px){.rk-connect-in{justify-content:flex-start;gap:14px;font-size:12px;padding:7px 12px}.rk-connect .rk-connect-label,.rk-connect .rk-full,.rk-connect .rk-mail{display:none}.rk-connect .rk-short{display:none}.rk-connect img{width:30px;height:30px}.rk-cart-btn{bottom:70px;right:12px;padding:10px 13px}.rk-wa-float{right:12px;bottom:14px}}"
+    "@media(max-width:640px){.rk-cart-btn{bottom:70px;right:12px;padding:10px 13px}.rk-wa-float{right:12px;bottom:14px}}"
   ].join("\n");
   var style = el("style"); style.textContent = css; document.head.appendChild(style);
 
@@ -219,50 +218,53 @@
     if (seenToggle[k]) t.remove(); else seenToggle[k] = true;
   });
 
-  /* Top social connect bar */
-  var header = document.querySelector("header");
-  if (header && !document.querySelector(".rk-connect")) {
-    var bar = el("div", "rk-connect");
-    var bin = el("div", "rk-connect-in");
-    bin.appendChild(el("span", "rk-connect-label", "Connect with Rockson:"));
-    LINKS.forEach(function (l) {
-      var a = el("a"); a.href = l[1]; a.target = "_blank"; a.rel = "noopener";
-      a.setAttribute("aria-label", l[0]); a.title = l[0];
-      if (l[2] && ICONS[l[2]]) { var im = el("img"); im.src = ICONS[l[2]]; im.alt = l[0]; im.width = 26; im.height = 26; a.appendChild(im); }
-      a.appendChild(el("span", "rk-full", l[0]));
-      bin.appendChild(a);
-    });
-    var mail = el("a", "rk-mail", "info@rocksongroupofcompanies.com");
-    mail.href = "mailto:info@rocksongroupofcompanies.com";
-    bin.appendChild(mail);
-    bar.appendChild(bin);
-    header.parentNode.insertBefore(bar, header);
-  }
-
-  /* Footer: genuine trust badges + all 12 official links (text, clickable) */
+  /* One icon-only social group, directly under Get in touch. */
   var footer = document.querySelector("footer .wrap") || document.querySelector("footer");
-  if (footer && !footer.querySelector(".rk-alllinks")) {
-    var trust = el("div", "rk-trust");
-    [["FBR Registered", null],
-     ["Written Quotation Before Payment", null],
-     ["Company Account Payment Only", null],
-     ["Read Google Reviews", "https://share.google/cWwuxYw0gq7zSNQZV"],
-     ["Write a Google Review", "https://g.page/r/CSOWU7x2NG8/review"]
-    ].forEach(function (b) {
-      if (b[1]) { var a = el("a", null, b[0]); a.href = b[1]; a.target = "_blank"; a.rel = "noopener"; trust.appendChild(a); }
-      else trust.appendChild(el("span", null, b[0]));
+  if (footer) {
+    var contactTitle = Array.from(footer.querySelectorAll("h2,h3,h4,h5")).find(function (h) {
+      return h.textContent.trim().toLowerCase() === "get in touch";
     });
-    var all = el("nav", "rk-alllinks");
-    all.setAttribute("aria-label", "Rockson official links");
-    LINKS.forEach(function (l) {
-      var a = el("a"); a.href = l[1]; a.target = "_blank"; a.rel = "noopener";
-      a.setAttribute("aria-label", l[0]); a.title = l[0];
-      if (l[2] && ICONS[l[2]]) { var im = el("img"); im.src = ICONS[l[2]]; im.alt = l[0]; im.width = 34; im.height = 34; a.appendChild(im); }
-      a.appendChild(el("span", null, l[0]));
-      all.appendChild(a);
-    });
-    var em = el("a", null, "info@rocksongroupofcompanies.com"); em.href = "mailto:info@rocksongroupofcompanies.com"; all.appendChild(em);
-    footer.appendChild(trust); footer.appendChild(all);
+    var oldSocial = footer.querySelector(".soc");
+    var contact = contactTitle ? contactTitle.parentElement : (oldSocial ? oldSocial.parentElement : footer);
+    if (!contact.querySelector(".rk-social-icons")) {
+      var icons = el("div", "rk-social-icons");
+      icons.setAttribute("role", "group");
+      icons.setAttribute("aria-label", "Rockson official social profiles");
+      LINKS.forEach(function (l) {
+        if (!l[2] || !ICONS[l[2]]) return;
+        var a = el("a");
+        a.href = l[1]; a.target = "_blank"; a.rel = "noopener noreferrer";
+        a.setAttribute("aria-label", l[0]);
+        var im = el("img"); im.src = ICONS[l[2]]; im.alt = ""; im.width = 34; im.height = 34;
+        a.appendChild(im);
+        if (l[0] === "Google Review") {
+          var star = el("span", "rk-review-star", "★");
+          star.setAttribute("aria-hidden", "true"); a.appendChild(star);
+        }
+        icons.appendChild(a);
+      });
+      if (contactTitle) {
+        var adjacent = contactTitle.nextElementSibling;
+        var insertAfter = adjacent && adjacent.matches('a[href^="https://wa.me/"]') ? adjacent : contactTitle;
+        insertAfter.insertAdjacentElement("afterend", icons);
+      }
+      else if (oldSocial) oldSocial.insertAdjacentElement("beforebegin", icons);
+      else contact.appendChild(icons);
+      // Remove duplicated old icon row and standalone Google Business text link.
+      contact.querySelectorAll(".soc").forEach(function (n) { n.remove(); });
+      Array.from(contact.children).forEach(function (n) {
+        if (n.tagName === "A" && (n.href === "https://share.google/cWwuxYw0gq7zSNQZV" ||
+            n.href === "https://g.page/r/CSOWU7x2NG8/review")) n.remove();
+      });
+    }
+    // Retain commercial trust information, without duplicated social links.
+    if (!footer.querySelector(".rk-trust")) {
+      var trust = el("div", "rk-trust");
+      ["FBR Registered", "Written Quotation Before Payment", "Company Account Payment Only"].forEach(function (b) {
+        trust.appendChild(el("span", null, b));
+      });
+      footer.appendChild(trust);
+    }
   }
 
   /* Single green floating WhatsApp (remove any duplicate float first) */
