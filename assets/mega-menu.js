@@ -183,27 +183,24 @@
     ".rk-wa-float{position:fixed;right:16px;bottom:16px;z-index:9998;width:46px;height:46px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.35);text-decoration:none}",
     ".rk-wa-float svg{width:26px;height:26px;fill:#fff}",
     ".rk-cart-btn{position:fixed;right:16px;bottom:72px;z-index:9998;background:#0b1a47;color:#fff;border:0;border-radius:999px;padding:11px 16px;font:800 13px system-ui,sans-serif;letter-spacing:.05em;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.3);text-transform:uppercase}",
-    ".rk-add-row{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}",
-    ".rk-cart-count{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;margin-left:8px;border-radius:999px;background:#C9A227;color:#0B1A47;font-size:12px;vertical-align:middle}",
+    ".rk-cart-btn[hidden]{display:none!important}.rk-cart-count{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;margin-left:8px;border-radius:999px;background:#C9A227;color:#0B1A47;font-size:12px;vertical-align:middle}",
+    ".rk-add-row{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}.rk-add-row button{min-height:42px}",
     ".rk-add{background:#C9A227;color:#0B1A47;border:0;border-radius:9px;padding:10px 14px;font:800 13px system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;text-transform:uppercase}",
-    ".rk-add:hover{background:#B8911F}",
-    ".rk-qty{width:76px;padding:9px;border:1px solid #b9c6de;border-radius:9px;font:600 14px system-ui,sans-serif}",
-    ".rk-drawer{position:fixed;inset:0;z-index:10000;background:rgba(4,12,34,.62);display:none}",
-    ".rk-drawer.open{display:block}",
-    ".rk-drawer-box{position:absolute;right:0;top:0;bottom:0;width:min(430px,94vw);background:#fff;color:#12244d;overflow:auto;padding:22px;box-shadow:-18px 0 50px rgba(0,0,0,.35);font:15px/1.55 system-ui,sans-serif}",
-    ".rk-drawer-box h2{text-transform:uppercase;letter-spacing:.05em;margin:0 34px 6px 0;font-size:20px}",
-    ".rk-close{position:absolute;right:14px;top:12px;background:none;border:0;font-size:26px;cursor:pointer;color:#12244d}",
-    ".rk-line{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #e2e8f5;padding:10px 0}",
-    ".rk-line button{background:none;border:0;color:#b91c1c;font-weight:700;cursor:pointer}",
-    ".rk-field{display:block;margin:12px 0;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}",
-    ".rk-field input,.rk-field select{width:100%;box-sizing:border-box;margin-top:5px;padding:11px;border:1px solid #b9c6de;border-radius:9px;font:600 15px system-ui,sans-serif;text-transform:none;letter-spacing:0}",
-    ".rk-send{width:100%;background:#C9A227;color:#0B1A47;border:0;border-radius:11px;padding:14px;font:800 15px system-ui,sans-serif;cursor:pointer;text-transform:uppercase;letter-spacing:.04em;margin-top:14px}",
-    ".rk-warn{background:#fff7e0;border:1px solid #e5c15c;border-radius:9px;padding:10px 12px;margin:12px 0;font-weight:600}",
+    ".rk-add:hover{background:#B8911F}.rk-add[aria-pressed=true]{background:#fff;border:1px solid #0B1A47;color:#0B1A47}",
+    "dialog.rk-drawer{position:fixed;inset:0 0 0 auto;margin:0;box-sizing:border-box;border:0;max-width:94vw;width:430px;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;overflow:auto;padding:22px;background:#fff;color:#12244d;box-shadow:-18px 0 50px rgba(0,0,0,.35);font:15px/1.55 system-ui,sans-serif}",
+    "dialog.rk-drawer::backdrop{background:rgba(4,12,34,.62)}dialog.rk-drawer:not([open]){display:none}",
+    ".rk-drawer h2{text-transform:uppercase;letter-spacing:.05em;margin:0 34px 6px 0;font-size:20px}",
+    ".rk-close{position:absolute;right:14px;top:12px;background:none;border:0;font-size:26px;min-width:44px;min-height:44px;cursor:pointer;color:#12244d}",
+    ".rk-line{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;border-bottom:1px solid #e2e8f5;padding:10px 0;flex-wrap:wrap}",
+    ".rk-line .rk-field{flex:1 1 220px;margin:0}.rk-line button{background:none;border:0;color:#b91c1c;font-weight:700;min-height:40px;cursor:pointer}",
+    ".rk-field{display:block;margin:12px 0;font-weight:700;font-size:13px;text-transform:none;letter-spacing:.02em}",
+    ".rk-field input,.rk-field textarea{width:100%;box-sizing:border-box;margin-top:5px;padding:11px;border:1px solid #b9c6de;border-radius:9px;font:600 15px system-ui,sans-serif;text-transform:none;letter-spacing:0}",
+    ".rk-send{width:100%;background:#C9A227;color:#0B1A47;border:0;border-radius:11px;padding:14px;font:800 15px system-ui,sans-serif;cursor:pointer;text-transform:uppercase;letter-spacing:.04em;margin-top:10px}",
+    ".rk-send.rk-email{background:#fff;border:1px solid #0B1A47;color:#0B1A47}.rk-send:disabled{opacity:.5;cursor:not-allowed}",
+    ".rk-warn{background:#fff7e0;border:1px solid #e5c15c;border-radius:9px;padding:10px 12px;margin:12px 0;font-weight:600}.rk-warn[hidden]{display:none}",
+    ".rk-drawer output{display:block;margin-top:8px}.rk-drawer output textarea{width:100%;box-sizing:border-box;margin-top:8px}.rk-cart-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}",
     ".rk-trust{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 4px}",
     ".rk-trust span,.rk-trust a{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;font:700 12px system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#dbe7ff;text-decoration:none}",
-    ".rk-ticket{max-width:900px;margin:28px auto;padding:24px;background:#fff;border:1px solid #dbe3f2;border-radius:16px;box-shadow:0 14px 36px rgba(11,26,71,.12);color:#12244d;font:15px/1.55 system-ui,sans-serif}",
-    ".rk-ticket h2{text-transform:uppercase;letter-spacing:.05em;margin:0 0 6px}",
-    ".rk-ticket-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:4px 16px}",
     "@media(max-width:640px){.rk-cart-btn{bottom:70px;right:12px;padding:10px 13px}.rk-wa-float{right:12px;bottom:14px}}"
   ].join("\n");
   var style = el("style"); style.textContent = css; document.head.appendChild(style);
@@ -294,147 +291,221 @@
   svg.appendChild(path); wa.appendChild(svg);
   document.body.appendChild(wa);
 
-  /* ---- Request cart (catalogue) ---- */
-  var cart = {};
-  try { cart = JSON.parse(localStorage.getItem("rocksonCart") || "{}") || {}; } catch (e) { cart = {}; }
-  function saveCart() { try { localStorage.setItem("rocksonCart", JSON.stringify(cart)); } catch (e) {} }
-  function cartCount() { return Object.keys(cart).reduce(function (s, k) { return s + cart[k].qty; }, 0); }
-
-  var cartBtn = el("button", "rk-cart-btn"); cartBtn.type = "button";
-  function paintCartBtn() { while (cartBtn.firstChild) cartBtn.removeChild(cartBtn.firstChild); cartBtn.appendChild(document.createTextNode("Request Cart")); cartBtn.appendChild(el("span", "rk-cart-count", String(cartCount()))); }
-  paintCartBtn();
-  document.body.appendChild(cartBtn);
-
-  var drawer = el("div", "rk-drawer");
-  var box = el("div", "rk-drawer-box");
-  var close = el("button", "rk-close", "×"); close.type = "button"; close.setAttribute("aria-label", "Close cart");
-  box.appendChild(close);
-  box.appendChild(el("h2", null, "Request Cart"));
-  box.appendChild(el("p", null, "Add products, fill your details, and send one WhatsApp request. Rate and delivery are confirmed in writing before payment. No public price is shown."));
-  var lines = el("div"); box.appendChild(lines);
-  var warn = el("div", "rk-warn"); warn.hidden = true; box.appendChild(warn);
-  function field(label, type, ph, required) {
-    var l = el("label", "rk-field", label);
-    var i = el("input"); i.type = type; i.placeholder = ph; if (required) i.required = true;
-    l.appendChild(i); box.appendChild(l); return i;
+  /* One catalogue quotation cart. Product selection is stored locally; contact
+     details are never stored. Drafts are opened, never submitted by the site. */
+  var tiles = Array.from(document.querySelectorAll("#rockson-grains .r-tile[data-category]"));
+  var cart = Object.create(null), CART_KEY = "rocksonCart";
+  function packFor(category, name) {
+    if (category === "Rice") return "bags × 25 kg";
+    if (/LAL LOBIA/i.test(name) && /25\s*kg\s*bag/i.test(name)) return "bags × 25 kg";
+    var match = name.match(/(?:·|\()\s*(\d+(?:\.\d+)?)\s*(kg|g)\s*\)?$/i);
+    return match ? "packs × " + match[1] + " " + match[2].toLowerCase() : "";
   }
-  var fName = field("Your name", "text", "Full name", true);
-  var fPhone = field("Your WhatsApp number", "tel", "03xx xxxxxxx", true);
-  var fCity = field("Delivery city", "text", "City name", true);
-  var send = el("button", "rk-send", "Send Request on WhatsApp"); send.type = "button";
-  box.appendChild(send);
-  box.appendChild(el("p", null, "Trading WhatsApp: +92 322 9412011 · Keyword: RATE"));
-  drawer.appendChild(box); document.body.appendChild(drawer);
-
+  function whole(value) { return /^[1-9]\d*$/.test(String(value).trim()) && Number.isSafeInteger(Number(value)); }
+  function specified(value) {
+    var m = String(value).trim().match(/^(\d+(?:[.,]\d+)?)\s*([^\d\s.,].*)$/u);
+    return !!m && Number(m[1].replace(",", ".")) > 0 && /[\p{L}]/u.test(m[2]);
+  }
+  function validQuantity(it) { return it.pack ? whole(it.qty) : specified(it.qty); }
+  try {
+    var previous = JSON.parse(localStorage.getItem(CART_KEY) || "{}");
+    if (previous && typeof previous === "object" && !Array.isArray(previous)) {
+      Object.keys(previous).forEach(function (k) {
+        var it = previous[k];
+        if (!it || typeof it.name !== "string" || !it.name.trim() || typeof it.cat !== "string") return;
+        var pack = packFor(it.cat, it.name);
+        // Numeric legacy quantities for unknown pack sizes did not specify a unit.
+        var qty = pack ? (whole(it.qty) ? String(it.qty) : "") : (specified(it.qty) ? String(it.qty) : "");
+        cart[it.name] = {name:it.name, cat:it.cat, pack:pack, qty:qty};
+      });
+    }
+  } catch (e) {}
+  function saveCart() { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {} }
+  function riceTotal() {
+    return Object.keys(cart).reduce(function (sum, k) {
+      return sum + (cart[k].cat === "Rice" && whole(cart[k].qty) ? Number(cart[k].qty) : 0);
+    }, 0);
+  }
+  function riceSelected() { return Object.keys(cart).some(function (k) { return cart[k].cat === "Rice"; }); }
+  var cartBtn = el("button", "rk-cart-btn"); cartBtn.type = "button";
+  cartBtn.setAttribute("aria-haspopup", "dialog");
+  cartBtn.setAttribute("aria-controls", "rockson-request-cart");
+  var drawer = el("dialog", "rk-drawer"); drawer.id = "rockson-request-cart";
+  drawer.setAttribute("aria-labelledby", "rockson-cart-title");
+  var close = el("button", "rk-close", "×"); close.type = "button"; close.setAttribute("aria-label", "Close request cart");
+  drawer.appendChild(close);
+  var title = el("h2", null, "Request Cart"); title.id = "rockson-cart-title"; drawer.appendChild(title);
+  drawer.appendChild(el("p", null, "Choose quantities and review one quotation draft in WhatsApp or email. Rate, availability, freight and delivery are confirmed by Rockson before payment."));
+  var form = el("form"); drawer.appendChild(form);
+  var lines = el("div"); form.appendChild(lines);
+  var warn = el("div", "rk-warn"); warn.hidden = true; warn.setAttribute("role", "status"); form.appendChild(warn);
+  function field(label, type, ph, required, maxLength, autocomplete) {
+    var l = el("label", "rk-field", label);
+    var i = el("input"); i.type = type; i.placeholder = ph; i.required = !!required; i.maxLength = maxLength;
+    if (autocomplete) i.autocomplete = autocomplete;
+    l.appendChild(i); form.appendChild(l); return i;
+  }
+  var fName = field("Your name / business name", "text", "Name or company", true, 85, "organization");
+  var fPhone = field("Your WhatsApp number (optional)", "tel", "03xx xxxxxxx", false, 25, "tel");
+  var fCity = field("Delivery city", "text", "City name", true, 60, "address-level2");
+  var notesLabel = el("label", "rk-field", "Delivery date or packing notes (optional)");
+  var fNotes = el("textarea"); fNotes.rows = 2; fNotes.maxLength = 220; notesLabel.appendChild(fNotes); form.appendChild(notesLabel);
+  var send = el("button", "rk-send", "Open WhatsApp draft"); send.type = "submit"; send.value = "whatsapp";
+  var email = el("button", "rk-send rk-email", "Open email draft"); email.type = "submit"; email.value = "email";
+  form.appendChild(send); form.appendChild(email);
+  var output = el("output"); output.setAttribute("aria-live", "polite"); form.appendChild(output);
+  drawer.appendChild(el("p", null, "Trading WhatsApp: +92 322 9412011 · Keyword: RATE. Your contact details are not saved by this page."));
+  document.body.appendChild(drawer); document.body.appendChild(cartBtn);
+  var status = el("div", "rk-cart-status"); status.setAttribute("role", "status"); document.body.appendChild(status);
+  var tileButtons = Object.create(null);
+  function paintCartBtn() {
+    var count = Object.keys(cart).length;
+    cartBtn.hidden = !tiles.length && !count;
+    cartBtn.replaceChildren(document.createTextNode("Request Cart"), el("span", "rk-cart-count", String(count)));
+    cartBtn.setAttribute("aria-label", "Request Cart: " + count + (count === 1 ? " item" : " items"));
+    Object.keys(tileButtons).forEach(function (k) {
+      var b = tileButtons[k];
+      b.setAttribute("aria-pressed", cart[k] ? "true" : "false");
+      b.textContent = cart[k] ? "Added — edit quantity" : "Add to Request Cart";
+    });
+  }
+  function paintWarning() {
+    var count = Object.keys(cart).length, bags = riceTotal();
+    var incomplete = Object.keys(cart).some(function (k) { return !validQuantity(cart[k]); });
+    warn.hidden = !riceSelected() || bags >= 10;
+    warn.textContent = warn.hidden ? "" : "Rice orders require at least 10 × 25 kg bags in total (250 kg). Currently selected: " + bags + " bags.";
+    send.disabled = email.disabled = !count || incomplete || (riceSelected() && bags < 10);
+  }
   function paintLines() {
-    while (lines.firstChild) lines.removeChild(lines.firstChild);
-    var keys = Object.keys(cart), riceBags = 0, total = 0;
-    if (!keys.length) lines.appendChild(el("p", null, "Cart khaali hai. Products page se ADD karein."));
+    lines.replaceChildren();
+    var keys = Object.keys(cart);
+    if (!keys.length) {
+      var empty = el("p", null, "Your cart is empty. ");
+      var browse = el("a", null, "Browse products"); browse.href = "products.html#items-list"; empty.appendChild(browse); lines.appendChild(empty);
+    }
     keys.forEach(function (k) {
-      var it = cart[k]; total += it.qty;
-      if (it.cat === "Rice") riceBags += it.qty;
-      var row = el("div", "rk-line");
-      row.appendChild(el("span", null, it.name + " — " + it.qty + " bag(s)"));
-      var rm = el("button", null, "Remove"); rm.type = "button";
-      rm.addEventListener("click", function () { delete cart[k]; saveCart(); paintLines(); paintCartBtn(); });
+      var it = cart[k], row = el("div", "rk-line"), label = el("label", "rk-field", it.name + " — " + (it.pack || "quantity and unit"));
+      var input = el("input"); input.type = it.pack ? "number" : "text";
+      input.required = true; input.value = it.qty;
+      if (it.pack) { input.min = "1"; input.step = "1"; }
+      else { input.placeholder = "e.g. 50 kg or 2 cartons"; input.maxLength = 45; }
+      input.setAttribute("aria-label", it.name + " quantity" + (it.pack ? " (" + it.pack + ")" : " and unit"));
+      input.addEventListener("input", function () {
+        it.qty = input.value.trim();
+        input.setCustomValidity(validQuantity(it) ? "" : (it.pack ? "Enter a positive whole number of packs." : "Enter a quantity greater than zero and a unit, e.g. 50 kg."));
+        saveCart(); output.replaceChildren(); paintWarning();
+      });
+      if (!validQuantity(it)) input.setCustomValidity(it.pack ? "Enter a positive whole number." : "Enter a quantity and unit.");
+      label.appendChild(input); row.appendChild(label);
+      var rm = el("button", null, "Remove"); rm.type = "button"; rm.setAttribute("aria-label", "Remove " + it.name);
+      rm.addEventListener("click", function () {
+        delete cart[k]; saveCart(); paintLines(); paintCartBtn(); output.replaceChildren();
+        status.textContent = it.name + " removed from request cart.";
+        var next = lines.querySelector("input"); if (next) next.focus(); else close.focus();
+      });
       row.appendChild(rm); lines.appendChild(row);
     });
-    if (keys.length) lines.appendChild(el("p", null, "Total bags: " + total));
-    if (riceBags > 0 && riceBags < 10) {
-      warn.hidden = false;
-      warn.textContent = "Note: Rice minimum order 10 x 25 kg bags hai. Aap ne " + riceBags + " bag select kiye hain — request phir bhi bheji ja sakti hai, team rate ke saath confirm karegi.";
-    } else warn.hidden = true;
+    paintWarning();
   }
-  paintLines();
-  cartBtn.addEventListener("click", function () { paintLines(); drawer.classList.add("open"); });
-  close.addEventListener("click", function () { drawer.classList.remove("open"); });
-  drawer.addEventListener("click", function (e) { if (e.target === drawer) drawer.classList.remove("open"); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") drawer.classList.remove("open"); });
-
-  send.addEventListener("click", function () {
-    var keys = Object.keys(cart);
-    if (!keys.length) { alert("Pehle product ADD karein."); return; }
-    if (!fName.value.trim() || !fPhone.value.trim() || !fCity.value.trim()) {
-      alert("Naam, WhatsApp number aur delivery city lazmi hai."); return;
-    }
-    var msg = ["RATE", "Assalamualaikum Rockson Group of Enterprises, mujhe in products ka rate chahiye:", ""];
-    keys.forEach(function (k, i) { msg.push((i + 1) + ". " + cart[k].name + " — " + cart[k].qty + " bag(s)"); });
-    msg.push("", "Naam: " + fName.value.trim(), "Mera WhatsApp: " + fPhone.value.trim(),
-      "Delivery city: " + fCity.value.trim(), "",
-      "Baraye meharbani rate aur delivery written mein confirm karein.");
-    window.open("https://wa.me/" + TRADE + "?text=" + encodeURIComponent(msg.join("\n")), "_blank", "noopener");
+  var opener;
+  function openCart(from) {
+    if (!drawer.showModal) { location.href = "wholesale-inquiry.html"; return; }
+    if (drawer.open) return;
+    opener = from || document.activeElement; paintLines(); output.replaceChildren();
+    drawer.showModal(); close.focus();
+  }
+  cartBtn.addEventListener("click", function () { openCart(cartBtn); });
+  close.addEventListener("click", function () { drawer.close(); });
+  drawer.addEventListener("close", function () {
+    if (opener && opener.isConnected && !opener.hidden) opener.focus();
+    else if (!cartBtn.hidden) cartBtn.focus();
   });
-
-  /* ADD buttons on product tiles; retarget irrelevant share links to Rockson */
-  document.querySelectorAll(".r-tile").forEach(function (tile) {
-    var h = tile.querySelector("h2,h3"); if (!h) return;
-    var name = h.textContent.trim();
-    var meta = tile.querySelector(".r-pad p");
-    var full = meta ? name + " (" + meta.textContent.trim() + ")" : name;
-    tile.querySelectorAll('a[href^="https://wa.me/?text="]').forEach(function (a) {
-      a.href = "https://wa.me/" + TRADE + "?text=" + encodeURIComponent("RATE — " + full + " ka rate chahiye.");
-      a.textContent = "WhatsApp";
-      a.setAttribute("aria-label", "WhatsApp rate for " + name);
+  form.addEventListener("input", function () { output.replaceChildren(); });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var keys = Object.keys(cart), byEmail = e.submitter && e.submitter.value === "email";
+    if (!keys.length || keys.some(function (k) { return !validQuantity(cart[k]); }) || (riceSelected() && riceTotal() < 10)) {
+      output.textContent = "Please review quantities and the rice minimum before opening a draft."; paintWarning(); return;
+    }
+    if (!fName.value.trim() || !fCity.value.trim()) { output.textContent = "Please enter your name or business name and delivery city."; return; }
+    var phone = fPhone.value.trim();
+    if (phone && (!/^[+\d() .-]+$/.test(phone) || phone.replace(/\D/g, "").length < 7 || phone.replace(/\D/g, "").length > 15)) {
+      fPhone.setCustomValidity("Enter a valid contact number or leave this optional field empty."); fPhone.reportValidity(); return;
+    }
+    var msg = ["RATE", "Assalam-o-Alaikum Rockson Group of Enterprises, please quote for these wholesale products:", ""];
+    keys.forEach(function (k, i) {
+      var it = cart[k];
+      msg.push((i+1) + ". " + it.name + " — " + it.qty + (it.pack ? " " + it.pack : ""));
     });
-    if (tile.querySelector(".rk-add-row")) return;
-    var row = el("div", "rk-add-row");
-    var qty = el("input", "rk-qty"); qty.type = "number"; qty.min = "1"; qty.value = "10";
-    qty.setAttribute("aria-label", "Quantity bags for " + name);
-    var add = el("button", "rk-add", "Add to Cart"); add.type = "button";
+    if (riceSelected()) msg.push("Rice total: " + riceTotal() + " × 25 kg bags (" + (25 * riceTotal()) + " kg)");
+    msg.push("", "Name / business: " + fName.value.trim(), "Delivery city: " + fCity.value.trim());
+    if (phone) msg.push("WhatsApp: " + phone);
+    if (fNotes.value.trim()) msg.push("Notes: " + fNotes.value.trim());
+    msg.push("Please confirm the rate, availability, freight and delivery date in writing.");
+    var draft = msg.join("\n"), channel = byEmail ? "email" : "whatsapp";
+    var url = byEmail ? "mailto:info@rocksongroupofcompanies.com?subject=Wholesale%20quotation&body=" + encodeURIComponent(draft)
+                      : "https://wa.me/" + TRADE + "?text=" + encodeURIComponent(draft);
+    output.replaceChildren();
+    if (url.length > 1900) {
+      var area = el("textarea"); area.value = draft; area.readOnly = true; area.rows = 7; area.setAttribute("aria-label", "Long quotation draft to copy");
+      output.appendChild(document.createTextNode("This draft is long. Copy it into " + (byEmail ? "an email to info@rocksongroupofcompanies.com." : "WhatsApp on +92 322 9412011.")));
+      output.appendChild(area); area.focus(); area.select(); return;
+    }
+    window.dispatchEvent(new CustomEvent("rockson-enquiry-draft", {detail:{division:"trading", method:channel}}));
+    output.appendChild(document.createTextNode("Review the draft in " + (byEmail ? "your email app" : "WhatsApp") + " before pressing Send. "));
+    var again = el("a", null, "Open draft again"); again.href = url; output.appendChild(again);
+    location.href = url;
+  });
+  fPhone.addEventListener("input", function () { fPhone.setCustomValidity(""); });
+
+  /* Keep exactly one add-to-cart control on each catalogue tile. */
+  tiles.forEach(function (tile) {
+    var h = tile.querySelector("h2,h3"), meta = tile.querySelector(".r-pad p");
+    if (!h || tile.querySelector(".rk-add-row")) return;
+    var name = h.textContent.trim(), full = meta ? name + " (" + meta.textContent.trim() + ")" : name;
+    var category = tile.getAttribute("data-category") || "";
+    var pack = packFor(category, full);
+    var row = el("div", "rk-add-row"), add = el("button", "rk-add", "Add to Request Cart");
+    add.type = "button"; add.setAttribute("aria-label", "Add or edit " + name + " in request cart");
+    tileButtons[full] = add;
     add.addEventListener("click", function () {
-      var q = Math.max(1, parseInt(qty.value, 10) || 1);
-      if (cart[full]) cart[full].qty += q;
-      else cart[full] = { name: full, qty: q, cat: tile.getAttribute("data-category") || "" };
-      saveCart(); paintCartBtn(); paintLines();
-      add.textContent = "Added ✓";
-      setTimeout(function () { add.textContent = "Add to Cart"; }, 1400);
+      if (cart[full]) { openCart(add); return; }
+      cart[full] = {name:full, cat:category, pack:pack, qty:category === "Rice" ? "10" : pack ? "1" : ""};
+      saveCart(); paintCartBtn(); status.textContent = name + " added to request cart. Review quantity before sending.";
     });
-    row.appendChild(qty); row.appendChild(add);
-    (tile.querySelector(".r-pad") || tile).appendChild(row);
+    row.appendChild(add); (tile.querySelector(".r-pad") || tile).appendChild(row);
   });
+  paintCartBtn(); paintLines();
 
-  /* ---- Flight ticket request form (flights page only) ---- */
-  if (/flights[^/]*\.html$/.test(location.pathname) && !document.querySelector(".rk-ticket")) {
-    var sec = el("section", "rk-ticket");
-    sec.appendChild(el("h2", null, "Flight Ticket Request"));
-    sec.appendChild(el("p", null, "Route aur dates bharein. Fare, baggage aur change conditions written quotation mein confirm hongi — payment us ke baad. Koi fake live fare nahi dikhaya jata."));
-    var grid = el("div", "rk-ticket-grid"); sec.appendChild(grid);
-    function tfield(label, type, ph) {
-      var l = el("label", "rk-field", label);
-      var i = el("input"); i.type = type; if (ph) i.placeholder = ph;
-      l.appendChild(i); grid.appendChild(l); return i;
+  // Avoid placing fixed WhatsApp and cart controls behind the consent banner.
+  var watchedCookie = null, observer = window.ResizeObserver ? new ResizeObserver(placeControls) : null;
+  function placeControls() {
+    var cookie = document.getElementById("rock-cookie");
+    if (observer && watchedCookie !== cookie) {
+      if (watchedCookie) observer.unobserve(watchedCookie);
+      watchedCookie = cookie; if (cookie) observer.observe(cookie);
     }
-    var tFrom = tfield("From", "text", "Lahore");
-    var tTo = tfield("To", "text", "Jeddah");
-    var tDep = tfield("Departure date", "date");
-    var tRet = tfield("Return date (optional)", "date");
-    var tPax = tfield("Passengers", "text", "2 adults, 1 child");
-    var classLabel = el("label", "rk-field", "Class");
-    var tClass = el("select");
-    ["Economy", "Premium Economy", "Business"].forEach(function (c) {
-      var o = el("option", null, c); o.value = c; tClass.appendChild(o);
-    });
-    classLabel.appendChild(tClass); grid.appendChild(classLabel);
-    var tName = tfield("Your name", "text", "Full name");
-    var tPhone = tfield("Your WhatsApp number", "tel", "03xx xxxxxxx");
-    var tSend = el("button", "rk-send", "Send Ticket Request on WhatsApp"); tSend.type = "button";
-    sec.appendChild(tSend);
-    sec.appendChild(el("p", null, "Tours & Travels WhatsApp: +92 321 8830655 · Keyword: TICKET"));
-    tSend.addEventListener("click", function () {
-      if (!tFrom.value.trim() || !tTo.value.trim() || !tDep.value || !tName.value.trim() || !tPhone.value.trim()) {
-        alert("From, To, departure date, naam aur WhatsApp number lazmi hai."); return;
+    var base = window.innerWidth <= 640 ? 14 : 16;
+    var c = cookie && cookie.getBoundingClientRect();
+    var raise = c && c.height && c.right > window.innerWidth - 210 ? Math.max(base, Math.ceil(window.innerHeight - c.top + 8)) : base;
+    wa.style.bottom = raise + "px"; cartBtn.style.bottom = (raise + 56) + "px";
+  }
+  window.addEventListener("resize", placeControls);
+  if (window.MutationObserver) new MutationObserver(placeControls).observe(document.body, {childList:true});
+  placeControls();
+
+  // Flight pages retain one native .r-form, including WhatsApp and email drafts.
+  var flight = document.querySelector('form.r-form[data-purpose="Flight quotation"]');
+  if (flight) {
+    var dep = flight.elements.namedItem("Departure date"), ret = flight.elements.namedItem("Return date");
+    var from = flight.elements.namedItem("From"), to = flight.elements.namedItem("To");
+    if (dep && ret && from && to) {
+      function localToday() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+      function validateFlight() {
+        dep.min = localToday(); ret.min = dep.value && dep.value >= dep.min ? dep.value : dep.min;
+        to.setCustomValidity(from.value.trim() && from.value.trim().toLowerCase() === to.value.trim().toLowerCase() ? "Departure and destination must be different." : "");
       }
-      var msg = ["TICKET", "Assalamualaikum Rockson Tours & Travels, flight ticket chahiye:", "",
-        "From: " + tFrom.value.trim(), "To: " + tTo.value.trim(),
-        "Departure: " + tDep.value, "Return: " + (tRet.value || "One way"),
-        "Passengers: " + (tPax.value.trim() || "1 adult"), "Class: " + tClass.value,
-        "", "Naam: " + tName.value.trim(), "Mera WhatsApp: " + tPhone.value.trim(), "",
-        "Baraye meharbani total fare, baggage aur change conditions written mein bhejein."];
-      window.open("https://wa.me/" + SERV + "?text=" + encodeURIComponent(msg.join("\n")), "_blank", "noopener");
-    });
-    var main = document.querySelector("main") || document.body;
-    var oldForm = main.querySelector("form.r-form");
-    if (oldForm && oldForm.parentNode) oldForm.parentNode.insertBefore(sec, oldForm);
-    else main.appendChild(sec);
+      flight.addEventListener("input", validateFlight); validateFlight();
+    }
   }
 })();

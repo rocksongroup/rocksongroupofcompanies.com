@@ -1,5 +1,7 @@
 (()=>{
 'use strict';
+// Legacy cached pages must not create a second quote cart beside the shared Request Cart.
+if(document.querySelector('script[src*="mega-menu.js"]'))return;
 const dialog=document.getElementById('bulk-dialog');
 if(!dialog||!dialog.showModal)return;
 const button=document.querySelector('#bulk-open'), rows=document.getElementById('bulk-rows'), form=dialog.querySelector('form');
