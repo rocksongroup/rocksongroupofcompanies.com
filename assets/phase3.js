@@ -10,6 +10,9 @@ document.querySelectorAll('form[data-wa]').forEach(form=>{
   for(const el of form.querySelectorAll('input[required]')){
    if(!el.value.trim()){el.setCustomValidity('Please complete this field.');el.reportValidity();return}
   }
+  const phone=form.elements.namedItem('WhatsApp number');
+  if(phone){const digits=phone.value.replace(/\D/g,'');if(digits.length<7||digits.length>15){phone.setCustomValidity('Enter a valid phone or WhatsApp number.');phone.reportValidity();return}}
+  if(!form.checkValidity()){form.reportValidity();return}
   const lines=[form.dataset.title];
   for(const [name,value] of new FormData(form)){
    if(name!=='website'&&String(value).trim())lines.push(name+': '+String(value).trim());
@@ -17,7 +20,10 @@ document.querySelectorAll('form[data-wa]').forEach(form=>{
   const link=document.querySelector('link[rel="canonical"]');
   if(link)lines.push(link.href);
   const draft=encodeURIComponent(lines.join('\n'));
-  location.href=e.submitter?.value==='email'?'mailto:info@rocksongroupofcompanies.com?subject='+encodeURIComponent(form.dataset.title)+'&body='+draft:'https://wa.me/'+number+'?text='+draft;
+  const byEmail=e.submitter?.value==='email';
+  const division=number==='923229412011'?'trading':(/(?:flight|travel|umrah|hajj|hotel|visa|airport)/i.test(location.pathname+' '+(form.dataset.title||''))?'travel':'digital');
+  window.dispatchEvent(new CustomEvent('rockson-enquiry-draft',{detail:{division,method:byEmail?'email':'whatsapp'}}));
+  location.href=byEmail?'mailto:info@rocksongroupofcompanies.com?subject='+encodeURIComponent(form.dataset.title)+'&body='+draft:'https://wa.me/'+number+'?text='+draft;
  });
 });
 const nav=document.querySelector('header nav');

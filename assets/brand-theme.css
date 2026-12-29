@@ -90,3 +90,25 @@ html body :focus-visible{outline:2px solid var(--rock-gold)!important;outline-of
 @media(max-width:1024px){
   html body header.nav .menu.open{background:var(--rock-navy)!important}
 }
+
+/* Crawlable catalogue cross-links and mobile quote usability. */
+html body .rk-related-products{padding:24px 16px 40px!important}
+html body .rk-related-products h2{color:var(--rock-navy);margin-bottom:12px}
+html body .rk-related-products nav ul{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+html body .rk-related-products nav li{display:flex;flex-direction:column;gap:6px;padding:14px 16px;margin:0;border:1px solid var(--rock-line);border-radius:8px;background:#fff}
+html body .rk-related-products nav a{color:var(--rock-navy);font-weight:700;text-decoration:underline;text-underline-offset:4px;line-height:1.4;display:inline-flex;min-height:28px;align-items:center}
+html body .rk-related-products nav li:hover{border-color:var(--rock-gold)}
+html body .rk-related-products nav span{font-size:.85rem;color:var(--rock-muted)}
+body:has(dialog.rk-drawer[open]){overflow:hidden!important}
+dialog.rk-drawer{overscroll-behavior:contain}
+html body .rk-drawer .rk-email{background:#fff!important;color:var(--rock-navy)!important;border:1px solid var(--rock-navy)!important}
+@media(max-width:768px){html body .rk-field input,html body .rk-field select,html body .rk-field textarea{font-size:16px!important}html body .rk-related-products nav ul{grid-template-columns:1fr}}
+
+/* Match the alternate service-page shell to the group theme. */
+html body header:not(.nav){background:var(--rock-navy)!important;border-bottom:2px solid var(--rock-gold)}
+html body header:not(.nav) nav a[aria-current="page"]{color:var(--rock-gold)!important}
+html body header:not(.nav) nav a:hover{color:var(--rock-gold)!important}
+html body main .hero:not(.photo){background-color:var(--rock-navy)!important}
+html body main .hero:not(.photo) .brand-label{color:var(--rock-gold-hover)!important}
+html body main .hero:not(.photo) .btn:not(.alt),html body main form[data-wa] .btn:not(.alt){background:var(--rock-gold)!important;color:var(--rock-navy-deep)!important}
+html body main .hero:not(.photo) .btn.alt,html body main form[data-wa] .btn.alt{background:#fff!important;color:var(--rock-navy)!important;border:1px solid var(--rock-navy)!important}

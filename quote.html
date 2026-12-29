@@ -36,8 +36,8 @@
 <link rel="stylesheet" href="assets/site.css?v=final-logo-20261222">
 
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Rockson", "item": "https://www.rocksongroupofcompanies.com/"}, {"@type": "ListItem", "position": 2, "name": "Request a Quote \u2014 Rockson Group of Companies", "item": "https://www.rocksongroupofcompanies.com/quote.html"}]}</script><link rel="stylesheet" href="assets/rock.css?v=studio27"><script defer src="assets/consent.js?v=1221d"></script><meta name="twitter:image" content="https://www.rocksongroupofcompanies.com/assets/scene-tax-1664.webp">
-<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="assets/icon-rockson.svg"><link rel="manifest" href="manifest.webmanifest"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I contact Rockson?", "acceptedAnswer": {"@type": "Answer", "text": "Trading and products: WhatsApp +92 322 9412011. All other services: WhatsApp +92 321 8830655. Email: info@rocksongroupofcompanies.com. Corporate office: P-41, Paradise Floor, Siddique Trade Centre, Gulberg, Lahore."}}, {"@type": "Question", "name": "When is my order or booking confirmed?", "acceptedAnswer": {"@type": "Answer", "text": "Only after scope, price and terms are confirmed in writing and payment is made into the company account printed on your invoice. Never pay a personal account."}}]}</script><style id="rockson-social-layout-guard">.rk-connect,.rk-alllinks{display:none!important}</style><link rel="stylesheet" href="assets/brand-theme.css?v=20261230-brand"></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Rockson", "item": "https://www.rocksongroupofcompanies.com/"}, {"@type": "ListItem", "position": 2, "name": "Request a Quote \u2014 Rockson Group of Companies", "item": "https://www.rocksongroupofcompanies.com/quote.html"}]}</script><link rel="stylesheet" href="assets/rock.css?v=studio27"><script defer src="assets/consent.js?v=20261230-audit"></script><meta name="twitter:image" content="https://www.rocksongroupofcompanies.com/assets/scene-tax-1664.webp">
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="assets/icon-rockson.svg"><link rel="manifest" href="manifest.webmanifest"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I contact Rockson?", "acceptedAnswer": {"@type": "Answer", "text": "Trading and products: WhatsApp +92 322 9412011. All other services: WhatsApp +92 321 8830655. Email: info@rocksongroupofcompanies.com. Corporate office: P-41, Paradise Floor, Siddique Trade Centre, Gulberg, Lahore."}}, {"@type": "Question", "name": "When is my order or booking confirmed?", "acceptedAnswer": {"@type": "Answer", "text": "Only after scope, price and terms are confirmed in writing and payment is made into the company account printed on your invoice. Never pay a personal account."}}]}</script><style id="rockson-social-layout-guard">.rk-connect,.rk-alllinks{display:none!important}</style><link rel="stylesheet" href="assets/brand-theme.css?v=20261230-audit"></head>
 <body class="co-group">
 
 <header class="nav">
@@ -53,7 +53,7 @@
 
 <section class="dhero bg-navy has-img r-photo-panel"><img class="r-newbg" src="assets/scene-tax-1664.webp" width="1664" height="936" alt="An accountant reviewing figures with a calculator" fetchpriority="high" srcset="assets/scene-tax-480.webp 480w, assets/scene-tax-840.webp 840w, assets/scene-tax-1664.webp 1664w, assets/scene-tax-3840.webp 3840w" sizes="100vw"><div class="scrim"></div><div class="wrap">
       <div class="crumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Request a quote</div>
-      <img loading="lazy" decoding="async" class="dlogo" src="assets/logo-rockson-white.svg" alt="Rockson Group of Companies logo">
+      <img loading="lazy" decoding="async" class="dlogo" src="assets/logo-rockson-white.svg" alt="Rockson Group of Companies logo" width="64" height="82">
       <p class="eyebrow">Request a quote</p>
       <h1>Request a written quote</h1>
       <p class="lead" style="max-width:62ch">Select the Rockson team you need. Add your requirements and review the WhatsApp message before sending it.</p>
@@ -62,45 +62,47 @@
 <section><div class="wrap">
   <div class="grid g2" style="gap:46px;align-items:start">
     <div>
-      <div class="qform" id="start-quote">
+      <form class="qform" id="start-quote">
         <label class="fl qfull">Which company?
-          <select id="qd">
+          <select id="qd" required>
+            <option value="">Select a company first</option>
             <option value="trading">Rockson Group of Enterprises — Rice &amp; Grains / commodities</option>
             <option value="travel">Rockson Tours &amp; Travels — tours, ticketing, visa documentation</option>
             <option value="digital">Rockson Business &amp; Digital Solutions — bills, tax, registration, digital store</option>
           </select></label>
 
         <div class="qgrid">
-          <label class="fl">Your name <input id="qn" type="text" autocomplete="name"></label>
+          <label class="fl">Your name <input id="qn" type="text" autocomplete="name" required maxlength="100"></label>
           <label class="fl">Company <input id="qco" type="text"></label>
           <label class="fl">Country / city <input id="qc" type="text"></label>
           <label class="fl">Email or phone <input id="qe" type="text"></label>
         </div>
 
         <!-- TRADING -->
-        <div id="g-trading">
+        <fieldset id="g-trading" class="quote-fields" hidden disabled>
           <p class="trade-help"><a href="products.html#items-list">Search products</a><a href="https://wa.me/c/923229412011" target="_blank" rel="noopener noreferrer">WhatsApp catalogue</a></p>
           <div class="qgrid">
             <label class="fl">Commodity
-              <select id="t1"><option>Basmati rice</option><option>Non-basmati rice</option>
+              <select id="t1" required><option value="">Select commodity</option><option>Basmati rice</option><option>Non-basmati rice</option>
               <option>Other grain</option><option>Other commodity</option></select></label>
             <label class="fl">Grade / variety <input id="t2" type="text" placeholder="e.g. Super Basmati, IRRI-6, PK-386"></label>
             <label class="fl">Packing
               <select id="t3">
               <option>25 kg</option><option>50 kg</option>
               <option>Bulk</option><option>To be advised</option></select></label>
-            <label class="fl">Quantity <input id="t4" type="text" placeholder="e.g. 100 MT, or 1 x 20ft FCL"></label>
+            <label class="fl" id="rice-quote-field" hidden>Rice volume (25 kg bag equivalents, minimum 10)<input id="rice-quote-bags" type="number" min="10" step="1" inputmode="numeric" placeholder="10" disabled></label>
+            <label class="fl" id="other-quote-qty" hidden>Quantity and unit <input id="t4" type="text" placeholder="e.g. 100 kg or 10 cases" maxlength="100" disabled></label>
             <label class="fl">Delivery
               <select id="t5"><option>Pickup from Lahore</option><option>Delivery to my city</option>
               <option>Delivery to port / another country</option><option>Not sure yet</option></select></label>
-            <label class="fl">Delivery city / country <input id="t6" type="text"></label>
+            <label class="fl">Delivery city / country <input id="t6" type="text" required maxlength="100"></label>
           </div>
           <label class="fl qfull">Any other detail
             <textarea id="t7" rows="3" placeholder="Max broken %, max moisture %, grain length, admixture, inspection requirement, marking."></textarea></label>
-        </div>
+        </fieldset>
 
         <!-- TRAVEL -->
-        <div id="g-travel" style="display:none">
+        <fieldset id="g-travel" class="quote-fields" hidden disabled>
           <div class="qgrid">
             <label class="fl">Destination <input id="v1" type="text" placeholder="e.g. Baku, Istanbul"></label>
             <label class="fl">Approx. dates <input id="v2" type="text" placeholder="e.g. mid-March, or flexible"></label>
@@ -109,26 +111,26 @@
           </div>
           <label class="fl qfull">What do you need?
             <textarea id="v5" rows="3" placeholder="Full package, flights only, hotel only, or visa documentation support."></textarea></label>
-        </div>
+        </fieldset>
 
         <!-- DIGITAL -->
-        <div id="g-digital" style="display:none">
+        <fieldset id="g-digital" class="quote-fields" hidden disabled>
           <div class="qgrid">
             <label class="fl">Type of business <input id="d1" type="text" placeholder="e.g. retail shop, distributor, small manufacturer"></label>
             <label class="fl">What you need
-              <select id="d4"><option value="">Select a service</option><option>Bills solutions</option><option>Company registration</option>
+              <select id="d4" required><option value="">Select a service</option><option>Bills solutions</option><option>Company registration</option>
               <option>NTN / tax registration support</option><option>Digital store &amp; e-commerce</option>
               <option>Trademark and logo registration</option><option>Website development</option><option>Social media management</option><option>IPTV technical services</option><option>Not sure — advise me</option></select></label>
           </div>
           <label class="fl qfull">What is not working today?
             <textarea id="d5" rows="3"></textarea></label>
-        </div>
+        </fieldset>
 
         <p id="quote-team" class="small" aria-live="polite"></p>
-        <button class="btn sky lg" id="qgo" style="width:100%;justify-content:center;margin-top:6px">
+        <button class="btn sky lg" id="qgo" type="submit" style="width:100%;justify-content:center;margin-top:6px">
           Prepare WhatsApp message</button>
-        <p class="small muted" id="qout" style="margin-top:12px">Review the draft in WhatsApp, then tap Send. This form does not save your details.</p>
-      </div>
+        <p class="small muted" id="qout" role="status" style="margin-top:12px">Review the draft in WhatsApp, then tap Send. This form does not save your details.</p>
+      </form>
     </div>
 
     <div>
@@ -156,20 +158,29 @@
           digital:document.getElementById('g-digital')};
   var out=document.getElementById('qout'),initialText=out.textContent;
   var teams={trading:'Trading',travel:'Tours & Travels',digital:'Business & Digital Solutions'};
-  function contactNumber(){return sel.value==='trading'?'+92 322 9412011':'+92 321 8830655'}
+  function contactNumber(){return sel.value==='trading'?'+92 322 9412011':Object.prototype.hasOwnProperty.call(teams,sel.value)?'+92 321 8830655':''}
+  function isRice(){return ['Basmati rice','Non-basmati rice'].includes(document.getElementById('t1').value);}
+  function showQuantity(){
+    var active=sel.value==='trading', commodity=document.getElementById('t1').value;
+    [['rice-quote-field','rice-quote-bags',active&&isRice()],['other-quote-qty','t4',active&&!!commodity&&!isRice()]].forEach(function(row){
+      document.getElementById(row[0]).hidden=!row[2];
+      var input=document.getElementById(row[1]);input.disabled=!row[2];input.required=row[2];
+    });
+  }
   function show(){
-    for(var k in G) G[k].style.display=(k===sel.value)?'':'none';
+    for(var k in G){G[k].hidden=G[k].disabled=k!==sel.value;}
+    showQuantity();
     var number=contactNumber();
-
-    document.getElementById('quote-team').textContent=teams[sel.value]+' · WhatsApp '+number;
+    document.getElementById('quote-team').textContent=number?teams[sel.value]+' · WhatsApp '+number:'Select a company to see the correct WhatsApp team.';
     out.textContent=initialText;
   }
+  document.getElementById('t1').addEventListener('change',showQuantity);
   sel.closest('.qform').addEventListener('input',function(){out.textContent=initialText});
   window.addEventListener('pageshow',show);
   var params=new URLSearchParams(location.search),qp=params.get('company');
   if(Object.prototype.hasOwnProperty.call(G,qp)) sel.value=qp;
   if(qp==='travel'){
-    var plan=/^(15|21|28)-(economy|silver|diamond)$/.exec(params.get('umrah')||'');
+    var plan=/^(7|10|15|21|28)-(economy|silver|diamond)$/.exec(params.get('umrah')||'');
     if(plan){
       document.getElementById('v1').value='Saudi Arabia';
       document.getElementById('v5').value=plan[1]+'-day '+plan[2][0].toUpperCase()+plan[2].slice(1)+' Umrah package';
@@ -183,13 +194,25 @@
   sel.addEventListener('change',show); show();
   function v(id){ var e=document.getElementById(id); return e?e.value.trim():''; }
   function line(l,val){ return val? ('\n'+l+': '+val) : ''; }
-  document.getElementById('qgo').addEventListener('click',function(){
-    var d=sel.value, t='Quotation request — Rockson ';
+  document.getElementById('start-quote').addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=sel.value,t='Quotation request — Rockson ';
+    function invalid(id,message){out.textContent=message;document.getElementById(id).focus();}
+    if(!Object.prototype.hasOwnProperty.call(G,d)){invalid('qd','Please choose a company.');return;}
+    if(!v('qn')){invalid('qn','Please enter your name.');return;}
+    if(d==='trading'){
+      if(!v('t1')){invalid('t1','Please select a commodity.');return;}
+      if(isRice()&&(!Number.isInteger(Number(v('rice-quote-bags')))||Number(v('rice-quote-bags'))<10)){invalid('rice-quote-bags','Rice orders require at least 10 bags of 25 kg.');return;}
+      if(!isRice()&&!v('t4')){invalid('t4','Please enter the quantity and unit.');return;}
+      if(!v('t6')){invalid('t6','Please enter the delivery city or country.');return;}
+    }
+    if(d==='travel'&&!v('v1')&&!v('v5')){invalid('v1','Please enter a destination or describe the trip or service you need.');return;}
+    if(d==='digital'&&(!v('d4')||(v('d4')==='Not sure — advise me'&&!v('d5')))){invalid(!v('d4')?'d4':'d5','Please select or describe the service you need.');return;}
     t += (d==='trading'?'Group of Enterprises':d==='travel'?'Tours & Travels':'Business & Digital Solutions');
     t += line('Name',v('qn'))+line('Company',v('qco'))+line('Location',v('qc'))+line('Contact',v('qe'));
     if(d==='trading'){
       t += '\n'+line('Commodity',v('t1'))+line('Grade',v('t2'))+line('Packing',v('t3'))
-         + line('Quantity',v('t4'))+line('Delivery',v('t5'))+line('Destination',v('t6'))
+         + line('Quantity',isRice()?v('rice-quote-bags')+' × 25 kg bag equivalents':v('t4'))+line('Delivery',v('t5'))+line('Destination',v('t6'))
          + line('Other detail',v('t7'));
     } else if(d==='travel'){
       t += '\n'+line('Destination',v('v1'))+line('Dates',v('v2'))+line('Travellers',v('v3'))
@@ -199,12 +222,14 @@
     }
     var u='https://wa.me/'+contactNumber().replace(/\D/g,'')+'?text='+encodeURIComponent(t);
     var qout=document.getElementById('qout');qout.textContent='Opening WhatsApp… If it did not open, ';var qLink=document.createElement('a');qLink.href=u;qLink.textContent='tap here';qout.append(qLink,document.createTextNode('.'));
+    window.dispatchEvent(new CustomEvent('rockson-enquiry-draft',{detail:{division:d,method:'whatsapp'}}));
     window.location.href=u;
   });
 })();
 </script>
 
 <style>
+.quote-fields{border:0;margin:0;padding:0;min-width:0}.quote-fields[hidden],.quote-fields label[hidden]{display:none!important}
 .trade-help{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;margin:0 0 14px}
 .trade-help a{padding:6px 0;color:#075391;text-decoration:underline;text-underline-offset:3px;font-weight:650}
 #qgo{white-space:normal}
@@ -226,15 +251,15 @@
   <div class="wrap">
     <div class="fgrid">
       <div class="fbrand">
-        <img class="fbrand-logo" loading="lazy" decoding="async" src="assets/logo-rockson-white.svg" alt="Rockson Group of Companies">
+        <img class="fbrand-logo" loading="lazy" decoding="async" src="assets/logo-rockson-white.svg" alt="Rockson Group of Companies" width="54" height="69">
         <p class="fbrand-name">ROCKSON<br>GROUP OF COMPANIES</p>
       </div>
       <div>
         <h4>Our Projects</h4>
         <nav class="fcompanies fprojects" aria-label="Our projects">
-          <a class="fproject" href="enterprises.html"><img src="assets/logo-rockson-white.svg" alt="Rockson logo" loading="lazy" decoding="async"><span><b>Rockson Group of Enterprises</b><small>Rice, Grains, FMCG &amp; General Trading</small></span></a>
-          <a class="fproject" href="digital.html"><img src="assets/logo-rockson-white.svg" alt="Rockson logo" loading="lazy" decoding="async"><span><b>Rockson Business &amp; Digital Solutions</b><small>Registration, Tax &amp; Digital Services</small></span></a>
-          <a class="fproject" href="travel.html"><img src="assets/logo-rockson-white.svg" alt="Rockson logo" loading="lazy" decoding="async"><span><b>Rockson Tours &amp; Travels</b><small>Umrah, Flights, Tours &amp; Study Abroad</small></span></a>
+          <a class="fproject" href="enterprises.html"><img src="assets/logo-rockson-white.svg" alt="Rockson logo" loading="lazy" decoding="async" width="32" height="41"><span><b>Rockson Group of Enterprises</b><small>Rice, Grains, FMCG &amp; General Trading</small></span></a>
+          <a class="fproject" href="digital.html"><img src="assets/logo-rockson-white.svg" alt="Rockson logo" loading="lazy" decoding="async" width="32" height="41"><span><b>Rockson Business &amp; Digital Solutions</b><small>Registration, Tax &amp; Digital Services</small></span></a>
+          <a class="fproject" href="travel.html"><img src="assets/logo-rockson-white.svg" alt="Rockson logo" loading="lazy" decoding="async" width="32" height="41"><span><b>Rockson Tours &amp; Travels</b><small>Umrah, Flights, Tours &amp; Study Abroad</small></span></a>
         </nav>
       </div>
       <div>
@@ -279,5 +304,5 @@
 })();
 </script>
 
-<script defer src="assets/mega-menu.js?v=20261230-brand"></script></body>
+<script defer src="assets/mega-menu.js?v=20261230-audit"></script></body>
 </html>

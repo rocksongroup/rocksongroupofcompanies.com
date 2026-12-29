@@ -50,37 +50,66 @@ for(const form of all('.r-form')){
  const target=form.dataset.to;
  if(!['923229412011','923218830655'].includes(target))continue;
  const qty=el('Quantity'),product=el('Product'),weight=one('[data-weight]',form);
- function update(){
-   if(!weight)return;
-   const rice=form.dataset.rice==='true'||product?.selectedOptions[0]?.parentElement.label==='Rice';
-   if(rice){
-    qty.min='10';qty.step='1';
-    weight.textContent=qty.value? (Number(qty.value)*25).toLocaleString('en-PK')+' kg in 25 kg bags. Minimum 10 bags.':'Enter the number of 25 kg bags. Minimum 10 bags.';
-   }else{
-    qty.min='1';qty.step='any';
-    weight.textContent='Add your preferred unit and pack size below.';
-   }
+ const trading=target==='923229412011';
+ const grade=el('Grade and packing');
+ const isRice=()=>form.dataset.rice==='true'||product?.selectedOptions[0]?.parentElement.label==='Rice';
+ let unitLabel=null,unitSelect=null;
+ if(trading&&qty){
+  unitLabel=document.createElement('label');unitLabel.textContent='Quantity unit';
+  unitSelect=document.createElement('select');unitSelect.name='Quantity unit';
+  [['','Choose a unit'],['25 kg bag','25 kg bag'],['kg','kg'],['bag','Bag (specify weight)'],['pack','Pack (specify size)'],['carton','Carton'],['piece','Piece'],['other','Other (specify packing)']].forEach(([value,label])=>{
+   const o=document.createElement('option');o.value=value;o.textContent=label;unitSelect.append(o);
+  });
+  unitLabel.append(unitSelect);(weight||qty.closest('label')).insertAdjacentElement('afterend',unitLabel);
  }
- if(product)product.addEventListener('change',update);
- form.addEventListener('input',()=>{const note=one('.r-note',form);if(note){note.hidden=true;note.replaceChildren()}});
+ function update(){
+  if(!qty)return;
+  qty.setCustomValidity('');
+  if(grade)grade.setCustomValidity('');
+  if(trading&&isRice()){
+   qty.min='10';qty.step='1';qty.placeholder='Number of 25 kg bags';
+   if(unitLabel){unitLabel.hidden=true;unitLabel.style.display='none';unitSelect.disabled=true;unitSelect.required=false;}
+   if(weight)weight.textContent=qty.value&&Number(qty.value)>0?(Number(qty.value)*25).toLocaleString('en-PK')+' kg in 25 kg bags. Minimum 10 bags.':'Enter the number of 25 kg bags. Minimum 10 bags.';
+  }else if(trading){
+   qty.min='0.01';qty.step='any';qty.placeholder='Enter quantity';
+   if(unitLabel){unitLabel.hidden=false;unitLabel.style.display='';unitSelect.disabled=false;unitSelect.required=true;}
+   if(weight)weight.textContent='Choose a quantity unit; specify bag or pack size if applicable. Confirm packing and MOQ in your written quote.';
+  }
+ }
+ if(product)product.addEventListener('change',()=>{if(unitSelect)unitSelect.value='';update()});
+ if(unitSelect)unitSelect.addEventListener('change',()=>{if(grade)grade.setCustomValidity('')});
+ form.addEventListener('input',()=>{if(grade)grade.setCustomValidity('');const note=one('.r-note',form);if(note){note.hidden=true;note.replaceChildren()}});
  if(qty)qty.addEventListener('input',update);
  update();
  form.addEventListener('submit',event=>{
   event.preventDefault();
+  if(trading&&qty){
+   const amount=Number(qty.value);
+   if(!Number.isFinite(amount)||amount<=0){qty.setCustomValidity('Enter a positive quantity.')}
+   else if(isRice()&&(!Number.isInteger(amount)||amount<10)){qty.setCustomValidity('Rice orders start at 10 bags of 25 kg. Enter a whole number of bags.')}
+   if(!isRice()&&grade&&(unitSelect?.value==='other'||unitSelect?.value==='bag'||unitSelect?.value==='pack'||product?.value==='Other product (specify below)'||/^(?:FMCG PRODUCTS|FOOD COMMODITIES)(?:\s|$)/i.test(form.dataset.product||product?.value||''))&&!grade.value.trim()){
+    grade.setCustomValidity('Please specify the product or bag/pack size here.');
+   }
+  }
+  if(!form.checkValidity()){form.reportValidity();return}
   const lines=['Assalam-o-Alaikum Rockson,',form.dataset.purpose];
   if(form.dataset.product)lines.push('Product: '+form.dataset.product);
   for(const [key,value] of new FormData(form)){
-    const v=value.trim();
+    const v=String(value).trim();
     if(v)lines.push(key+': '+v);
   }
-  if(qty&&qty.min==='10')lines.push('Rice packing: 25 kg per bag, '+(25*Number(qty.value))+' kg total');
-  if(form.dataset.product)lines.push(form.dataset.link);
-  lines.push(form.dataset.end);
-  const text=lines.join('\n'),byEmail=event.submitter?.value==='email';
+  if(trading&&qty&&isRice())lines.push('Rice packing: 25 kg per bag, '+(25*Number(qty.value))+' kg total');
+  if(form.dataset.product&&form.dataset.link)lines.push(form.dataset.link);
+  if(form.dataset.end)lines.push(form.dataset.end);
+  const text=lines.filter(Boolean).join('\n'),byEmail=event.submitter?.value==='email';
   const url=byEmail?'mailto:info@rocksongroupofcompanies.com?subject='+encodeURIComponent(form.dataset.purpose)+'&body='+encodeURIComponent(text):'https://wa.me/'+target+'?text='+encodeURIComponent(text);
   const note=one('.r-note',form);
-  note.hidden=false;note.textContent='Review your request in '+(byEmail?'your email app':'WhatsApp')+' and press Send. ';
-  const again=document.createElement('a');again.href=url;again.textContent='Open draft again';note.append(again);
+  if(note){note.hidden=false;note.textContent='Review your request in '+(byEmail?'your email app':'WhatsApp')+' and press Send. ';
+  const again=document.createElement('a');again.href=url;again.textContent='Open draft again';note.append(again);}
+  window.dispatchEvent(new CustomEvent('rockson-enquiry-draft',{detail:{
+   division:trading?'trading':(/(?:flight|travel|umrah|hajj|hotel|visa|airport)/i.test(location.pathname+' '+(form.dataset.purpose||''))?'travel':'digital'),
+   method:byEmail?'email':'whatsapp'
+  }}));
   location.href=url;
  });
 }

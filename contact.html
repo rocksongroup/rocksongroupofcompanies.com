@@ -39,7 +39,7 @@
 <link rel="stylesheet" href="assets/site.css?v=final-logo-20261222">
 
 
-<link rel="stylesheet" href="assets/rock.css?v=studio27"><script defer src="assets/consent.js?v=1221d"></script><meta name="twitter:image" content="https://www.rocksongroupofcompanies.com/assets/scene-company-1664.webp">
+<link rel="stylesheet" href="assets/rock.css?v=studio27"><script defer src="assets/consent.js?v=20261230-audit"></script><meta name="twitter:image" content="https://www.rocksongroupofcompanies.com/assets/scene-company-1664.webp">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="assets/icon-rockson.svg"><link rel="manifest" href="manifest.webmanifest"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I contact Rockson?", "acceptedAnswer": {"@type": "Answer", "text": "Trading and products: WhatsApp +92 322 9412011. All other services: WhatsApp +92 321 8830655. Email: info@rocksongroupofcompanies.com. Corporate office: P-41, Paradise Floor, Siddique Trade Centre, Gulberg, Lahore."}}, {"@type": "Question", "name": "When is my order or booking confirmed?", "acceptedAnswer": {"@type": "Answer", "text": "Only after scope, price and terms are confirmed in writing and payment is made into the company account printed on your invoice. Never pay a personal account."}}]}</script><style>
 /* Contact page professional hover fix 26-12-2026 */
 .btn{transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
@@ -51,7 +51,7 @@ body{background:linear-gradient(180deg,#EEF3FA 0,#E7EEF8 420px,#F4F7FC 100%)}
 #ef{background:linear-gradient(180deg,#FFFFFF,#EEF4FC);border:1.5px solid #C9D7EC;border-radius:16px;padding:22px;box-shadow:0 14px 34px rgba(10,31,68,.10)}
 #ef fieldset{background:#F7FAFF}
 
-.cat-fields[hidden]{display:none!important}
+.cat-fields[hidden],.cat-fields label[hidden]{display:none!important}
 .contact-grid>div,#ef fieldset,#ef .fl,#ef input,#ef select{min-width:0}
 .contact-grid .dr b{overflow-wrap:anywhere}
 .contact-grid .dr a,#ef a{color:#075391;text-decoration:underline;text-underline-offset:3px}
@@ -71,7 +71,7 @@ body{background:linear-gradient(180deg,#EEF3FA 0,#E7EEF8 420px,#F4F7FC 100%)}
 
 }
 </style>
-<style id="rockson-social-layout-guard">.rk-connect,.rk-alllinks{display:none!important}</style><link rel="stylesheet" href="assets/brand-theme.css?v=20261230-brand"></head>
+<style id="rockson-social-layout-guard">.rk-connect,.rk-alllinks{display:none!important}</style><link rel="stylesheet" href="assets/brand-theme.css?v=20261230-audit"></head>
 <body class="co-group">
 
 <header class="nav">
@@ -87,7 +87,7 @@ body{background:linear-gradient(180deg,#EEF3FA 0,#E7EEF8 420px,#F4F7FC 100%)}
 
 <section class="dhero bg-navy has-img r-photo-panel"><img class="r-newbg" src="assets/scene-company-1664.webp" width="1664" height="936" alt="Two advisers reviewing business documents" fetchpriority="high" srcset="assets/scene-company-480.webp 480w, assets/scene-company-840.webp 840w, assets/scene-company-1664.webp 1664w, assets/scene-company-3840.webp 3840w" sizes="100vw"><div class="scrim"></div><div class="wrap">
       <div class="crumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Contact</div>
-      <img loading="lazy" decoding="async" class="dlogo" src="assets/logo-rockson-white.svg" alt="Rockson Group of Companies logo">
+      <img loading="lazy" decoding="async" class="dlogo" src="assets/logo-rockson-white.svg" alt="Rockson Group of Companies logo" width="64" height="82">
       
       <h1>Contact Rockson</h1>
       <p class="lead" style="max-width:62ch">Choose your division to prepare an enquiry or reach a team directly.</p>
@@ -106,7 +106,8 @@ body{background:linear-gradient(180deg,#EEF3FA 0,#E7EEF8 420px,#F4F7FC 100%)}
 
       <form id="ef" style="margin-top:22px"><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" placeholder="Leave blank">
         <label class="fl">Which service do you need?
-          <select id="fd">
+          <select id="fd" required>
+            <option value="">Select a service first</option>
             <option value="Umrah Package">Umrah Package</option>
             <option value="Visa Processing">Visa Processing</option>
             <option value="Group Ticket">Group Ticket</option>
@@ -114,14 +115,14 @@ body{background:linear-gradient(180deg,#EEF3FA 0,#E7EEF8 420px,#F4F7FC 100%)}
             <option value="Tours &amp; Travels">Other travel services</option>
             <option value="Group of Enterprises">Rice, grains &amp; trading</option>
             <option value="Business &amp; Digital Solutions">Business &amp; digital services</option>
-            <option value="Not sure">Not sure yet</option>
+            <option value="Not sure">General enquiry / not sure (service desk)</option>
           </select></label>
         <p id="route-team" role="status"></p>
         <label class="fl">Your name
-          <input id="fn" type="text" placeholder="Full name" autocomplete="name"></label>
+          <input id="fn" type="text" placeholder="Full name" autocomplete="name" required maxlength="100"></label>
         <label class="fl">City / country
           <input id="fc" type="text" placeholder="e.g. Lahore, Pakistan"></label>
-        <fieldset class="cat-fields" data-cat="travel" style="border:1.5px solid #D8E0EC;border-radius:12px;padding:16px 16px 4px;margin:0 0 16px">
+        <fieldset class="cat-fields" data-cat="travel" hidden disabled style="border:1.5px solid #D8E0EC;border-radius:12px;padding:16px 16px 4px;margin:0 0 16px">
           <legend style="font-size:.84rem;font-weight:700;color:var(--navy);padding:0 6px">Quotation details (Umrah / tour / ticket)</legend>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
             <label class="fl">Adults<input id="fa" type="number" min="0" max="100" inputmode="numeric" placeholder="e.g. 3"></label>
@@ -136,17 +137,19 @@ body{background:linear-gradient(180deg,#EEF3FA 0,#E7EEF8 420px,#F4F7FC 100%)}
           <label class="fl">Destination / package<input id="fdest" type="text" placeholder="e.g. Umrah, Uzbekistan, Azerbaijan + Turkey"></label>
           <label class="fl">Flight preference
             <select id="fflight"><option value="">No preference</option><option>Direct flight preferred</option><option>Cheapest available</option><option>Saudi Airline</option><option>PIA</option><option>Other airline (write in message)</option></select></label>
-        </fieldset><fieldset class="cat-fields" data-cat="trading" hidden style="border:1.5px solid #D8E0EC;border-radius:12px;padding:16px 16px 4px;margin:0 0 16px">
+        </fieldset><fieldset class="cat-fields" data-cat="trading" hidden disabled style="border:1.5px solid #D8E0EC;border-radius:12px;padding:16px 16px 4px;margin:0 0 16px">
 <legend style="font-size:.84rem;font-weight:700;color:var(--navy);padding:0 6px">Quotation details (Rice / trading)</legend>
 <div class="trade-help"><a href="products.html#items-list">Search products</a><a href="https://wa.me/c/923229412011" target="_blank" rel="noopener noreferrer">WhatsApp catalogue</a></div>
-<label class="fl">Product / SKU<input id="tprod" type="text" placeholder="INAM Rawayati 25 kg"></label>
+<label class="fl">Product category<select id="tcat" required><option value="">Select a category</option><option value="rice">Rice (25 kg bags)</option><option value="other">Other grains / products</option></select></label>
+<label class="fl">Product / SKU<input id="tprod" type="text" placeholder="e.g. INAM Rawayati, or other item" required maxlength="100"></label>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-<label class="fl">Quantity<input id="tqty" type="text" placeholder="e.g. 100 bags x 25kg"></label>
-<label class="fl">Delivery city<input id="tcity" type="text" placeholder="e.g. Lahore"></label></div>
+<label class="fl" id="trice-field" hidden>Rice quantity (minimum 10 bags × 25 kg)<input id="trice" type="number" min="10" step="1" inputmode="numeric" placeholder="10" disabled></label>
+<label class="fl" id="tqty-field" hidden>Quantity and unit<input id="tqty" type="text" placeholder="e.g. 100 kg or 10 cases" maxlength="100" disabled></label>
+<label class="fl">Delivery city<input id="tcity" type="text" placeholder="e.g. Lahore" maxlength="100" required></label></div>
 <label class="fl">Price enquiry / packing<input id="tprice" type="text" placeholder="Price per 25 kg bag"></label>
-</fieldset><fieldset class="cat-fields" data-cat="digital" hidden style="border:1.5px solid #D8E0EC;border-radius:12px;padding:16px 16px 4px;margin:0 0 16px">
+</fieldset><fieldset class="cat-fields" data-cat="digital" hidden disabled style="border:1.5px solid #D8E0EC;border-radius:12px;padding:16px 16px 4px;margin:0 0 16px">
 <legend style="font-size:.84rem;font-weight:700;color:var(--navy);padding:0 6px">Service details (Digital Solutions)</legend>
-<label class="fl">Service type<select id="dserv"><option value="">Select service</option><option>Company Registration</option><option>NTN / Tax Filing</option><option>Website Development</option><option>Online Shop / E-Commerce</option><option>Social Media Management</option><option>SEO</option><option>Bills Solution</option><option>IPTV Setup / Technical Help</option><option>Trademark</option><option>Other Digital Service</option></select></label>
+<label class="fl">Service type<select id="dserv" required><option value="">Select service</option><option>Company Registration</option><option>NTN / Tax Filing</option><option>Website Development</option><option>Online Shop / E-Commerce</option><option>Social Media Management</option><option>SEO</option><option>Bills Solution</option><option>IPTV Setup / Technical Help</option><option>Trademark</option><option>Other Digital Service</option></select></label>
 <label class="fl">Business / project name<input id="dbiz" type="text" placeholder="e.g. your business name"></label>
 <label class="fl">Current status<input id="dstatus" type="text" placeholder="e.g. new business, existing website, documents ready"></label>
 </fieldset>
@@ -231,18 +234,36 @@ body{background:linear-gradient(180deg,#EEF3FA 0,#E7EEF8 420px,#F4F7FC 100%)}
 </style>
 <script>
 var fdSel=document.getElementById('fd');
-function catOf(v){if(/Enterprises/.test(v))return 'trading';if(/Digital/.test(v))return 'digital';if(/Not sure/.test(v))return 'none';return 'travel';}
+function catOf(v){
+  if(v==='Group of Enterprises')return 'trading';
+  if(v==='Business & Digital Solutions')return 'digital';
+  if(v==='Not sure')return 'general';
+  if(['Umrah Package','Visa Processing','Group Ticket','Tour Package','Tours & Travels'].includes(v))return 'travel';
+  return '';
+}
 function contactNumber(){
-  return catOf(fdSel.value)==='trading' ? '+92 322 9412011' : '+92 321 8830655';
+  var cat=catOf(fdSel.value);
+  return cat==='trading' ? '+92 322 9412011' : cat ? '+92 321 8830655' : '';
 }
 function toggleCat(){
   var c=catOf(fdSel.value),number=contactNumber();
   document.querySelectorAll('#ef .cat-fields').forEach(function(f){
     f.hidden=f.disabled=f.dataset.cat!==c;
   });
-  document.getElementById('route-team').textContent=(c==='trading'?'Trading':c==='travel'?'Tours & Travels':c==='digital'?'Business & Digital Solutions':'Rockson enquiries')+' · WhatsApp '+number;
+  document.getElementById('route-team').textContent=c?(c==='trading'?'Trading':c==='travel'?'Tours & Travels':c==='digital'?'Business & Digital Solutions':'General service desk')+' · WhatsApp '+number:'Select a service to see the correct WhatsApp team.';
+  toggleTradeQuantity();
   document.getElementById('fo').replaceChildren();
 }
+function toggleTradeQuantity(){
+  var active=catOf(fdSel.value)==='trading';
+  var category=document.getElementById('tcat').value;
+  [['trice','trice-field','rice'],['tqty','tqty-field','other']].forEach(function(row){
+    var enabled=active&&category===row[2], field=document.getElementById(row[0]);
+    document.getElementById(row[1]).hidden=!enabled;
+    field.disabled=!enabled;field.required=enabled;
+  });
+}
+document.getElementById('tcat').addEventListener('change',toggleTradeQuantity);
 fdSel.addEventListener('change',toggleCat);
 document.addEventListener('DOMContentLoaded',toggleCat);
 window.addEventListener('pageshow',toggleCat);
@@ -255,7 +276,17 @@ document.getElementById('ef').addEventListener('submit',function(e){
     return el.matches(':disabled')?'':el.value.trim();
   };
   var d=g('fd'),n=g('fn'),c=g('fc'),m=g('fm'),o=document.getElementById('fo');
-  var q=[];
+  var cat=catOf(d), q=[];
+  if(!cat){o.textContent='Please select the service you need.';fdSel.focus();return;}
+  if(!n){o.textContent='Please enter your name.';document.getElementById('fn').focus();return;}
+  if(cat==='trading'&&(!g('tcat')||!g('tprod')||!g('tcity')||(g('tcat')==='rice'&&(!Number.isInteger(Number(g('trice')))||Number(g('trice'))<10))||(g('tcat')==='other'&&!g('tqty')))){
+    o.textContent='Please enter the product, quantity and delivery city. Rice orders require at least 10 bags of 25 kg.';
+    document.getElementById(!g('tcat')?'tcat':!g('tprod')?'tprod':g('tcat')==='rice'&&Number(g('trice'))<10?'trice':g('tcat')==='other'&&!g('tqty')?'tqty':'tcity').focus();return;
+  }
+  if(cat==='digital'&&(!g('dserv')||(g('dserv')==='Other Digital Service'&&!m))){o.textContent='Please choose or describe the digital service you need.';document.getElementById(!g('dserv')?'dserv':'fm').focus();return;}
+  if(cat==='travel'&&!m&&(!g('fdest')&&!(d==='Umrah Package'&&(g('fdate')||g('fdays')||Number(g('fa'))>0||Number(g('fk'))>0)))){
+    o.textContent='Please enter a destination or describe your travel requirement; for Umrah, you can also enter dates, days or traveller numbers.';document.getElementById('fdest').focus();return;
+  }
   if(g('fa'))q.push('Adults: '+g('fa'));
   if(g('fk'))q.push('Children: '+g('fk')+(g('fka')?' (ages: '+g('fka')+')':''));
   else if(g('fka'))q.push('Children ages: '+g('fka'));
@@ -263,13 +294,14 @@ document.getElementById('ef').addEventListener('submit',function(e){
   if(g('fdays'))q.push('Package days: '+g('fdays'));
   if(g('fdest'))q.push('Destination / package: '+g('fdest'));
   if(g('fflight')&&catOf(d)==='travel')q.push('Flight preference: '+g('fflight'));
-  if(catOf(d)==='trading'){q=[];if(g('tprod'))q.push('Product / SKU: '+g('tprod'));if(g('tqty'))q.push('Quantity: '+g('tqty'));if(g('tcity'))q.push('Delivery city: '+g('tcity'));if(g('tprice'))q.push('Price enquiry / packing: '+g('tprice'));}
+  if(cat==='trading'){q=[];q.push('Product / SKU: '+g('tprod'));q.push('Quantity: '+(g('tcat')==='rice'?g('trice')+' bags × 25 kg':g('tqty')));q.push('Delivery city: '+g('tcity'));if(g('tprice'))q.push('Price enquiry / packing: '+g('tprice'));}
   if(catOf(d)==='digital'){q=[];if(g('dserv'))q.push('Service type: '+g('dserv'));if(g('dbiz'))q.push('Business / project: '+g('dbiz'));if(g('dstatus'))q.push('Current status: '+g('dstatus'));}
-  if(catOf(d)==='none')q=[];
-  if(!m&&!q.length){ o.textContent='Please add quotation details or describe what you need before sending.'; return; }
+  if(cat==='general')q=[];
+  if(!m&&!q.length){o.textContent='Please add quotation details or describe what you need before sending.';document.getElementById('fm').focus();return;}
   var t='Assalamualaikum Rockson — quotation request: '+d+'.'+(n?'\nName: '+n:'')+(c?'\nLocation: '+c:'')+(q.length?'\n\n'+q.join('\n'):'')+(m?'\n\n'+m:'');
   var recipient=contactNumber().replace(/\D/g,''); var u='https://wa.me/'+recipient+'?text='+encodeURIComponent(t);
   o.textContent='Opening WhatsApp… If it did not open, ';var waLink=document.createElement('a');waLink.href=u;waLink.textContent='tap here';o.append(waLink,document.createTextNode(' to open your draft.'));
+  window.dispatchEvent(new CustomEvent('rockson-enquiry-draft',{detail:{division:cat,method:'whatsapp'}}));
   window.location.href=u;
 });
 </script>
@@ -280,15 +312,15 @@ document.getElementById('ef').addEventListener('submit',function(e){
   <div class="wrap">
     <div class="fgrid">
       <div class="fbrand">
-        <img class="fbrand-logo" loading="lazy" decoding="async" src="assets/logo-rockson-white.svg" alt="Rockson Group of Companies">
+        <img class="fbrand-logo" loading="lazy" decoding="async" src="assets/logo-rockson-white.svg" alt="Rockson Group of Companies" width="54" height="69">
         <p class="fbrand-name">ROCKSON<br>GROUP OF COMPANIES</p>
       </div>
       <div>
         <h4>Our Projects</h4>
         <nav class="fcompanies fprojects" aria-label="Our projects">
-          <a class="fproject" href="enterprises.html"><img src="assets/logo-rockson-white.svg" alt="Rockson logo" loading="lazy" decoding="async"><span><b>Rockson Group of Enterprises</b><small>Rice, Grains, FMCG &amp; General Trading</small></span></a>
-          <a class="fproject" href="digital.html"><img src="assets/logo-rockson-white.svg" alt="Rockson logo" loading="lazy" decoding="async"><span><b>Rockson Business &amp; Digital Solutions</b><small>Registration, Tax &amp; Digital Services</small></span></a>
-          <a class="fproject" href="travel.html"><img src="assets/logo-rockson-white.svg" alt="Rockson logo" loading="lazy" decoding="async"><span><b>Rockson Tours &amp; Travels</b><small>Umrah, Flights, Tours &amp; Study Abroad</small></span></a>
+          <a class="fproject" href="enterprises.html"><img src="assets/logo-rockson-white.svg" alt="Rockson logo" loading="lazy" decoding="async" width="32" height="41"><span><b>Rockson Group of Enterprises</b><small>Rice, Grains, FMCG &amp; General Trading</small></span></a>
+          <a class="fproject" href="digital.html"><img src="assets/logo-rockson-white.svg" alt="Rockson logo" loading="lazy" decoding="async" width="32" height="41"><span><b>Rockson Business &amp; Digital Solutions</b><small>Registration, Tax &amp; Digital Services</small></span></a>
+          <a class="fproject" href="travel.html"><img src="assets/logo-rockson-white.svg" alt="Rockson logo" loading="lazy" decoding="async" width="32" height="41"><span><b>Rockson Tours &amp; Travels</b><small>Umrah, Flights, Tours &amp; Study Abroad</small></span></a>
         </nav>
       </div>
       <div>
@@ -334,5 +366,5 @@ document.getElementById('ef').addEventListener('submit',function(e){
 </script>
 
 
-<script defer src="assets/mega-menu.js?v=20261230-brand"></script></body>
+<script defer src="assets/mega-menu.js?v=20261230-audit"></script></body>
 </html>

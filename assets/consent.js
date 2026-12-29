@@ -20,8 +20,12 @@ const start=()=>{
   const type=/^https:\/\/(wa.me|api.whatsapp.com)\//.test(t)?'whatsapp_click':t.startsWith('tel:')?'call_click':t.startsWith('mailto:')?'email_click':null;
   if(type)gtag('event',type,{page_path:location.pathname,transport_type:'beacon'});
  },true);
- document.addEventListener('submit',ev=>{
-  if(ev.target.matches('.r-form'))gtag('event','enquiry_draft',{page_path:location.pathname,method:ev.submitter?.value==='email'?'email':'whatsapp',transport_type:'beacon'});
+ // A validated draft was opened, not a lead sent or an order confirmed.
+ // Track only allowlisted division and channel, never personal content.
+ window.addEventListener('rockson-enquiry-draft',ev=>{
+  const d=ev.detail||{};
+  if(!['trading','digital','travel','general'].includes(d.division)||!['email','whatsapp'].includes(d.method))return;
+  gtag('event','enquiry_draft',{page_path:location.pathname,division:d.division,method:d.method,transport_type:'beacon'});
  });
 };
 function offer(){
