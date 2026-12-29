@@ -37,7 +37,7 @@
 
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I place an order with Rockson online?","acceptedAnswer":{"@type":"Answer","text":"Select your company, category and product or service on this page, enter the quantity and your details, then submit. A ready order message opens in WhatsApp — send it and our team will confirm rate, availability and delivery with you."}},{"@type":"Question","name":"What if I do not know the rate or price?","acceptedAnswer":{"@type":"Answer","text":"Leave the rate box blank. Your order will say the rate is to be confirmed, and our team will confirm today's rate on WhatsApp before anything is final."}},{"@type":"Question","name":"How do I pay for my order?","acceptedAnswer":{"@type":"Answer","text":"Please confirm payment terms in your written quotation. For existing bill-to-bill accounts, clear the previous bill before the next delivery. Rice and grains are for business buyers only. Service fees for tax and registration work are confirmed in writing before work starts."}},{"@type":"Question","name":"Is my order final when I submit this form?","acceptedAnswer":{"@type":"Answer","text":"No. Submitting only sends your order request on WhatsApp. The order becomes final after our team confirms the product, quantity, rate and delivery details with you."}},{"@type":"Question","name":"Can I order Chakki Atta or Multigrain Atta online?","acceptedAnswer":{"@type":"Answer","text":"Yes. Select Rockson Group of Enterprises, then the daal/chana/atta category and choose CHAKKI ATTA 5 KG or MULTI GRAIN ATTA 3 KG. Atta is supplied B2B in Lahore; today&rsquo;s rate is confirmed on WhatsApp before your order is final. See the full rice, grains &amp; atta product list first if you are unsure."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.rocksongroupofcompanies.com/"}, {"@type": "ListItem", "position": 2, "name": "Order Online", "item": "https://www.rocksongroupofcompanies.com/order.html"}]}</script>
-<link rel="stylesheet" href="assets/rock.css?v=search27"><script defer src="assets/consent.js?v=1221d"></script><meta name="twitter:image" content="https://www.rocksongroupofcompanies.com/assets/scene-basmati-1664.webp">
+<link rel="stylesheet" href="assets/rock.css?v=search27"><script defer src="assets/consent.js?v=20261230-enquiry"></script><meta name="twitter:image" content="https://www.rocksongroupofcompanies.com/assets/scene-basmati-1664.webp">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="assets/icon-rockson.svg"><link rel="manifest" href="manifest.webmanifest"><style id="rockson-social-layout-guard">.rk-connect,.rk-alllinks{display:none!important}</style><link rel="stylesheet" href="assets/brand-theme.css?v=20261230-brand"></head>
 <body class="co-group">
 
@@ -71,12 +71,13 @@
 .of .order-catalogue{margin:4px 0 0}
 .of .order-catalogue a,#order-status a{display:inline-block;font-size:14px;font-weight:650;margin-right:14px;padding-block:7px;color:#074e83;text-decoration:underline;text-underline-offset:3px}
 .of .line-note{font-size:14px;color:#3e5874;margin-top:10px}
+.order-units[hidden]{display:none!important}
 @media(max-width:480px){.of{padding:18px 15px}.of .row{grid-template-columns:minmax(0,1fr);gap:0}}
 </style>
 <div class="of" id="order-enquiry">
 <label for="name">Customer Name *</label><input id="name" required autocomplete="name" maxlength="100" placeholder="Your name / shop name">
 <label for="phone">Mobile / WhatsApp Number *</label><input id="phone" required type="tel" autocomplete="tel" maxlength="22" placeholder="03xx xxxxxxx">
-<label for="company">Choose a team *</label><select id="company" onchange="refreshProducts()"><option value="enterprises">ROCKSON GROUP OF ENTERPRISES</option><option value="digital">ROCKSON BUSINESS &amp; DIGITAL SOLUTIONS</option><option value="tours">ROCKSON TOURS &amp; TRAVELS</option></select>
+<label for="company">Choose a team *</label><select id="company" onchange="refreshProducts()" required><option value="">SELECT A TEAM FIRST</option><option value="enterprises">ROCKSON GROUP OF ENTERPRISES</option><option value="digital">ROCKSON BUSINESS &amp; DIGITAL SOLUTIONS</option><option value="tours">ROCKSON TOURS &amp; TRAVELS</option></select>
 <div id="order-route" class="order-route" role="status"></div>
 <p class="order-catalogue" id="trade-links"><a href="products.html#items-list">Search products</a><a href="https://wa.me/c/923229412011" target="_blank" rel="noopener noreferrer">WhatsApp catalogue</a></p>
 <div id="items"></div>
@@ -94,26 +95,29 @@ enterprises:{"STEAM RICE": ["INAM ROYAL 1509 XXL DOUBLE STEAM BASMATI RICE","INA
 digital:{"TAX & FBR SERVICES":["NTN REGISTRATION","INCOME TAX FILING","SALES TAX REGISTRATION","SALES TAX FILING","FBR NOTICE SUPPORT"],"COMPANY REGISTRATION":["SOLE PROPRIETORSHIP REGISTRATION","PARTNERSHIP / AOP REGISTRATION","PRIVATE LIMITED COMPANY REGISTRATION","PRIVATE LIMITED COMPANY FILING","SMC REGISTRATION","LLP REGISTRATION","CHAMBER REGISTRATION","PSEB REGISTRATION","PEC REGISTRATION","PSW REGISTRATION","CALL CENTER / IT COMPANY REGISTRATION","DNFBP REGISTRATION","TRADEMARK REGISTRATION","LOGO REGISTRATION","NGO REGISTRATION","PUBLIC LIMITED COMPANY"],"BUSINESS & DIGITAL SERVICES":["BILLS SOLUTIONS SERVICES","DIGITAL STORE","E-COMMERCE OPERATIONS","CORPORATE SOLUTIONS","WEBSITE DEVELOPMENT","SOCIAL MEDIA MANAGEMENT","TV SETUP / TECHNICAL HELP"]},
 tours:{"UMRAH PACKAGES":["7 DAYS — ASK FOR CATEGORY","10 DAYS — ASK FOR CATEGORY","ECONOMY UMRAH PACKAGE — 15 DAYS","ECONOMY UMRAH PACKAGE — 21 DAYS","ECONOMY UMRAH PACKAGE — 28 DAYS","SILVER UMRAH PACKAGE — 15 DAYS","SILVER UMRAH PACKAGE — 21 DAYS","SILVER UMRAH PACKAGE — 28 DAYS","DIAMOND UMRAH PACKAGE — 15 DAYS","DIAMOND UMRAH PACKAGE — 21 DAYS","DIAMOND UMRAH PACKAGE — 28 DAYS"],"HAJJ":["HAJJ GUIDANCE"],"INTERNATIONAL TOURS":["AZERBAIJAN / BAKU TOUR","TURKEY TOUR","THAILAND TOUR","MALAYSIA TOUR","INDONESIA TOUR","INTERNATIONAL TOUR PACKAGE"],"TICKETING & COUNSELLING":["FLIGHT TICKETING","EUROPE STUDY COUNSELLING","GERMANY STUDENT ADMISSION COUNSELLING","VISITOR VISA DOCUMENTATION SUPPORT"]}};
 function fillOptions(sel,placeholder,values,extra){sel.replaceChildren();var first=document.createElement('option');first.value='';first.textContent=placeholder;sel.append(first);values.forEach(function(v){var o=document.createElement('option');o.textContent=v;sel.append(o);});if(extra){var last=document.createElement('option');last.textContent=extra;sel.append(last);}}
-function fillCategories(sel){var data=PRODUCTS[document.getElementById('company').value];fillOptions(sel,'SELECT CATEGORY',Object.keys(data));}
-function itemWord(){return document.getElementById('company').value==='enterprises'?'PRODUCT':'SERVICE';}
-function fillProducts(sel,cat){var data=PRODUCTS[document.getElementById('company').value];fillOptions(sel,'SELECT '+itemWord(),(cat&&data[cat])?data[cat]:[],'OTHER (WRITE IN NOTES)');}
+function fillCategories(sel){var data=PRODUCTS[document.getElementById('company').value]||{};fillOptions(sel,'SELECT CATEGORY',Object.keys(data));sel.disabled=!Object.keys(data).length;}
+function itemWord(){var v=document.getElementById('company').value;return v==='enterprises'?'PRODUCT':v?'SERVICE':'ITEM';}
+function fillProducts(sel,cat){var data=PRODUCTS[document.getElementById('company').value]||{},valid=!!cat&&Array.isArray(data[cat]);fillOptions(sel,'SELECT '+itemWord(),valid?data[cat]:[],valid?'OTHER (WRITE IN NOTES)':null);sel.disabled=!valid;}
 const orderBox=document.getElementById('order-enquiry');
 const team=document.getElementById('company'),items=document.getElementById('items');
 const statusText=document.getElementById('order-status');
-const number=()=>team.value==='enterprises'?'+92 322 9412011':'+92 321 8830655';
+const validTeam=()=>Object.prototype.hasOwnProperty.call(PRODUCTS,team.value);
+const number=()=>team.value==='enterprises'?'+92 322 9412011':validTeam()?'+92 321 8830655':'';
 const fmt=new Intl.NumberFormat('en-PK',{maximumFractionDigits:2});
-const riceRow=row=>/RICE$/.test(row.querySelector('.c').value);
+const riceRow=row=>team.value==='enterprises'&&/RICE$/.test(row.querySelector('.c').value);
+const otherTradeRow=row=>team.value==='enterprises'&&!!row.querySelector('.c').value&&!riceRow(row);
 function renderRoute(){
   document.getElementById('trade-links').hidden=team.value!=='enterprises';
-  document.getElementById('order-route').textContent=team.selectedOptions[0].text+' · WhatsApp '+number();
+  document.getElementById('order-route').textContent=validTeam()?team.selectedOptions[0].text+' · WhatsApp '+number():'Select a team to see the correct WhatsApp number.';
 }
 function refreshCategory(sel){
-  const row=sel.closest('.item'),rice=riceRow(row),q=row.querySelector('.q');
+  const row=sel.closest('.item'),rice=riceRow(row),other=otherTradeRow(row),q=row.querySelector('.q'),unit=row.querySelector('.unit');
   fillProducts(row.querySelector('.p'),sel.value);
-  q.min=rice?'10':'1';
-  q.value=q.min;
+  q.min=other?'0':'1';q.step=other?'any':'1';
+  q.value=rice?'10':other?'':'1';
   row.querySelector('.r').value='';
-  row.querySelector('.ql').textContent=rice?'Bags of 25 kg (minimum 10) *':'Quantity *';
+  row.querySelector('.ql').textContent=rice?'Bags of 25 kg (minimum 10 per rice order) *':'Quantity *';
+  unit.required=other;unit.disabled=!other;unit.parentElement.hidden=!other;unit.value='';
   calc();
 }
 function refreshProducts(){
@@ -121,7 +125,7 @@ function refreshProducts(){
   for(const row of items.children){
     const category=row.querySelector('.c');
     fillCategories(category);
-    row.querySelector('.plabel').textContent=itemWord()==='PRODUCT'?'Product *':'Service *';
+    row.querySelector('.plabel').textContent=itemWord()==='PRODUCT'?'Product *':itemWord()==='SERVICE'?'Service *':'Item *';
     refreshCategory(category);
   }
 }
@@ -134,11 +138,13 @@ function addItem(){
   var pSel=el('select','p');pSel.required=true;fillProducts(pSel,'');
   var qIn=el('input','q');qIn.required=true;qIn.type='number';qIn.min='1';qIn.value='1';qIn.step='1';
   var rIn=el('input','r');rIn.type='number';rIn.min='0';rIn.step='0.01';rIn.placeholder='Optional';
+  var unitIn=el('input','unit');unitIn.type='text';unitIn.placeholder='e.g. kg, case, pack';unitIn.maxLength=40;unitIn.disabled=true;
+  var unitWrap=el('div','order-units');unitWrap.hidden=true;unitWrap.append(el('label','','Quantity unit *'),unitIn);
   var qWrap=el('div');qWrap.append(el('label','ql','Quantity *'),qIn);
   var rWrap=el('div');rWrap.append(el('label','','Unit rate (PKR)'),rIn);
   var rowWrap=el('div','row');rowWrap.append(qWrap,rWrap);
   var removeBtn=el('button','remove-line','Remove item');removeBtn.type='button';
-  row.append(el('label','','Category *'),cSel,el('label','plabel',itemWord()==='PRODUCT'?'Product *':'Service *'),pSel,rowWrap,el('p','line-note','Leave the rate blank to request today’s price.'),removeBtn);
+  row.append(el('label','','Category *'),cSel,el('label','plabel',itemWord()==='PRODUCT'?'Product *':itemWord()==='SERVICE'?'Service *':'Item *'),pSel,unitWrap,rowWrap,el('p','line-note','Leave the rate blank to request today’s price.'),removeBtn);
   const id='item-'+(++nextRow);
   for(const label of row.querySelectorAll('label')){
     const input=label.nextElementSibling;
@@ -176,28 +182,36 @@ orderBox.addEventListener('change',calc);
 function sendOrder(){
   const value=id=>document.getElementById(id).value.trim();
   if(document.querySelector('[name=website]').value)return;
+  if(!validTeam()){statusText.textContent='Please choose a team first.';team.focus();return;}
   const name=value('name'),phone=value('phone'),addr=value('address'),notes=value('notes');
-  if(!name||phone.replace(/\D/g,'').length<10||!addr){
-    statusText.textContent='Enter your name, a mobile number with at least 10 digits and the delivery city or service location.';
-    document.getElementById(!name?'name':phone.replace(/\D/g,'').length<10?'phone':'address').focus();
+  const validPhone=/^\+?[0-9\s().-]+$/.test(phone)&&phone.replace(/\D/g,'').length>=10&&phone.replace(/\D/g,'').length<=15;
+  if(!name||!validPhone||!addr){
+    statusText.textContent='Enter your name, a valid mobile number (10–15 digits) and the delivery city or service location.';
+    document.getElementById(!name?'name':!validPhone?'phone':'address').focus();
     return;
   }
   const lines=['ORDER ENQUIRY — WEBSITE','Name: '+name,'Mobile: '+phone,'Company: '+team.selectedOptions[0].text,'','Items:'];
-  let count=0;
+  let count=0,riceBags=0,firstRice=null;
   for(const row of items.children){
     for(const field of row.querySelectorAll('input, select')){
-      if(!field.reportValidity())return;
+      if(!field.disabled&&!field.reportValidity())return;
     }
     const product=row.querySelector('.p').value,category=row.querySelector('.c').value;
-    const q=row.querySelector('.q').valueAsNumber,r=row.querySelector('.r').valueAsNumber;
+    const q=row.querySelector('.q').valueAsNumber,r=row.querySelector('.r').valueAsNumber,unit=row.querySelector('.unit').value.trim();
+    if(!product||!category){statusText.textContent='Please select a category and item.';row.querySelector(!category?'.c':'.p').focus();return;}
+    if(!Number.isFinite(q)||q<=0){statusText.textContent='Enter a quantity greater than zero.';row.querySelector('.q').focus();return;}
+    if(otherTradeRow(row)&&!unit){statusText.textContent='Please specify the quantity unit for this product.';row.querySelector('.unit').focus();return;}
+    if(riceRow(row)){riceBags+=q;if(!firstRice)firstRice=row.querySelector('.q');}
     if(product==='OTHER (WRITE IN NOTES)'&&!notes){
       statusText.textContent='Please describe the other item in Notes.';
       document.getElementById('notes').focus();return;
     }
-    const qty=riceRow(row)?q+' bags of 25 kg ('+(q*25)+' kg)':q;
+    const qty=riceRow(row)?q+' bags of 25 kg ('+(q*25)+' kg)':otherTradeRow(row)?q+' '+unit:q;
     const rate=r>0?' x PKR '+fmt.format(r)+' = PKR '+fmt.format(q*r):' — Please confirm rate';
     lines.push((++count)+'. ['+category+'] '+product+' — Qty '+qty+rate);
   }
+  if(!count){statusText.textContent='Please add at least one item.';return;}
+  if(firstRice&&riceBags<10){statusText.textContent='Rice orders require at least 10 bags of 25 kg in total.';firstRice.focus();return;}
   lines.push('',estimate(),'Delivery city or service location: '+addr);
   if(notes)lines.push('Notes: '+notes);
   lines.push('','Please confirm pricing, terms and availability before invoicing.');
@@ -211,6 +225,7 @@ function sendOrder(){
   const link=document.createElement('a');
   link.href=url;link.textContent='Reopen WhatsApp draft';
   statusText.replaceChildren('Check your draft before sending. ',link);
+  window.dispatchEvent(new CustomEvent('rockson-enquiry-draft',{detail:{division:team.value==='enterprises'?'trading':team.value==='digital'?'digital':'travel',method:'whatsapp'}}));
   window.location.href=url;
 }
 renderRoute();addItem();
