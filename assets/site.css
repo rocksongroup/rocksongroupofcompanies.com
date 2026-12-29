@@ -1034,3 +1034,51 @@ header.nav .menu .sub a[href="urdu-umrah-guide.html"],header.nav .menu .sub a[la
 .fproject img{width:40px!important;height:52px!important}
 @media(max-width:640px){.fproject img{width:34px!important;height:44px!important}}
 .dhero img.dlogo{width:64px!important;height:82px!important}
+
+/* ══ 3 COLOR RULE 60/30/10 — Navy White Gold — 29-12-2026 ══
+   60% white/off-white background · 30% navy structure
+   10% gold ONLY primary CTA (Add to Cart) + cart count badge. */
+:root{--sky:#0B1A47;--deep:#0B1A47;--travel:#0B1A47;--ent:#0B1A47;--dig:#0B1A47;
+  --gold:#C9A227;--offwhite:#F7F5EF}
+body{background:var(--offwhite)}
+a{color:var(--navy)}
+.eyebrow,.eyebrow.dark{color:var(--navy)}
+.hero .eyebrow,.dhero .eyebrow{color:rgba(255,255,255,.78)}
+.hero .lead{color:rgba(255,255,255,.86)}
+.hero .bigname,.hero .bigname span{background:none;color:#fff}
+.btn{background:var(--navy);color:#fff!important}
+.btn:hover{background:var(--navy2)}
+.btn.sky{background:var(--gold);color:var(--navy)!important}
+.btn.sky:hover{background:#B8911F}
+.btn.ghost{background:#fff;color:var(--navy)!important;border:1.5px solid var(--navy)}
+.btn.ghost:hover{background:var(--offwhite);border-color:var(--navy)}
+.hero .btn.ghost,.band .btn.ghost,section.dark .btn.ghost{background:transparent;color:#fff!important;border-color:rgba(255,255,255,.55)}
+.btn.wa{background:#fff!important;color:var(--navy)!important;border:1.5px solid var(--navy);box-shadow:none}
+.btn.wa:hover{background:var(--offwhite);box-shadow:none}
+.card .more{color:var(--navy)}
+.card.d-travel,.card.d-ent,.card.d-dig{background:#fff}
+.card.d-travel h3,.card.d-ent h3,.card.d-dig h3{color:var(--navy)}
+.tag.travel,.tag.ent,.tag.dig,.tag.sky{background:var(--offwhite);color:var(--navy);border:1px solid var(--line)}
+.bg-travel,.bg-ent,.bg-dig{background:linear-gradient(120deg,#0B1A47,#13275E)}
+body.co-ent,body.co-dig,body.co-trav,body.co-group{--co:#0B1A47;--co-dark:#13275E;--co-deep:#07122E;--co-soft:#F7F5EF;--co-mid:#E3E0D8;--acc:#0B1A47}
+body[class*="co-"] .btn:not(.sky):not(.ghost){background:var(--navy)}
+body[class*="co-"] .btn.sky{background:var(--gold);color:var(--navy)!important}
+.soc a:hover{background:var(--navy);border-color:var(--navy)}
+footer a{color:#fff}
+.fbot,.fbot a{color:rgba(255,255,255,.72)}
+details.faq summary::after{color:var(--navy)}
+.note.info{border-color:var(--navy);background:#fff}
+.r-main{background:var(--offwhite)}
+.r-brand{color:rgba(255,255,255,.85)}
+.r-meta{color:var(--navy)}
+.r-info{border-left-color:var(--navy);background:#fff}
+.r-tile{background:#fff;border:1px solid var(--line)}
+.r-pad h2,.r-pad h3{color:var(--navy)}
+.r-links a:first-child{background:var(--navy);color:#fff!important;border:1.5px solid var(--navy);
+  display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:9px;
+  font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
+.r-links a.r-ghost{background:#fff;color:var(--navy)!important;border:1.5px solid var(--navy);
+  padding:10px 14px;min-height:0;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.r-links a:hover{text-decoration:none;opacity:.92}
+.r-tabs{border-bottom-color:var(--navy)}
+.r-ghost{color:var(--navy);border-color:var(--navy)}
