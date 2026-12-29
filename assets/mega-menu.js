@@ -175,6 +175,8 @@
   }
 
   var css = [
+    ".rk-connect,.rk-alllinks{display:none!important}",
+    "footer .rk-footer-contact{margin:0 0 18px;text-align:start}footer .rk-footer-contact h4{margin:0 0 10px;color:inherit;font-size:14px;letter-spacing:.05em;text-transform:uppercase}",
     "footer .rk-social-icons{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 16px;max-width:100%}",
     "footer .rk-social-icons a{position:relative;display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;margin:0;padding:0;border:1px solid #ffffff38;border-radius:10px;background:#ffffff0f;text-decoration:none;transition:background .15s,transform .15s;box-sizing:border-box}",
     "footer .rk-social-icons a:hover{background:#ffffff28;transform:translateY(-2px)}footer .rk-social-icons a:focus-visible{outline:2px solid #e4bf57;outline-offset:2px}",
@@ -219,6 +221,7 @@
   });
 
   /* One icon-only social group, directly under Get in touch. */
+  document.querySelectorAll(".rk-connect,.rk-alllinks").forEach(function (n) { n.remove(); });
   var footer = document.querySelector("footer .wrap") || document.querySelector("footer");
   if (footer) {
     var contactTitle = Array.from(footer.querySelectorAll("h2,h3,h4,h5")).find(function (h) {
@@ -226,6 +229,15 @@
     });
     var oldSocial = footer.querySelector(".soc");
     var contact = contactTitle ? contactTitle.parentElement : (oldSocial ? oldSocial.parentElement : footer);
+    if (!contactTitle) {
+      var block = el("div", "rk-footer-contact");
+      contactTitle = el("h4", null, "Get in touch");
+      block.appendChild(contactTitle);
+      if (oldSocial) oldSocial.insertAdjacentElement("beforebegin", block);
+      else footer.insertBefore(block, footer.firstChild);
+      if (oldSocial) oldSocial.remove();
+      contact = block;
+    }
     if (!contact.querySelector(".rk-social-icons")) {
       var icons = el("div", "rk-social-icons");
       icons.setAttribute("role", "group");
